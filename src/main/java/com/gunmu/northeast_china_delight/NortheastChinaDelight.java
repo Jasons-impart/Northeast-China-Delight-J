@@ -56,107 +56,31 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-//? if <1.20.2 {
-/*import net.minecraftforge.api.distmarker.Dist;
-*///?} else {
 import net.neoforged.api.distmarker.Dist;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.eventbus.api.IEventBus;
-*///?} else {
 import net.neoforged.bus.api.IEventBus;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.eventbus.api.SubscribeEvent;
-*///?} else {
 import net.neoforged.bus.api.SubscribeEvent;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
-*///?} else {
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.fml.ModContainer;
-*///?} else {
 import net.neoforged.fml.ModContainer;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-*///?} else if <1.20.5 {
-/*import net.neoforged.fml.common.Mod.EventBusSubscriber;*/
-//?} else {
 import net.neoforged.fml.common.EventBusSubscriber;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.fml.common.Mod;
-*///?} else {
 import net.neoforged.fml.common.Mod;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-*///?} else {
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.common.MinecraftForge;
-*///?} else {
 import net.neoforged.neoforge.common.NeoForge;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-*///?} else {
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-*///?} else {
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.event.server.ServerStartingEvent;
-*///?} else {
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.client.event.RegisterColorHandlersEvent;
-*///?} else {
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
-*///?} else {
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.client.event.EntityRenderersEvent;
-*///?} else {
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.client.event.ModelEvent;
-*///?} else {
 import net.neoforged.neoforge.client.event.ModelEvent;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
-*///?} else {
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-//?}
-//? if >=1.20.5 {
 import com.gunmu.northeast_china_delight.client.DdFeastItemRenderer;
 import com.gunmu.northeast_china_delight.client.LargeBasinItemRenderer;
 import com.gunmu.northeast_china_delight.client.WoodenMalletItemRenderer;
 import com.gunmu.northeast_china_delight.client.LyricsHudOverlay;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-*///?} else {
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-//?}
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 
@@ -167,18 +91,10 @@ public class NortheastChinaDelight
     public static final String MODID = "northeast_china_delight";
     private static final Logger LOGGER = LogUtils.getLogger();
 
-    //? if <1.20.2 {
-    /*public NortheastChinaDelight()
-    {
-        IEventBus modEventBus = net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus();
-    *///?} else {
     public NortheastChinaDelight(IEventBus modEventBus, ModContainer modContainer)
     {
-    //?}
-        //? if >=1.20.2 {
         // 盔甲材料（大花袄）：1.21.1 是注册表里的东西，1.20.1 直接是个对象，不用注册
         com.gunmu.northeast_china_delight.item.ModArmorMaterials.register(modEventBus);
-        //?}
         ModItems.register(modEventBus);
         ModSounds.register(modEventBus);
         com.gunmu.northeast_china_delight.particle.ModParticles.register(modEventBus);
@@ -207,53 +123,18 @@ public class NortheastChinaDelight
         ModWorldGen.register(modEventBus);
         // 老存档兼容：1.21.1 带海水标记的水桶要能读出来
         LegacySeaWater.register(modEventBus);
-        //? if <1.20.2 {
-        /*if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient()
-                && net.minecraftforge.fml.ModList.get().isLoaded("jei")) {
-            VatJeiSync.register();
-        }
-        *///?} else {
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()
                 && net.neoforged.fml.ModList.get().isLoaded("jei")) {
             VatJeiSync.register();
         }
-        //?}
         // 模组配置（菜肴方块形态的总开关）
-        //? if <1.20.2 {
-        /*net.minecraftforge.fml.ModLoadingContext.get().registerConfig(
-                net.minecraftforge.fml.config.ModConfig.Type.COMMON, NortheastChinaConfig.SPEC);
-        *///?} else if <1.20.5 {
-        /*net.neoforged.fml.ModLoadingContext.get().registerConfig(
-                net.neoforged.fml.config.ModConfig.Type.COMMON, NortheastChinaConfig.SPEC);*/
-        //?} else {
         modContainer.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, NortheastChinaConfig.SPEC);
-        //?}
 
         modEventBus.addListener(this::addItemsToCreativeTab);
         modEventBus.addListener(this::registerCapabilities);
         modEventBus.addListener(this::onCommonSetup);
 
         // 注册服务器及其他游戏事件
-        //? if <1.20.2 {
-        /*MinecraftForge.EVENT_BUS.register(this);
-        MinecraftForge.EVENT_BUS.register(DishEffectEvents.class);
-        // 木耳（给原木去皮）与人参（空手刨土）的钩子
-        MinecraftForge.EVENT_BUS.register(ModGameplayEvents.class);
-        // 副食商的交易表（每次数据包重载时重新填一遍）
-        MinecraftForge.EVENT_BUS.addListener(SideDishMerchantTrades::addTrades);
-        // 原版各职业的交易表：农民 / 屠夫 / 渔夫 / 工具匠 / 制图师 / 流浪商人
-        MinecraftForge.EVENT_BUS.addListener(ModFarmerTrades::addTrades);
-        MinecraftForge.EVENT_BUS.addListener(ModButcherTrades::addTrades);
-        MinecraftForge.EVENT_BUS.addListener(ModFishermanTrades::addTrades);
-        MinecraftForge.EVENT_BUS.addListener(ModToolsmithTrades::addTrades);
-        MinecraftForge.EVENT_BUS.addListener(ModCartographerTrades::addTrades);
-        MinecraftForge.EVENT_BUS.addListener(ModWandererTrades::addTrades);
-        // 木锅盖当盾牌：挡三成伤害，穿齐四件套全挡
-        MinecraftForge.EVENT_BUS.addListener(PotLidItem::onShieldBlock);
-        // 「东北行头」四件套：木槌一棒子敲懵（缓慢 + 多击退）
-        MinecraftForge.EVENT_BUS.addListener(com.gunmu.northeast_china_delight.item.NortheastOutfit::onLivingDamage);
-        MinecraftForge.EVENT_BUS.addListener(com.gunmu.northeast_china_delight.item.NortheastOutfit::onKnockBack);
-        *///?} else {
         NeoForge.EVENT_BUS.register(this);
         NeoForge.EVENT_BUS.register(DishEffectEvents.class);
         NeoForge.EVENT_BUS.register(ModGameplayEvents.class);
@@ -267,7 +148,6 @@ public class NortheastChinaDelight
         NeoForge.EVENT_BUS.addListener(PotLidItem::onShieldBlock);
         NeoForge.EVENT_BUS.addListener(com.gunmu.northeast_china_delight.item.NortheastOutfit::onLivingDamage);
         NeoForge.EVENT_BUS.addListener(com.gunmu.northeast_china_delight.item.NortheastOutfit::onKnockBack);
-        //?}
     }
 
     private void onCommonSetup(@NotNull FMLCommonSetupEvent event)
@@ -299,9 +179,6 @@ public class NortheastChinaDelight
 
     private void registerCapabilities(@NotNull RegisterCapabilitiesEvent event)
     {
-        //? if <1.20.2 {
-        /*// 1.20.1（Forge）的流体与物品能力在 VatBlockEntity#getCapability 里暴露，这里不用注册
-        *///?} else {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModBlockEntities.VAT.get(),
                 (vat, side) -> vat);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.VAT.get(),
@@ -325,7 +202,6 @@ public class NortheastChinaDelight
                 com.gunmu.northeast_china_delight.item.ModItems.COOKING_OIL.get(),
                 com.gunmu.northeast_china_delight.item.ModItems.ANIMAL_OIL.get(),
                 com.gunmu.northeast_china_delight.item.ModItems.CHILI_OIL.get());
-        //?}
     }
 
     @SubscribeEvent
@@ -526,21 +402,13 @@ public class NortheastChinaDelight
                 String path = location.getPath();
                 String modelPath = path.substring("models/".length(), path.length() - ".json".length());
                 ResourceLocation modelId = DdIds.of(location.getNamespace(), modelPath);
-                //? if <1.20.2 {
-                /*event.register(modelId);
-                *///?} else {
                 event.register(ModelResourceLocation.standalone(modelId));
-                //?}
             }
         }
 
         private static void registerItemIcon(ModelEvent.RegisterAdditional event, String iconPath)
         {
-            //? if <1.20.2 {
-            /*event.register(DdIds.of(MODID, "item/" + iconPath));
-            *///?} else {
             event.register(ModelResourceLocation.standalone(DdIds.of(MODID, "item/" + iconPath)));
-            //?}
         }
 
         /**
@@ -568,7 +436,6 @@ public class NortheastChinaDelight
          * <p>1.20.1 没有这个事件 —— 那边的贴图挂在 {@code FluidType#initializeClient} 上，
          * 见 {@code ModFluids.DdFluidType}。</p>
          */
-        //? if >=1.20.5 {
         @SubscribeEvent
         public static void onRegisterClientExtensions(RegisterClientExtensionsEvent event)
         {
@@ -827,14 +694,12 @@ public class NortheastChinaDelight
                 }
             }, ModFluids.KVASS_TYPE);
         }
-        //?}
     }
 
     /**
      * NeoForge 客户端游戏总线事件（唱片歌词 HUD 与脸盆架镜面渲染）。
      * 单独声明 Bus.GAME，避免早期 NeoForge 21.1.x 在 Bus.MOD 类中注册游戏总线事件时崩溃。
      */
-    //? if >=1.20.5 {
     @EventBusSubscriber(modid = MODID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
     public static class ClientGameEvents
     {
@@ -859,32 +724,9 @@ public class NortheastChinaDelight
             }
         }
     }
-    //?}
 
     /**
      * 1.20.1（Forge）的客户端游戏总线事件（唱片歌词 HUD 与脸盆架镜面渲染）。
      * Forge 的 @Mod.EventBusSubscriber 需要通过 Bus.FORGE 订阅主事件总线。
      */
-    //? if <1.20.2 {
-    /*@Mod.EventBusSubscriber(modid = MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
-    public static class ClientForgeEvents
-    {
-        @SubscribeEvent
-        public static void onRenderGui(net.minecraftforge.client.event.RenderGuiEvent.Post event)
-        {
-            com.gunmu.northeast_china_delight.client.LyricsHudOverlay.render(event.getGuiGraphics(),
-                    event.getGuiGraphics().guiWidth(),
-                    event.getGuiGraphics().guiHeight());
-        }
-
-        @SubscribeEvent
-        public static void onRenderLevelStage(net.minecraftforge.client.event.RenderLevelStageEvent event)
-        {
-            if (event.getStage() == net.minecraftforge.client.event.RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
-                com.gunmu.northeast_china_delight.client.MirrorReflections.render(event.getPoseStack(), event.getCamera(),
-                        event.getFrustum(), event.getPartialTick());
-            }
-        }
-    }
-    *///?}
 }

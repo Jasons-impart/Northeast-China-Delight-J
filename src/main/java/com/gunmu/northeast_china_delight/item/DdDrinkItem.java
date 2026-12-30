@@ -17,11 +17,4 @@ public class DdDrinkItem extends DdConsumableItem {
         return UseAnim.DRINK;
     }
 
-    //? if <1.20.2 {
-    /*@Override
-    public net.minecraftforge.common.capabilities.ICapabilityProvider initCapabilities(
-            ItemStack stack, net.minecraft.nbt.CompoundTag nbt) {
-        return SeasoningBottleFluidHandler.provider(stack);
-    }
-    *///?}
 }

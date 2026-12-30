@@ -127,14 +127,9 @@ public class MysteryStewPotBlock extends DdFeastBlock implements EntityBlock {
         float red = (color >> 16 & 255) / 255.0F;
         float green = (color >> 8 & 255) / 255.0F;
         float blue = (color & 255) / 255.0F;
-        //? if <1.20.5 {
-        /*// 1.20.1 原版（LivingEntity#tickEffects）把颜色当速度传，粒子那边再拿去上色
-        level.addParticle(ParticleTypes.ENTITY_EFFECT, x, y, z, red, green, blue);
-        *///?} else {
         // 1.20.5 起颜色放在粒子参数里，速度原版传 1、1、1（LivingEntity#tickEffects）；用 float 那个 create，int 那个要带透明度
         level.addParticle(net.minecraft.core.particles.ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, red, green, blue),
                 x, y, z, 1.0, 1.0, 1.0);
-        //?}
     }
 
     /** 盛一碗：原版谜之炖菜，带上这一盆存的效果 */

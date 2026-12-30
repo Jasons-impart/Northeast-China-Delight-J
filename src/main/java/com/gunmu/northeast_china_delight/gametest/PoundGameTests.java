@@ -14,16 +14,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
-//? if <1.20.2 {
-/*import net.minecraftforge.gametest.GameTestHolder;
-*///?} else {
 import net.neoforged.neoforge.gametest.GameTestHolder;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.gametest.PrefixGameTestTemplate;
-*///?} else {
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
-//?}
 
 import java.lang.reflect.Method;
 import java.util.List;

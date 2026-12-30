@@ -5,16 +5,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
-//? if <1.20.2 {
-/*import net.minecraft.server.packs.PathPackResources;
-import net.minecraftforge.event.AddPackFindersEvent;
-import net.minecraftforge.fml.ModList;
-
-import java.nio.file.Path;
-*///?} else {
 import com.gunmu.northeast_china_delight.util.DdIds;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
-//?}
 
 /**
  * 机械动力兼容的村庄副食店数据包。安装 Create 时覆盖同路径结构，使用带 Create 方块的副食店；
@@ -37,17 +29,7 @@ public final class CreateVillageShops
             return;
         }
         Component title = Component.translatable("pack.northeast_china_delight.create_village_shops");
-        //? if <1.20.2 {
-        /*Path path = ModList.get().getModFileById(NortheastChinaDelight.MODID).getFile().findResource(PATH);
-        Pack pack = Pack.readMetaAndCreate("builtin/" + NortheastChinaDelight.MODID + "_create_village_shops", title, true,
-                name -> new PathPackResources(name, path, true), PackType.SERVER_DATA, Pack.Position.TOP, PackSource.BUILT_IN);
-        if (pack != null)
-        {
-            event.addRepositorySource(consumer -> consumer.accept(pack));
-        }
-        *///?} else {
         event.addPackFinders(DdIds.of(NortheastChinaDelight.MODID, PATH), PackType.SERVER_DATA, title,
                 PackSource.BUILT_IN, true, Pack.Position.TOP);
-        //?}
     }
 }

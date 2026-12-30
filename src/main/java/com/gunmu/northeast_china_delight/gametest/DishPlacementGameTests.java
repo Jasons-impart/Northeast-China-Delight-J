@@ -21,16 +21,8 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-//? if <1.20.2 {
-/*import net.minecraftforge.gametest.GameTestHolder;
-*///?} else {
 import net.neoforged.neoforge.gametest.GameTestHolder;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.gametest.PrefixGameTestTemplate;
-*///?} else {
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
-//?}
 
 /**
  * 菜肴方块形态的规矩：不潜行右键 = 吃（不摆）、潜行右键 = 摆成方块。
@@ -45,11 +37,7 @@ public final class DishPlacementGameTests
 
     private static Player mockPlayer(GameTestHelper helper, GameType gameType)
     {
-        //? if <1.20.5 {
-        /*return gameType == GameType.CREATIVE ? helper.makeMockPlayer() : helper.makeMockSurvivalPlayer();
-        *///?} else {
         return helper.makeMockPlayer(gameType);
-        //?}
     }
 
     @GameTest(template = "empty")
@@ -155,11 +143,7 @@ public final class DishPlacementGameTests
                 Vec3.atCenterOf(ground).add(0.0, 0.5, 0.0), Direction.UP, ground, false);
 
         var event = new
-                        //? if <1.20.2 {
-                        /*net.minecraftforge.event.entity.player.PlayerInteractEvent
-                        *///?} else {
                         net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
-                        //?}
                         .RightClickBlock(
                         player, InteractionHand.MAIN_HAND, ground, hit);
         ModGameplayEvents.onDishRightClick(event);

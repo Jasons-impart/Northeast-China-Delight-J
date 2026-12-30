@@ -31,11 +31,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-//? if <1.20.2 {
-/*import net.minecraftforge.client.model.data.ModelData;
-*///?} else {
 import net.neoforged.neoforge.client.model.data.ModelData;
-//?}
 
 /**
  * JEI 里的「舂捣」分类。左边逐项列出输入（数量直接写在物品角标上），中间是配方第一阶段模型，
@@ -74,13 +70,7 @@ public class PoundRecipeCategory implements IRecipeCategory<PoundJeiRecipe> {
 
     public PoundRecipeCategory(IGuiHelper guiHelper) {
         this.icon = new StationIcon();
-        //? if <1.20.5 {
-        /*this.arrow = guiHelper.drawableBuilder(
-                DdIds.of(NortheastChinaDelight.MODID, "textures/gui/jei_widgets.png"), 61, 93, 24, 16)
-                .build();*/
-        //?} else {
         this.arrow = guiHelper.getRecipeArrow();
-        //?}
         this.background = guiHelper.createBlankDrawable(WIDTH, HEIGHT);
     }
 
@@ -104,13 +94,6 @@ public class PoundRecipeCategory implements IRecipeCategory<PoundJeiRecipe> {
         return this.icon;
     }
 
-    //? if <1.20.5 {
-    /*@Override
-    public IDrawable getBackground() {
-        return this.background;
-    }
-    *///?}
-    //? if >=1.20.5 {
     @Override
     public int getWidth() {
         return WIDTH;
@@ -120,7 +103,6 @@ public class PoundRecipeCategory implements IRecipeCategory<PoundJeiRecipe> {
     public int getHeight() {
         return HEIGHT;
     }
-    //?}
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, PoundJeiRecipe recipe, IFocusGroup focuses) {

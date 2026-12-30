@@ -13,13 +13,8 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-//? if <1.20.2 {
-/*import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
-*///?} else {
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-//?}
 
 /**
  * 木槌的分语境渲染：物品栏画 16x16 的 2D 贴图，其余场合（手、地面掉落物、展示框）画 Blockbench 的 3D 模型。
@@ -49,15 +44,10 @@ public class WoodenMalletItemRenderer extends BlockEntityWithoutLevelRenderer
         }
     };
 
-    //? if <1.20.2 {
-    /*private static final ResourceLocation ICON_MODEL = DdIds.of(NortheastChinaDelight.MODID, "item/wooden_mallet_icon");
-    private static final ResourceLocation HAND_MODEL = DdIds.of(NortheastChinaDelight.MODID, "item/wooden_mallet_model");
-    *///?} else {
     private static final ModelResourceLocation ICON_MODEL =
             ModelResourceLocation.standalone(DdIds.of(NortheastChinaDelight.MODID, "item/wooden_mallet_icon"));
     private static final ModelResourceLocation HAND_MODEL =
             ModelResourceLocation.standalone(DdIds.of(NortheastChinaDelight.MODID, "item/wooden_mallet_model"));
-    //?}
 
     private static WoodenMalletItemRenderer instance;
 

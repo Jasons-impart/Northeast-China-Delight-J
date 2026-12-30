@@ -26,31 +26,4 @@ public final class YardMapIconRenderer
     {
     }
 
-    //? if <1.20.5 {
-    /*public static void render(PoseStack poseStack, MultiBufferSource bufferSource,
-                              List<MapDecoration> decorations, boolean active, int packedLight, int startIndex)
-    {
-        int index = startIndex;
-        for (MapDecoration dec : decorations)
-        {
-            if (active && !dec.renderOnFrame())
-            {
-                continue;
-            }
-            poseStack.pushPose();
-            poseStack.translate((float) dec.getX() / 2.0F + 64.0F, (float) dec.getY() / 2.0F + 64.0F, -0.02F);
-            poseStack.scale(4.0F, 4.0F, 3.0F);
-            poseStack.translate(0.125F, -0.125F, 0.0F);
-            Matrix4f matrix = poseStack.last().pose();
-            float z = (float) index * -0.001F;
-            VertexConsumer consumer = bufferSource.getBuffer(YARD_ICON_RENDER_TYPE);
-            consumer.vertex(matrix, -1.0F, 1.0F, z).color(255, 255, 255, 255).uv(0.0F, 1.0F).uv2(packedLight).endVertex();
-            consumer.vertex(matrix, 1.0F, 1.0F, z).color(255, 255, 255, 255).uv(1.0F, 1.0F).uv2(packedLight).endVertex();
-            consumer.vertex(matrix, 1.0F, -1.0F, z).color(255, 255, 255, 255).uv(1.0F, 0.0F).uv2(packedLight).endVertex();
-            consumer.vertex(matrix, -1.0F, -1.0F, z).color(255, 255, 255, 255).uv(0.0F, 0.0F).uv2(packedLight).endVertex();
-            poseStack.popPose();
-            index++;
-        }
-    }
-    *///?}
 }

@@ -29,15 +29,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.Nullable;
-//? if >=1.20.2 {
 import net.minecraft.client.resources.model.ModelResourceLocation;
-//?}
 
-//? if <1.20.2 {
-/*import net.minecraftforge.client.model.data.ModelData;
-*///?} else {
 import net.neoforged.neoforge.client.model.data.ModelData;
-//?}
 
 /**
  * 按当前配方阶段动态绘制木臼模型。
@@ -240,11 +234,7 @@ public class WoodenMortarRenderer implements BlockEntityRenderer<WoodenMortarBlo
                                     Direction facing, int packedLight, int packedOverlay) {
         for (BakedQuad quad : quads) {
             float shade = level.getShade(turned(quad.getDirection(), facing), quad.isShade());
-            //? if <1.20.5 {
-            /*consumer.putBulkData(pose.last(), quad, shade, shade, shade, packedLight, packedOverlay);
-            *///?} else {
             consumer.putBulkData(pose.last(), quad, shade, shade, shade, 1.0F, packedLight, packedOverlay);
-            //?}
         }
     }
 
@@ -261,11 +251,7 @@ public class WoodenMortarRenderer implements BlockEntityRenderer<WoodenMortarBlo
     }
 
     public static BakedModel bakedModel(ResourceLocation id) {
-        //? if <1.20.2 {
-        /*return Minecraft.getInstance().getModelManager().getModel(id);
-        *///?} else {
         return Minecraft.getInstance().getModelManager().getModel(ModelResourceLocation.standalone(id));
-        //?}
     }
 
     public static void renderBakedModel(PoseStack pose, MultiBufferSource buffer,

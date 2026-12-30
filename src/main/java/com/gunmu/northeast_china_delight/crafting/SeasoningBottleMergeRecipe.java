@@ -9,14 +9,8 @@ import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
-//? if <1.20.5 {
-/*import net.minecraft.core.RegistryAccess;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.inventory.CraftingContainer;
-*///?} else {
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.crafting.CraftingInput;
-//?}
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,31 +25,17 @@ import java.util.List;
  */
 public class SeasoningBottleMergeRecipe extends CustomRecipe {
 
-    //? if <1.20.5 {
-    /*public SeasoningBottleMergeRecipe(ResourceLocation id, CraftingBookCategory category) {
-        super(id, category);
-    }
-    *///?} else {
     public SeasoningBottleMergeRecipe(CraftingBookCategory category) {
         super(category);
     }
-    //?}
 
     @Override
-    //? if <1.20.5 {
-    /*public boolean matches(CraftingContainer input, Level level) {
-    *///?} else {
     public boolean matches(CraftingInput input, Level level) {
-    //?}
         return bottleSlots(stacks(input)) != null;
     }
 
     @Override
-    //? if <1.20.5 {
-    /*public ItemStack assemble(CraftingContainer input, RegistryAccess registries) {
-    *///?} else {
     public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
-    //?}
         List<ItemStack> stacks = stacks(input);
         List<Integer> slots = bottleSlots(stacks);
         if (slots == null) {
@@ -65,11 +45,7 @@ public class SeasoningBottleMergeRecipe extends CustomRecipe {
     }
 
     @Override
-    //? if <1.20.5 {
-    /*public NonNullList<ItemStack> getRemainingItems(CraftingContainer input) {
-    *///?} else {
     public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
-    //?}
         List<ItemStack> stacks = stacks(input);
         NonNullList<ItemStack> remaining = NonNullList.withSize(stacks.size(), ItemStack.EMPTY);
         List<Integer> slots = bottleSlots(stacks);
@@ -98,15 +74,6 @@ public class SeasoningBottleMergeRecipe extends CustomRecipe {
         return ModCraftingRecipes.SEASONING_BOTTLE_MERGE.get();
     }
 
-    //? if <1.20.5 {
-    /*private static List<ItemStack> stacks(CraftingContainer input) {
-        List<ItemStack> stacks = new ArrayList<>(input.getContainerSize());
-        for (int slot = 0; slot < input.getContainerSize(); slot++) {
-            stacks.add(input.getItem(slot));
-        }
-        return stacks;
-    }
-    *///?} else {
     private static List<ItemStack> stacks(CraftingInput input) {
         List<ItemStack> stacks = new ArrayList<>(input.size());
         for (int slot = 0; slot < input.size(); slot++) {
@@ -114,7 +81,6 @@ public class SeasoningBottleMergeRecipe extends CustomRecipe {
         }
         return stacks;
     }
-    //?}
 
     /** 格子里只有同一种、都没装满的瓶装调料且至少两瓶时，返回它们所在的格子；否则 null */
     @Nullable

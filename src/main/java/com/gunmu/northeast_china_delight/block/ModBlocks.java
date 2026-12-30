@@ -21,16 +21,8 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.shapes.VoxelShape;
-//? if <1.20.2 {
-/*import net.minecraftforge.eventbus.api.IEventBus;
-*///?} else {
 import net.neoforged.bus.api.IEventBus;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.registries.DeferredRegister;
-*///?} else {
 import net.neoforged.neoforge.registries.DeferredRegister;
-//?}
 
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -41,12 +33,7 @@ import java.util.Map;
 
 public class ModBlocks {
 
-    //? if <1.20.2 {
-    /*public static final DeferredRegister<Block> BLOCKS =
-            DeferredRegister.create(net.minecraftforge.registries.ForgeRegistries.BLOCKS, NortheastChinaDelight.MODID);
-    *///?} else {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(NortheastChinaDelight.MODID);
-    //?}
 
     /**
      * 用「属性 → 方块」的工厂注册一个方块。
@@ -58,11 +45,7 @@ public class ModBlocks {
     private static <B extends Block> Supplier<B> block(String name,
                                                        Function<BlockBehaviour.Properties, ? extends B> factory,
                                                        BlockBehaviour.Properties properties) {
-        //? if <1.20.2 {
-        /*return BLOCKS.register(name, () -> factory.apply(properties));
-        *///?} else {
         return BLOCKS.registerBlock(name, factory, properties);
-        //?}
     }
 
     public static final List<String> CRATE_IDS = List.of(
@@ -272,11 +255,7 @@ public class ModBlocks {
     public static final Supplier<Block> BLUE_BRICKS = block("blue_bricks", Block::new, blueBrickProperties());
     public static final Supplier<StairBlock> BLUE_BRICK_STAIRS = block(
             "blue_brick_stairs",
-            //? if <1.20.2 {
-            /*properties -> new StairBlock(() -> BLUE_BRICKS.get().defaultBlockState(), properties),
-            *///?} else {
             properties -> new StairBlock(BLUE_BRICKS.get().defaultBlockState(), properties),
-            //?}
             blueBrickProperties()
     );
     public static final Supplier<SlabBlock> BLUE_BRICK_SLAB =
@@ -753,11 +732,7 @@ public class ModBlocks {
 
     /** 台阶：1.20.1 用 Forge 的 Supplier 构造（那时整块还没注册完，取不到 defaultBlockState） */
     private static Supplier<StairBlock> stairs(String name, Supplier<? extends Block> base, BlockBehaviour.Properties properties) {
-        //? if <1.20.2 {
-        /*return block(name, p -> new StairBlock(() -> base.get().defaultBlockState(), p), properties);
-        *///?} else {
         return block(name, p -> new StairBlock(base.get().defaultBlockState(), p), properties);
-        //?}
     }
 
     /** 炕围画：没有碰撞箱；forceSolidOn 同大脸盆，流水冲不掉（画在墙上的东西不该被水冲走） */

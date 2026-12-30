@@ -112,13 +112,8 @@ public final class GrillRecipes {
 
     public static List<Recipe> all(RecipeManager manager) {
         List<Recipe> recipes = new ArrayList<>();
-        //? if <1.20.5 {
-        /*for (GrillDataRecipe entry : manager.getAllRecipesFor(ModGrillRecipes.TYPE.get())) {
-            Recipe recipe = entry.rule(entry.getId());
-        *///?} else {
         for (var entry : manager.getAllRecipesFor(ModGrillRecipes.TYPE.get())) {
             Recipe recipe = entry.value().rule(entry.id());
-        //?}
             if (recipe != null) {
                 recipes.add(recipe);
             }
@@ -143,11 +138,7 @@ public final class GrillRecipes {
 
     @Nullable
     public static Recipe byId(RecipeManager manager, ResourceLocation id) {
-        //? if <1.20.5 {
-        /*var loaded = manager.byKey(id).orElse(null);
-        *///?} else {
         var loaded = manager.byKey(id).map(entry -> entry.value()).orElse(null);
-        //?}
         return loaded instanceof GrillDataRecipe recipe ? recipe.rule(id) : null;
     }
 }

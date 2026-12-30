@@ -5,15 +5,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluid;
-//? if <1.20.2 {
-/*import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.IFluidHandler;
-import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
-import net.minecraftforge.fluids.capability.IFluidHandlerItem;
-*///?} else {
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
-//?}
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -54,28 +47,6 @@ public final class SeasoningBottleFluidHandler implements IFluidHandlerItem {
         return fluidOf(stack.getItem()) == null ? null : new SeasoningBottleFluidHandler(stack);
     }
 
-    //? if <1.20.2 {
-    /*@Nullable
-    public static net.minecraftforge.common.capabilities.ICapabilityProvider provider(ItemStack stack) {
-        // 1.20.1（Forge）的物品能力入口：initCapabilities 要返回 ICapabilityProvider，
-        // 这里用 LazyOptional 把 FLUID_HANDLER_ITEM 包成 provider。没有对应流体的瓶子（食用油）返回 null
-        SeasoningBottleFluidHandler handler = of(stack);
-        if (handler == null) {
-            return null;
-        }
-        net.minecraftforge.common.util.LazyOptional<IFluidHandlerItem> opt =
-                net.minecraftforge.common.util.LazyOptional.of(() -> handler);
-        return new net.minecraftforge.common.capabilities.ICapabilityProvider() {
-            @Override
-            public <T> net.minecraftforge.common.util.LazyOptional<T> getCapability(
-                    net.minecraftforge.common.capabilities.Capability<T> capability,
-                    @Nullable net.minecraft.core.Direction side) {
-                return capability == net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER_ITEM
-                        ? opt.cast() : net.minecraftforge.common.util.LazyOptional.empty();
-            }
-        };
-    }*/
-    //?}
 
     @Override
     public ItemStack getContainer() {

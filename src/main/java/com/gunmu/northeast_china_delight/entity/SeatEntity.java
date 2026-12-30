@@ -5,9 +5,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
-//? if >=1.20.5 {
 import net.minecraft.network.syncher.SynchedEntityData;
-//?}
 
 /**
  * 小板凳上的座位：一个看不见的实体，玩家坐上去就是骑着它。
@@ -44,15 +42,9 @@ public class SeatEntity extends Entity {
         }
     }
 
-    //? if <1.20.5 {
-    /*@Override
-    protected void defineSynchedData() {
-    }
-    *///?} else {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
     }
-    //?}
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {

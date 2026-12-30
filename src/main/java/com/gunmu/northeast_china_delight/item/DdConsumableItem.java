@@ -15,25 +15,4 @@ public class DdConsumableItem extends Item {
         super(properties);
     }
 
-    //? if <1.20.5 {
-    /*@Override
-    public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity consumer) {
-        ItemStack container = stack.getCraftingRemainingItem();
-        super.finishUsingItem(stack, level, consumer);
-        if (container.isEmpty()) {
-            return stack;
-        }
-        // 整堆吃完了：直接把手里的东西换成容器
-        if (stack.isEmpty()) {
-            return container;
-        }
-        // 还有剩（可堆叠的瓶装饮品）：容器塞进背包，手里这堆照旧
-        if (consumer instanceof Player player && !player.getAbilities().instabuild) {
-            if (!player.getInventory().add(container)) {
-                player.drop(container, false);
-            }
-        }
-        return stack;
-    }*/
-    //?}
 }

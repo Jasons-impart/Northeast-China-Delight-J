@@ -21,9 +21,6 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
-//? if <1.20.5 {
-/*import net.minecraft.world.InteractionHand;
-*///?}
 
 import java.util.List;
 
@@ -75,21 +72,12 @@ public class PlacedDishBlock extends DishBlock
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
-    //? if <1.20.5 {
-    /*@Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 InteractionHand hand, BlockHitResult hit)
-    {
-        return hand == InteractionHand.MAIN_HAND ? pickUp(state, level, pos, player) : InteractionResult.PASS;
-    }
-    *///?} else {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
                                                BlockHitResult hit)
     {
         return pickUp(state, level, pos, player);
     }
-    //?}
 
     /**
      * 潜行空手右键：方块收回背包。给的就是拆掉时战利品表掉的那些（盆装谜之炖菜连效果一起，见 MysteryStewPotBlock#getDrops）；

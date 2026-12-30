@@ -4,13 +4,8 @@ import com.gunmu.northeast_china_delight.NortheastChinaDelight;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
-//? if <1.20.2 {
-/*import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-*///?} else {
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
-//?}
 
 import java.util.function.Supplier;
 

@@ -4,9 +4,6 @@ import com.gunmu.northeast_china_delight.advancement.ModAdvancements;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.Direction;
-//? if <1.20.5 {
-/*import net.minecraft.world.InteractionHand;
-*///?}
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -89,21 +86,12 @@ public abstract class EdibleDishBlock extends PlacedDishBlock
         }
     }
 
-    //? if <1.20.5 {
-    /*@Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 InteractionHand hand, BlockHitResult hit)
-    {
-        return hand == InteractionHand.MAIN_HAND ? interact(state, level, pos, player) : InteractionResult.PASS;
-    }
-    *///?} else {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
                                                BlockHitResult hit)
     {
         return interact(state, level, pos, player);
     }
-    //?}
 
     private InteractionResult interact(BlockState state, Level level, BlockPos pos, Player player)
     {

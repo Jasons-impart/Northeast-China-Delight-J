@@ -107,19 +107,11 @@ public class DoorCurtainBlock extends Block {
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
 
-    //? if <1.20.2 {
-    /*@Override
-    public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        removeLowerHalf(level, pos, state, player);
-        super.playerWillDestroy(level, pos, state, player);
-    }
-    *///?} else {
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         removeLowerHalf(level, pos, state, player);
         return super.playerWillDestroy(level, pos, state, player);
     }
-    //?}
 
     /**
      * 门帘只能从上半格顶部木条处瞄准。破坏上半格时把下半格一并处理：

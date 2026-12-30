@@ -4,11 +4,7 @@ import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;
 
-//? if <1.20.2 {
-/*import net.minecraftforge.common.ForgeConfigSpec;
-*///?} else {
 import net.neoforged.neoforge.common.ModConfigSpec;
-//?}
 
 /**
  * 模组配置。
@@ -176,17 +172,6 @@ public final class NortheastChinaConfig
             "northeast_china_delight:vinegar",
             "northeast_china_delight:white_vinegar");
 
-    //? if <1.20.2 {
-    /*public static final ForgeConfigSpec SPEC;
-
-    public static final ForgeConfigSpec.DoubleValue WILD_WOOD_EAR_OAK_CHANCE;
-    public static final ForgeConfigSpec.DoubleValue WILD_WOOD_EAR_FOREST_CHANCE;
-    public static final ForgeConfigSpec.BooleanValue VILLAGE_FARM_CROPS_ENABLED;
-    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> VILLAGE_FARM_ALLOWED_CROPS;
-    public static final ForgeConfigSpec.BooleanValue CHEST_LOOT_ENABLED;
-    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> CHEST_LOOT_ALLOWED_ITEMS;
-    public static final ForgeConfigSpec.IntValue DISH_BITE_COOLDOWN_TICKS;
-    *///?} else {
     public static final ModConfigSpec SPEC;
 
     public static final ModConfigSpec.DoubleValue WILD_WOOD_EAR_OAK_CHANCE;
@@ -196,15 +181,10 @@ public final class NortheastChinaConfig
     public static final ModConfigSpec.BooleanValue CHEST_LOOT_ENABLED;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> CHEST_LOOT_ALLOWED_ITEMS;
     public static final ModConfigSpec.IntValue DISH_BITE_COOLDOWN_TICKS;
-    //?}
 
     static
     {
-        //? if <1.20.2 {
-        /*ForgeConfigSpec.Builder*/
-        //?} else {
         ModConfigSpec.Builder
-        //?}
         builder = configBuilder();
         builder.comment("世界生成").push("worldgen");
         WILD_WOOD_EAR_OAK_CHANCE = builder
@@ -223,9 +203,7 @@ public final class NortheastChinaConfig
                 .comment("村庄农田允许生成的作物，填写播种物品的完整注册 ID。",
                         "默认包含全部 16 种农田作物，空列表表示不生成任何本模组农田作物。")
                 .defineListAllowEmpty("village_farm_allowed_crops", DEFAULT_VILLAGE_FARM_CROPS,
-                        //? if >=1.20.5 {
                         () -> "northeast_china_delight:soybean",
-                        //?}
                         NortheastChinaConfig::isItemId);
         builder.pop();
 
@@ -238,9 +216,7 @@ public final class NortheastChinaConfig
                 .comment("箱子战利品允许生成的本模组物品，填写完整注册 ID。",
                         "默认包含全部 139 种现有候选，空列表表示不生成任何本模组箱子物品。")
                 .defineListAllowEmpty("allowed_items", DEFAULT_CHEST_LOOT_ITEMS,
-                        //? if >=1.20.5 {
                         () -> "northeast_china_delight:soybean",
-                        //?}
                         NortheastChinaConfig::isItemId);
         builder.pop();
 
@@ -254,15 +230,9 @@ public final class NortheastChinaConfig
     }
 
     /** 两个平台的 Builder 方法名完全一样，只有类型名不同，所以在这里分版本取。 */
-    //? if <1.20.2 {
-    /*private static ForgeConfigSpec.Builder configBuilder() {
-        return new ForgeConfigSpec.Builder();
-    }
-    *///?} else {
     private static ModConfigSpec.Builder configBuilder() {
         return new ModConfigSpec.Builder();
     }
-    //?}
 
     private static boolean isItemId(Object value)
     {

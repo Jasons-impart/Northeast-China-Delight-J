@@ -21,13 +21,9 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-//? if <1.20.5 {
-/*import net.minecraft.world.SimpleContainer;
-*///?} else {
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
-//?}
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -62,9 +58,7 @@ import java.util.Set;
  */
 public class GrillCampfireBlock extends CampfireBlock {
 
-    //? if >=1.20.2 {
     public static final MapCodec<GrillCampfireBlock> CODEC = simpleCodec(GrillCampfireBlock::new);
-    //?}
 
     /** 底下的火是灵魂营火（拆烤架时还原回灵魂营火） */
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty SOUL =
@@ -82,12 +76,10 @@ public class GrillCampfireBlock extends CampfireBlock {
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
-    //? if >=1.20.2 {
     @Override
     public MapCodec<CampfireBlock> codec() {
         return (MapCodec) CODEC;
     }
-    //?}
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -117,14 +109,7 @@ public class GrillCampfireBlock extends CampfireBlock {
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (state.getValue(LIT) && entity instanceof LivingEntity living) {
             float damage = state.getValue(SOUL) ? 2.0F : 1.0F;
-            //? if <1.20.5 {
-            /*if (!entity.fireImmune()
-                    && !net.minecraft.world.item.enchantment.EnchantmentHelper.hasFrostWalker(living)) {
-                entity.hurt(level.damageSources().inFire(), damage);
-            }*/
-            //?} else {
             entity.hurt(level.damageSources().campfire(), damage);
-            //?}
         }
     }
 
@@ -161,14 +146,6 @@ public class GrillCampfireBlock extends CampfireBlock {
     }
 
     @Override
-    //? if <1.20.5 {
-    /*public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 InteractionHand hand, BlockHitResult hit) {
-        InteractionResult result = this.useOnGrill(player.getItemInHand(hand), state, level, pos, player, hand, hit);
-        // PASS 表示「方块没管这次交互」，交给父类 —— 等于让手上的物品自己做事
-        return result == InteractionResult.PASS ? super.use(state, level, pos, player, hand, hit) : result;
-    }*/
-    //?} else {
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
         InteractionResult result = this.useOnGrill(stack, state, level, pos, player, hand, hit);
@@ -176,7 +153,6 @@ public class GrillCampfireBlock extends CampfireBlock {
                 ? super.useItemOn(stack, state, level, pos, player, hand, hit)
                 : ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
-    //?}
 
     /**
      * 交互主体：两个版本共用这一份实现，返回 {@link InteractionResult}，
@@ -441,11 +417,7 @@ public class GrillCampfireBlock extends CampfireBlock {
                     continue;
                 }
                 totalTicks = Math.max(1, vanilla.getCookingTime());
-                //? if <1.20.5 {
-                /*result = vanilla.assemble(new SimpleContainer(food), level.registryAccess());*/
-                //?} else {
                 result = vanilla.assemble(new SingleRecipeInput(food), level.registryAccess());
-                //?}
             }
 
             int step = Math.max(1, totalTicks / MAX_PROGRESS);
@@ -477,24 +449,14 @@ public class GrillCampfireBlock extends CampfireBlock {
 
     @Nullable
     private static CampfireCookingRecipe vanillaCampfireRecipe(Level level, ItemStack food) {
-        //? if <1.20.5 {
-        /*return level.getRecipeManager()
-                .getRecipeFor(RecipeType.CAMPFIRE_COOKING, new SimpleContainer(food), level)
-                .orElse(null);*/
-        //?} else {
         return level.getRecipeManager()
                 .getRecipeFor(RecipeType.CAMPFIRE_COOKING, new SingleRecipeInput(food), level)
                 .map(RecipeHolder::value)
                 .orElse(null);
-        //?}
     }
 
     public static void install(Level level, BlockPos pos, BlockState campfire, CampfireBlockEntity oldFire) {
-        //? if <1.20.5 {
-        /*CompoundTag oldTag = oldFire.saveWithoutMetadata();*/
-        //?} else {
         CompoundTag oldTag = oldFire.saveWithoutMetadata(level.registryAccess());
-        //?}
         int[] oldCookingTimes = oldTag.getIntArray("CookingTimes");
         int[] oldCookingTotalTimes = oldTag.getIntArray("CookingTotalTimes");
 
@@ -559,15 +521,6 @@ public class GrillCampfireBlock extends CampfireBlock {
                 .setValue(FACING, state.getValue(FACING));
     }
 
-    //? if <1.20.2 {
-    /*@Override
-    public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (!level.isClientSide && player.isCreative()) {
-            CREATIVE_BREAKING.get().add(pos.immutable());
-        }
-        super.playerWillDestroy(level, pos, state, player);
-    }
-    *///?} else {
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (!level.isClientSide && player.isCreative()) {
@@ -575,7 +528,6 @@ public class GrillCampfireBlock extends CampfireBlock {
         }
         return super.playerWillDestroy(level, pos, state, player);
     }
-    //?}
 
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {

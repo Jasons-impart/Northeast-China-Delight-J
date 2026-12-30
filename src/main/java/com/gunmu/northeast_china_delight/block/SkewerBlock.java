@@ -3,9 +3,7 @@ package com.gunmu.northeast_china_delight.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
-//? if >=1.20.5 {
 import net.minecraft.world.ItemInteractionResult;
-//?}
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -104,15 +102,6 @@ public class SkewerBlock extends Block
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
 
-    //? if <1.20.5 {
-    /*@Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 InteractionHand hand, BlockHitResult hitResult)
-    {
-        advance(state, level, pos);
-        return InteractionResult.sidedSuccess(level.isClientSide());
-    }*/
-    //?} else {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
                                                Player player, BlockHitResult hitResult)
@@ -127,7 +116,6 @@ public class SkewerBlock extends Block
         advance(state, level, pos);
         return ItemInteractionResult.sidedSuccess(level.isClientSide());
     }
-    //?}
 
     private InteractionResult advance(BlockState state, Level level, BlockPos pos)
     {
@@ -144,21 +132,12 @@ public class SkewerBlock extends Block
         return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
-    //? if <1.20.2 {
-    /*@Override
-    public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player)
-    {
-        markCreativeBreak(level, pos, state, player);
-        super.playerWillDestroy(level, pos, state, player);
-    }
-    *///?} else {
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player)
     {
         markCreativeBreak(level, pos, state, player);
         return super.playerWillDestroy(level, pos, state, player);
     }
-    //?}
 
     private void markCreativeBreak(Level level, BlockPos pos, BlockState state, Player player)
     {

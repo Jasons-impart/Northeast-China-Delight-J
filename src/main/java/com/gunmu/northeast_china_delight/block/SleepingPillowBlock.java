@@ -472,35 +472,18 @@ public class SleepingPillowBlock extends FacingDecorBlock
         }
     }
 
-    //? if <1.20.5 {
-    /*@Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 net.minecraft.world.InteractionHand hand, BlockHitResult hitResult)
-    {
-        return trySleep(state, level, pos, player);
-    }
-    *///?} else {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
                                                BlockHitResult hitResult)
     {
         return trySleep(state, level, pos, player);
     }
-    //?}
 
-    //? if <1.20.2 {
-    /*@Override
-    public boolean isBed(BlockState state, BlockGetter level, BlockPos pos, @Nullable Entity sleeper)
-    {
-        return true;
-    }
-    *///?} else {
     @Override
     public boolean isBed(BlockState state, BlockGetter level, BlockPos pos, LivingEntity sleeper)
     {
         return true;
     }
-    //?}
 
     @Override
     public void setBedOccupied(BlockState state, Level level, BlockPos pos, LivingEntity sleeper, boolean occupied)
@@ -526,19 +509,6 @@ public class SleepingPillowBlock extends FacingDecorBlock
         return (chosen == null ? state.getValue(FACING) : chosen).getOpposite();
     }
 
-    //? if <1.20.2 {
-    /*@Override
-    public Optional<Vec3> getRespawnPosition(BlockState state, EntityType<?> type,
-                                             LevelReader levelReader, BlockPos pos,
-                                             float orientation, @Nullable LivingEntity entity)
-    {
-        if (!(levelReader instanceof Level level) || !BedBlock.canSetSpawn(level))
-        {
-            return Optional.empty();
-        }
-        return BedBlock.findStandUpPosition(type, level, pos, state.getValue(FACING), orientation);
-    }
-    *///?} else {
     @Override
     public Optional<ServerPlayer.RespawnPosAngle> getRespawnPosition(BlockState state, EntityType<?> type,
                                                                       LevelReader levelReader, BlockPos pos,
@@ -551,6 +521,5 @@ public class SleepingPillowBlock extends FacingDecorBlock
         return BedBlock.findStandUpPosition(type, level, pos, state.getValue(FACING), orientation)
                 .map(standPosition -> ServerPlayer.RespawnPosAngle.of(standPosition, pos));
     }
-    //?}
 
 }

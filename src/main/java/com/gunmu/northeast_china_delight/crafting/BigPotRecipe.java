@@ -188,11 +188,7 @@ public record BigPotRecipe(ResourceLocation id, @Nullable Liquid liquid, List<En
     }
 
     private static Ingredient ingredient(JsonElement element) {
-        //? if <1.20.5 {
-        /*return Ingredient.fromJson(element);
-        *///?} else {
         return Ingredient.CODEC_NONEMPTY.parse(JsonOps.INSTANCE, element).getOrThrow();
-        //?}
     }
 
     private static ItemStack decodeItem(JsonObject json, String field) {

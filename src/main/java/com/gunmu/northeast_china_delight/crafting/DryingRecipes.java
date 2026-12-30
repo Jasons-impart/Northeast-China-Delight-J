@@ -56,13 +56,8 @@ public final class DryingRecipes {
 
     public static List<Recipe> all(RecipeManager manager) {
         List<Recipe> recipes = new ArrayList<>();
-        //? if <1.20.5 {
-        /*for (DryingDataRecipe entry : manager.getAllRecipesFor(ModDryingRecipes.TYPE.get())) {
-            Recipe recipe = entry.rule(entry.getId());
-        *///?} else {
         for (var entry : manager.getAllRecipesFor(ModDryingRecipes.TYPE.get())) {
             Recipe recipe = entry.value().rule(entry.id());
-        //?}
             if (recipe != null) {
                 recipes.add(recipe);
             }

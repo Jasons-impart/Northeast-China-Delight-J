@@ -11,16 +11,8 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
-//? if <1.20.2 {
-/*import net.minecraftforge.gametest.GameTestHolder;
-*///?} else {
 import net.neoforged.neoforge.gametest.GameTestHolder;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.gametest.PrefixGameTestTemplate;
-*///?} else {
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
-//?}
 
 @GameTestHolder(NortheastChinaDelight.MODID)
 @PrefixGameTestTemplate(false)
@@ -30,11 +22,7 @@ public final class NortheastOutfitGameTests {
     }
 
     private static Player mockPlayer(GameTestHelper helper) {
-        //? if <1.20.5 {
-        /*return helper.makeMockPlayer();
-        *///?} else {
         return helper.makeMockPlayer(GameType.CREATIVE);
-        //?}
     }
 
     private static void equipOutfit(Player player) {

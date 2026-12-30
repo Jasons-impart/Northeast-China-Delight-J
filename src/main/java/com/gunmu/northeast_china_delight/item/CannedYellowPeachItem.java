@@ -33,28 +33,4 @@ public class CannedYellowPeachItem extends BlockItem
         return super.useOn(context);
     }
 
-    //? if <1.20.5 {
-    /*@Override
-    public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity consumer)
-    {
-        ItemStack container = stack.getCraftingRemainingItem();
-        super.finishUsingItem(stack, level, consumer);
-        if (container.isEmpty())
-        {
-            return stack;
-        }
-        if (stack.isEmpty())
-        {
-            return container;
-        }
-        if (consumer instanceof Player player && !player.getAbilities().instabuild)
-        {
-            if (!player.getInventory().add(container))
-            {
-                player.drop(container, false);
-            }
-        }
-        return stack;
-    }
-    *///?}
 }

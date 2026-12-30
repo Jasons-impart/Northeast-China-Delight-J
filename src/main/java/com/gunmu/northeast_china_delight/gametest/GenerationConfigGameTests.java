@@ -40,15 +40,9 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.phys.Vec3;
-//? if <1.20.2 {
-/*import net.minecraftforge.common.loot.LootModifier;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
-*///?} else {
 import net.neoforged.neoforge.common.loot.LootModifier;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
-//?}
 
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -156,20 +150,12 @@ public final class GenerationConfigGameTests {
     private static LootContext context(GameTestHelper helper, String tableId, long seed) {
         var builder = new LootContext.Builder(chestParams(helper))
                 .withQueriedLootTableId(DdIds.parse(tableId)).withOptionalRandomSeed(seed);
-        //? if <1.20.5 {
-        /*return builder.create(null);
-        *///?} else {
         return builder.create(Optional.empty());
-        //?}
     }
 
     private static LootTable table(GameTestHelper helper, String tableId) {
-        //? if <1.20.5 {
-        /*return helper.getLevel().getServer().getLootData().getLootTable(DdIds.parse(tableId));
-        *///?} else {
         return helper.getLevel().getServer().reloadableRegistries()
                 .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, DdIds.parse(tableId)));
-        //?}
     }
 
     private static boolean ownItem(ItemStack stack) {
@@ -302,11 +288,7 @@ public final class GenerationConfigGameTests {
         }
         for (String tableId : COURTYARD_TABLES) {
             var id = DdIds.parse(tableId);
-            //? if <1.20.5 {
-            /*String folder = "loot_tables";
-            *///?} else {
             String folder = "loot_table";
-            //?}
             var json = resource(id.getNamespace() + "/" + folder + "/" + id.getPath() + ".json");
             for (var pool : json.getAsJsonArray("pools")) {
                 for (var entry : pool.getAsJsonObject().getAsJsonArray("entries")) {

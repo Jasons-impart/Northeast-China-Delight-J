@@ -76,17 +76,10 @@ public final class PoundingRecipes {
      */
     public static Ingredient water() {
         Ingredient containers = Ingredient.of(Items.WATER_BUCKET, ModItems.WATER_BASIN.get());
-        //? if <1.20.5 {
-        /*net.minecraft.nbt.CompoundTag potion = new net.minecraft.nbt.CompoundTag();
-        potion.putString("Potion", "minecraft:water");
-        return net.minecraftforge.common.crafting.CompoundIngredient.of(containers,
-                net.minecraftforge.common.crafting.PartialNBTIngredient.of(Items.POTION, potion));
-        *///?} else {
         return net.neoforged.neoforge.common.crafting.CompoundIngredient.of(containers,
                 net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(false,
                         net.minecraft.world.item.alchemy.PotionContents.createItemStack(Items.POTION,
                                 net.minecraft.world.item.alchemy.Potions.WATER)));
-        //?}
     }
 
     /**
@@ -395,13 +388,8 @@ public final class PoundingRecipes {
 
     public static List<Recipe> all(RecipeManager manager) {
         List<Recipe> recipes = new ArrayList<>();
-        //? if <1.20.5 {
-        /*for (PoundDataRecipe entry : manager.getAllRecipesFor(ModPoundRecipes.TYPE.get())) {
-            Recipe recipe = entry.rule(entry.getId());
-        *///?} else {
         for (var entry : manager.getAllRecipesFor(ModPoundRecipes.TYPE.get())) {
             Recipe recipe = entry.value().rule(entry.id());
-        //?}
             if (recipe != null) {
                 recipes.add(recipe);
             }
@@ -539,20 +527,12 @@ public final class PoundingRecipes {
     }
 
     private static boolean same(ItemStack a, ItemStack b) {
-        //? if <1.20.5 {
-        /*return ItemStack.isSameItemSameTags(a, b);
-        *///?} else {
         return ItemStack.isSameItemSameComponents(a, b);
-        //?}
     }
 
     @Nullable
     public static Recipe byId(RecipeManager manager, ResourceLocation id) {
-        //? if <1.20.5 {
-        /*var loaded = manager.byKey(id).orElse(null);
-        *///?} else {
         var loaded = manager.byKey(id).map(entry -> entry.value()).orElse(null);
-        //?}
         return loaded instanceof PoundDataRecipe recipe ? recipe.rule(id) : null;
     }
 }

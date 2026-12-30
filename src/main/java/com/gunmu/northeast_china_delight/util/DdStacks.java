@@ -1,8 +1,6 @@
 package com.gunmu.northeast_china_delight.util;
 
-//? if >=1.20.5 {
 import net.minecraft.core.component.DataComponents;
-//?}
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -17,11 +15,7 @@ public final class DdStacks {
     }
 
     public static void hurtAndBreak(ItemStack stack, int amount, Player player, InteractionHand hand) {
-        //? if <1.20.5 {
-        /*stack.hurtAndBreak(amount, player, broken -> broken.broadcastBreakEvent(hand));*/
-        //?} else {
         stack.hurtAndBreak(amount, player, LivingEntity.getSlotForHand(hand));
-        //?}
     }
 
     /**
@@ -30,43 +24,21 @@ public final class DdStacks {
      * （1.20.1 在 hurtAndBreak 里记；1.21.1 原版放在发事件的 ServerPlayer#onEquippedItemBroken 里，这里不走那条，自己记）
      */
     public static void hurtAndBreakSilently(ItemStack stack, int amount, Player player) {
-        //? if <1.20.5 {
-        /*stack.hurtAndBreak(amount, player, broken -> { });*/
-        //?} else {
         if (player.level() instanceof net.minecraft.server.level.ServerLevel level) {
             stack.hurtAndBreak(amount, level, player,
                     item -> player.awardStat(net.minecraft.stats.Stats.ITEM_BROKEN.get(item)));
         }
-        //?}
     }
 
     public static void consume(ItemStack stack, int amount, Player player) {
-        //? if <1.20.5 {
-        /*if (!DdPlayers.hasInfiniteMaterials(player)) {
-            stack.shrink(amount);
-        }*/
-        //?} else {
         stack.consume(amount, player);
-        //?}
     }
 
     public static ItemStack consumeAndReturn(ItemStack stack, int amount, Player player) {
-        //? if <1.20.5 {
-        /*ItemStack taken = stack.copyWithCount(amount);
-        if (!DdPlayers.hasInfiniteMaterials(player)) {
-            stack.shrink(amount);
-        }
-        return taken;*/
-        //?} else {
         return stack.consumeAndReturn(amount, player);
-        //?}
     }
 
     public static boolean isEdible(ItemStack stack) {
-        //? if <1.20.5 {
-        /*return stack.isEdible();*/
-        //?} else {
         return stack.has(DataComponents.FOOD);
-        //?}
     }
 }

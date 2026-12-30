@@ -23,9 +23,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-//? if >=1.20.5 {
 import net.minecraft.world.ItemInteractionResult;
-//?}
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -49,13 +47,8 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-//? if <1.20.2 {
-/*import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.items.IItemHandler;
-*///?} else {
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
-//?}
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -312,18 +305,6 @@ public class Vat extends Block implements EntityBlock {
     }
 
     @Override
-    //? if <1.20.5 {
-    /*public @NotNull InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                          InteractionHand hand, BlockHitResult hit) {
-        ItemStack stack = player.getItemInHand(hand);
-        InteractionResult itemResult = vatUseItem(stack, state, level, pos, player, hand, hit);
-        if (itemResult != InteractionResult.PASS || hand != InteractionHand.MAIN_HAND) {
-            return itemResult;
-        }
-        // 1.21.1 里这是两个方法：useItemOn 答「交给默认交互」时才轮到「空手右键」这一套
-        return vatUseWithdrawn(state, level, pos, player, hit);
-    }*/
-    //?} else {
     protected @NotNull ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                                        Player player, InteractionHand hand, BlockHitResult hit) {
         InteractionResult result = vatUseItem(stack, state, level, pos, player, hand, hit);
@@ -331,7 +312,6 @@ public class Vat extends Block implements EntityBlock {
                 ? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
                 : ItemInteractionResult.sidedSuccess(level.isClientSide());
     }
-    //?}
 
     /** 拿着东西右键大缸（两个版本共用的实现，由上面的壳子翻译返回值） */
     private @NotNull InteractionResult vatUseItem(ItemStack stack, BlockState state, Level level, BlockPos pos,
@@ -605,13 +585,11 @@ public class Vat extends Block implements EntityBlock {
     }
 
     /** 空手右键：取回石头/地毯、取出成品、逐个取泡菜 */
-    //? if >=1.20.5 {
     @Override
     protected @NotNull InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
                                                         Player player, BlockHitResult hit) {
         return vatUseWithdrawn(state, level, pos, player, hit);
     }
-    //?}
 
     /** 空手右键：取回石头/地毯、取出成品、逐个取泡菜（两个版本共用） */
     private @NotNull InteractionResult vatUseWithdrawn(BlockState state, Level level, BlockPos pos,
@@ -735,22 +713,14 @@ public class Vat extends Block implements EntityBlock {
     }
 
     @Override
-    //? if <1.20.2 {
-    /*public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-    *///?} else {
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-    //?}
         VatBlockEntity vat = vatAt(level, pos);
         if (!level.isClientSide && vat != null) {
             // 封口物直接还给玩家；缸里的东西在 onRemove 里掉落，爆炸、指令拆掉时也一样
             give(player, vat.takePress());
             give(player, vat.takeCover());
         }
-        //? if <1.20.2 {
-        /*super.playerWillDestroy(level, pos, state, player);
-        *///?} else {
         return super.playerWillDestroy(level, pos, state, player);
-        //?}
     }
 
     @Override
@@ -1148,12 +1118,6 @@ public class Vat extends Block implements EntityBlock {
 
     @Nullable
     private static IItemHandler itemHandlerAt(Level level, BlockPos pos, Direction side) {
-        //? if <1.20.2 {
-        /*BlockEntity blockEntity = level.getBlockEntity(pos);
-        return blockEntity == null ? null
-                : blockEntity.getCapability(ForgeCapabilities.ITEM_HANDLER, side).orElse(null);
-        *///?} else {
         return level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side);
-        //?}
     }
 }

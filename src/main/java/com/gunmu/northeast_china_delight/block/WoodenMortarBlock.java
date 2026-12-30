@@ -15,9 +15,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-//? if >=1.20.5 {
 import net.minecraft.world.ItemInteractionResult;
-//?}
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -74,9 +72,7 @@ import java.util.List;
  */
 public class WoodenMortarBlock extends BaseEntityBlock {
 
-    //? if >=1.20.2 {
     public static final MapCodec<WoodenMortarBlock> CODEC = simpleCodec(WoodenMortarBlock::new);
-    //?}
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -113,12 +109,10 @@ public class WoodenMortarBlock extends BaseEntityBlock {
                 .setValue(MALLET_FACING, Direction.NORTH));
     }
 
-    //? if >=1.20.2 {
     @Override
     public MapCodec<WoodenMortarBlock> codec() {
         return CODEC;
     }
-    //?}
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
@@ -150,7 +144,6 @@ public class WoodenMortarBlock extends BaseEntityBlock {
                 .setValue(STATE, 0);
     }
 
-    //? if >=1.20.5 {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos,
                                              Player player, InteractionHand hand, BlockHitResult hit) {
@@ -172,22 +165,6 @@ public class WoodenMortarBlock extends BaseEntityBlock {
         InteractionResult r = onTakeResult(state, level, pos, player);
         return r == null ? InteractionResult.PASS : r;
     }
-    //?} else {
-    /*@Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 InteractionHand hand, BlockHitResult hit) {
-        if (hand != InteractionHand.MAIN_HAND) {
-            return InteractionResult.PASS;
-        }
-        ItemStack held = player.getItemInHand(hand);
-        InteractionResult result = onUse(held, state, level, pos, player);
-        if (result != InteractionResult.PASS) {
-            return result;
-        }
-        InteractionResult take = onTakeResult(state, level, pos, player);
-        return take == null ? InteractionResult.PASS : take;
-    }
-    *///?}
 
     /**
      * 手持物品交互：装料 或用工具加工。返回 InteractionResult.PASS 表示没接住，交给空手分支。
@@ -609,11 +586,9 @@ public class WoodenMortarBlock extends BaseEntityBlock {
         if (tool.is(ModItems.WOODEN_MALLET.get())) {
             ModAdvancements.award(serverPlayer, ModAdvancements.POUND, "pound");
         }
-        //? if >=1.20.5 {
         else if (tool.is(Items.MACE)) {
             ModAdvancements.award(serverPlayer, ModAdvancements.MACE_POUND, "pound");
         }
-        //?}
     }
 
     /**

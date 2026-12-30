@@ -24,26 +24,16 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
-//? if <1.20.5 {
-/*import net.minecraft.core.RegistryAccess;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.world.Container;
-*///?} else {
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.crafting.RecipeInput;
-//?}
 
 import java.util.ArrayList;
 import java.util.List;
 
 public final class GrillDataRecipe implements Recipe<
-        //? if <1.20.5 {
-        /*Container
-        *///?} else {
         RecipeInput
-        //?}
         > {
 
     private final JsonObject config;
@@ -131,11 +121,7 @@ public final class GrillDataRecipe implements Recipe<
         if (json == null) {
             throw new JsonParseException("烤架配方缺少 input");
         }
-        //? if <1.20.5 {
-        /*Ingredient ingredient = Ingredient.fromJson(json);
-        *///?} else {
         Ingredient ingredient = Ingredient.CODEC_NONEMPTY.parse(JsonOps.INSTANCE, json).getOrThrow();
-        //?}
         if (ingredient.isEmpty()) {
             throw new JsonParseException("烤架配方的食材或调料不能为空");
         }
@@ -155,22 +141,14 @@ public final class GrillDataRecipe implements Recipe<
 
     @Override
     public boolean matches(
-            //? if <1.20.5 {
-            /*Container input,
-            *///?} else {
             RecipeInput input,
-            //?}
             Level level) {
         return false;
     }
 
     @Override
     public ItemStack assemble(
-            //? if <1.20.5 {
-            /*Container input, RegistryAccess registries
-            *///?} else {
             RecipeInput input, HolderLookup.Provider registries
-            //?}
     ) {
         return getResultItem(registries);
     }
@@ -182,11 +160,7 @@ public final class GrillDataRecipe implements Recipe<
 
     @Override
     public ItemStack getResultItem(
-            //? if <1.20.5 {
-            /*RegistryAccess registries
-            *///?} else {
             HolderLookup.Provider registries
-            //?}
     ) {
         return this.rule == null ? ItemStack.EMPTY : this.rule.result().copy();
     }
@@ -211,12 +185,6 @@ public final class GrillDataRecipe implements Recipe<
         return false;
     }
 
-    //? if <1.20.5 {
-    /*@Override
-    public ResourceLocation getId() {
-        return this.id;
-    }
-    *///?}
 
     @Override
     public RecipeSerializer<?> getSerializer() {
@@ -229,22 +197,6 @@ public final class GrillDataRecipe implements Recipe<
     }
 
     public static final class Serializer implements RecipeSerializer<GrillDataRecipe> {
-        //? if <1.20.5 {
-        /*@Override
-        public GrillDataRecipe fromJson(ResourceLocation id, JsonObject json) {
-            return new GrillDataRecipe(GsonHelper.getAsJsonObject(json, "config"), id);
-        }
-
-        @Override
-        public GrillDataRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buffer) {
-            return new GrillDataRecipe(JsonParser.parseString(buffer.readUtf()).getAsJsonObject(), id);
-        }
-
-        @Override
-        public void toNetwork(FriendlyByteBuf buffer, GrillDataRecipe recipe) {
-            buffer.writeUtf(recipe.config.toString());
-        }
-        *///?} else {
         private static final MapCodec<GrillDataRecipe> CODEC = Codec.PASSTHROUGH.fieldOf("config")
                 .flatXmap(dynamic -> {
                     try {
@@ -271,6 +223,5 @@ public final class GrillDataRecipe implements Recipe<
         public StreamCodec<RegistryFriendlyByteBuf, GrillDataRecipe> streamCodec() {
             return STREAM_CODEC;
         }
-        //?}
     }
 }

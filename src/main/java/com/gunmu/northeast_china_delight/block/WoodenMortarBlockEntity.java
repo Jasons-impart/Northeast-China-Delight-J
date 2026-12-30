@@ -223,23 +223,14 @@ public class WoodenMortarBlockEntity extends BlockEntity {
     }
 
     @Override
-    //? if <1.20.5 {
-    /*protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
-        this.writeToTag(tag, NbtOps.INSTANCE);
-    }*/
-    //?} else {
     protected void saveAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         this.writeToTag(tag, nbtOps(registries));
     }
-    //?}
 
-    //? if >=1.20.5 {
     private static DynamicOps<Tag> nbtOps(@Nullable net.minecraft.core.HolderLookup.Provider registries) {
         return registries != null ? registries.createSerializationContext(NbtOps.INSTANCE) : NbtOps.INSTANCE;
     }
-    //?}
 
     private void writeToTag(CompoundTag tag, DynamicOps<Tag> ops) {
         if (this.recipeId != null) {
@@ -283,17 +274,10 @@ public class WoodenMortarBlockEntity extends BlockEntity {
     }
 
     @Override
-    //? if <1.20.5 {
-    /*public void load(CompoundTag tag) {
-        super.load(tag);
-        this.readFromTag(tag, NbtOps.INSTANCE);
-    }*/
-    //?} else {
     protected void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.readFromTag(tag, nbtOps(registries));
     }
-    //?}
 
     private void readFromTag(CompoundTag tag, DynamicOps<Tag> ops) {
         this.recipeId = tag.contains("PoundRecipe") ? ResourceLocation.tryParse(tag.getString("PoundRecipe")) : null;
@@ -345,17 +329,9 @@ public class WoodenMortarBlockEntity extends BlockEntity {
     }
 
     @Override
-    //? if <1.20.5 {
-    /*public CompoundTag getUpdateTag() {
-        CompoundTag tag = new CompoundTag();
-        this.writeToTag(tag, NbtOps.INSTANCE);
-        return tag;
-    }*/
-    //?} else {
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         this.writeToTag(tag, nbtOps(registries));
         return tag;
     }
-    //?}
 }

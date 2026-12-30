@@ -36,13 +36,8 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
-//? if <1.20.2 {
-/*import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.items.IItemHandler;
-*///?} else {
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
-//?}
 
 import java.util.HashSet;
 import java.util.Set;
@@ -366,13 +361,7 @@ public final class BigPotCooking {
 
     @Nullable
     private static IItemHandler itemHandlerAt(Level level, BlockPos pos, Direction side) {
-        //? if <1.20.2 {
-        /*net.minecraft.world.level.block.entity.BlockEntity blockEntity = level.getBlockEntity(pos);
-        return blockEntity == null ? null
-                : blockEntity.getCapability(ForgeCapabilities.ITEM_HANDLER, side).orElse(null);
-        *///?} else {
         return level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side);
-        //?}
     }
 
     private static void popOutSafe(Level level, BlockPos pos, BlockState state, ItemStack stack) {

@@ -13,10 +13,8 @@ import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
-//? if >=1.20.5 {
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.gui.widgets.IRecipeWidget;
-//?}
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
@@ -36,11 +34,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.BlockState;
-//? if <1.20.2 {
-/*import net.minecraftforge.client.model.data.ModelData;
-*///?} else {
 import net.neoforged.neoforge.client.model.data.ModelData;
-//?}
 
 import java.util.List;
 
@@ -90,20 +84,12 @@ public class GrillRecipeCategory implements IRecipeCategory<GrillJeiRecipe> {
     public GrillRecipeCategory(IGuiHelper guiHelper) {
         this.guiHelper = guiHelper;
         this.icon = new StationIcon();
-        //? if <1.20.5 {
-        /*this.arrow = guiHelper.createDrawable(WIDGETS, ARROW_U, ARROW_V, ARROW_W, ARROW_H);*/
-        //?} else {
         this.arrow = guiHelper.getRecipeArrow();
-        //?}
         this.background = guiHelper.createBlankDrawable(WIDTH, HEIGHT);
     }
 
     private static IRecipeSlotBuilder withSlotBackground(IRecipeSlotBuilder slot, IGuiHelper guiHelper) {
-        //? if <1.20.5 {
-        /*return slot.setBackground(guiHelper.getSlotDrawable(), -1, -1);*/
-        //?} else {
         return slot.setStandardSlotBackground();
-        //?}
     }
 
     @Override
@@ -165,15 +151,6 @@ public class GrillRecipeCategory implements IRecipeCategory<GrillJeiRecipe> {
     @Override
     public void draw(GrillJeiRecipe recipe, IRecipeSlotsView slotsView, GuiGraphics graphics,
                      double mouseX, double mouseY) {
-        //? if <1.20.5 {
-        /*drawStation(graphics, STATION_X + STATION_SIZE / 2.0F, STATION_Y + STATION_SIZE / 2.0F, STATION_SCALE);
-        drawSeasoningAmounts(graphics, recipe.seasonings());
-        this.arrow.draw(graphics, ARROW_X, ARROW_Y);
-        Component text = timeText(recipe.seconds());
-        Font font = Minecraft.getInstance().font;
-        int x = ARROW_X + (this.arrow.getWidth() - font.width(text)) / 2;
-        graphics.drawString(font, text, Math.max(0, x), TIME_Y, TIME_COLOR, false);*/
-        //?}
     }
 
     /**
@@ -210,14 +187,12 @@ public class GrillRecipeCategory implements IRecipeCategory<GrillJeiRecipe> {
         return Component.translatable("jei.northeast_china_delight.time.minutes_seconds", seconds / 60, seconds % 60);
     }
 
-    //? if >=1.20.5 {
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, GrillJeiRecipe recipe, IFocusGroup focuses) {
         builder.addWidget(new StationWidget());
         builder.addWidget(new SeasoningAmountWidget(recipe.seasonings()));
         builder.addWidget(new TimeWidget(this.arrow, recipe.seconds()));
     }
-    //?}
 
     /**
      * 画「营火烤架」：直接拿游戏里的方块模型 + 铁条几何来渲染，
@@ -284,7 +259,6 @@ public class GrillRecipeCategory implements IRecipeCategory<GrillJeiRecipe> {
                 : null;
     }
 
-    //? if >=1.20.5 {
     /** 页面中间那台营火烤架。控件最后绘制，所以不会被槽位盖住 */
     private static final class StationWidget implements IRecipeWidget {
 
@@ -335,5 +309,4 @@ public class GrillRecipeCategory implements IRecipeCategory<GrillJeiRecipe> {
         }
     }
 
-    //?}
 }

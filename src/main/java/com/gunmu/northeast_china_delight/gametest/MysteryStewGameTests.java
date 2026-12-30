@@ -26,9 +26,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-//? if >=1.20.2 {
 import net.minecraft.server.level.ClientInformation;
-//?}
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -42,13 +40,8 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-//? if <1.20.5 {
-/*import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
-*///?} else {
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
-//?}
 
 import java.util.List;
 import java.util.UUID;
@@ -61,22 +54,13 @@ public final class MysteryStewGameTests {
     }
 
     private static Player mockCreativePlayer(GameTestHelper helper) {
-        //? if <1.20.5 {
-        /*return helper.makeMockPlayer();
-        *///?} else {
         return helper.makeMockPlayer(GameType.CREATIVE);
-        //?}
     }
 
     private static ServerPlayer serverPlayer(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        //? if >=1.20.2 {
         return new ServerPlayer(level.getServer(), level,
                 new GameProfile(UUID.randomUUID(), "test-mock-player"), ClientInformation.createDefault());
-        //?} else {
-        /*return new ServerPlayer(level.getServer(), level,
-                new GameProfile(UUID.randomUUID(), "test-mock-player"));
-        *///?}
     }
 
     @GameTest(template = "empty")
@@ -113,13 +97,8 @@ public final class MysteryStewGameTests {
         BigPotCooking.serverTick(level, target, level.getBlockState(target), pot);
         helper.assertTrue(pot.hasResult() && pot.result().is(ModItems.MYSTERY_STEW.get()),
                 "这锅应煮成盆装谜之炖菜");
-        //? if <1.20.5 {
-        /*helper.assertTrue(pot.saveWithFullMetadata().getBoolean("ChallengeMysteryStew"),
-                "这锅应设置挑战标记");
-        *///?} else {
         helper.assertTrue(pot.saveWithFullMetadata(level.registryAccess()).getBoolean("ChallengeMysteryStew"),
                 "这锅应设置挑战标记");
-        //?}
 
         ItemStack basin = new ItemStack(ModItems.LARGE_BASIN.get());
         player.setItemInHand(InteractionHand.MAIN_HAND, basin);
@@ -128,27 +107,13 @@ public final class MysteryStewGameTests {
         helper.assertTrue(player.getInventory().items.stream()
                         .anyMatch(stack -> stack.is(ModItems.MYSTERY_STEW.get())),
                 "玩家应拿到盆装谜之炖菜");
-        //? if <1.20.5 {
-        /*helper.assertTrue(!pot.saveWithFullMetadata().getBoolean("ChallengeMysteryStew"),
-                "盛出时应取走挑战标记");
-        *///?} else {
         helper.assertTrue(!pot.saveWithFullMetadata(level.registryAccess()).getBoolean("ChallengeMysteryStew"),
                 "盛出时应取走挑战标记");
-        //?}
         helper.assertTrue(player.getServer() != null, "测试玩家应绑定服务器");
-        //? if <1.20.2 {
-        /*var advancement = level.getServer().getAdvancements()
-                .getAdvancement(ModAdvancements.MYSTERY_STEW_FEAST);
-        *///?} else {
         var advancement = level.getServer().getAdvancements()
                 .get(ModAdvancements.MYSTERY_STEW_FEAST);
-        //?}
         helper.assertTrue(advancement != null, "应能加载谜之炖菜挑战进度");
-        //? if <1.20.2 {
-        /*helper.assertTrue(advancement.getCriteria().containsKey("cook"), "挑战进度应有 cook 判据");
-        *///?} else {
         helper.assertTrue(advancement.value().criteria().containsKey("cook"), "挑战进度应有 cook 判据");
-        //?}
         helper.assertTrue(player.getAdvancements().getOrStartProgress(advancement).isDone(),
                 "挑战锅盛出后应完成谜之炖菜挑战进度");
         helper.succeed();
@@ -186,13 +151,6 @@ public final class MysteryStewGameTests {
     public static void bowlWritesEveryEffectToItsTag(GameTestHelper helper) {
         List<MysteryStewEffects.Entry> effects = mixedEffects();
         ItemStack stew = MysteryStewEffects.bowl(effects);
-        //? if <1.20.5 {
-        /*CompoundTag tag = stew.getTag();
-        ListTag raw = tag == null ? new ListTag() : tag.getList("Effects", Tag.TAG_COMPOUND);
-        helper.assertTrue(raw.size() == effects.size(),
-                "直接盛出的碗 NBT 应写入 " + effects.size() + " 种效果，实际为 "
-                        + raw.size() + " 种：" + raw);
-        *///?}
         assertEffects(helper, "直接盛出的碗", effects, MysteryStewEffects.readBowl(stew));
         helper.succeed();
     }
@@ -217,13 +175,8 @@ public final class MysteryStewGameTests {
         BlockPos target = placeBasin(helper, level, player, effects);
 
         MysteryStewPotBlockEntity pot = (MysteryStewPotBlockEntity) level.getBlockEntity(target);
-        //? if <1.20.5 {
-        /*CompoundTag saved = pot.saveWithFullMetadata();
-        pot.load(saved);
-        *///?} else {
         CompoundTag saved = pot.saveWithFullMetadata(level.registryAccess());
         pot.loadWithComponents(saved, level.registryAccess());
-        //?}
         assertEffects(helper, "方块实体存读档后", effects, pot.effects());
 
         ItemStack served = serve(helper, level, player, target);
@@ -330,11 +283,7 @@ public final class MysteryStewGameTests {
     }
 
     private static String advancementPath(String name) {
-        //? if <1.20.5 {
-        /*return "advancements/" + name;
-        *///?} else {
         return "advancement/" + name;
-        //?}
     }
 
     private static void assertEffectCombo(GameTestHelper helper, JsonObject criteria,
@@ -407,11 +356,7 @@ public final class MysteryStewGameTests {
         ItemStack bowl = new ItemStack(Items.BOWL);
         player.setItemInHand(InteractionHand.MAIN_HAND, bowl);
         BlockHitResult serveHit = new BlockHitResult(Vec3.atCenterOf(target), Direction.UP, target, false);
-        //? if <1.20.5 {
-        /*level.getBlockState(target).use(level, player, InteractionHand.MAIN_HAND, serveHit);
-        *///?} else {
         level.getBlockState(target).useItemOn(bowl, level, player, InteractionHand.MAIN_HAND, serveHit);
-        //?}
 
         ItemStack served = level.getEntitiesOfClass(ItemEntity.class,
                         new AABB(target).inflate(2.0D)).stream()

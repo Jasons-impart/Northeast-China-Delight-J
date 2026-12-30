@@ -14,11 +14,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTestType;
 
 public final class VillageFarmCropRuleTest extends RuleTest {
-    //? if <1.20.5 {
-    /*public static final Codec<VillageFarmCropRuleTest> CODEC = RecordCodecBuilder.create(
-    *///?} else {
     public static final MapCodec<VillageFarmCropRuleTest> CODEC = RecordCodecBuilder.mapCodec(
-    //?}
             instance -> instance.group(
                     BuiltInRegistries.BLOCK.byNameCodec().fieldOf("block").forGetter(rule -> rule.block),
                     Codec.floatRange(0.0F, 1.0F).fieldOf("probability").forGetter(rule -> rule.probability),

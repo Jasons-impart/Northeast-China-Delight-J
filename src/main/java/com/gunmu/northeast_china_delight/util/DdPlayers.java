@@ -11,10 +11,6 @@ public final class DdPlayers {
     }
 
     public static boolean hasInfiniteMaterials(Player player) {
-        //? if <1.20.5 {
-        /*return player.isCreative();*/
-        //?} else {
         return player.hasInfiniteMaterials();
-        //?}
     }
 }

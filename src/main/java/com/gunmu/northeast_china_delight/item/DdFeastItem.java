@@ -25,11 +25,4 @@ public class DdFeastItem extends BlockItem
      * 1.20.1 没有 RegisterClientExtensionsEvent，客户端渲染器只能从物品这里挂；
      * 1.21.1 那份在 NortheastChinaDelight.ClientModEvents#onRegisterClientExtensions。
      */
-    //? if <1.20.2 {
-    /*@Override
-    public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer)
-    {
-        consumer.accept(com.gunmu.northeast_china_delight.client.DdFeastItemRenderer.CLIENT_EXTENSION);
-    }
-    *///?}
 }

@@ -226,17 +226,10 @@ public class GrillBlockEntity extends BlockEntity {
     }
 
     @Override
-    //? if <1.20.5 {
-    /*public void load(CompoundTag tag) {
-        super.load(tag);
-        this.readFromTag(tag, null);
-    }*/
-    //?} else {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.readFromTag(tag, registries);
     }
-    //?}
 
     /** 读档主体（两个版本共用） */
     private void readFromTag(CompoundTag tag, HolderLookup.Provider registries) {
@@ -266,17 +259,10 @@ public class GrillBlockEntity extends BlockEntity {
     }
 
     @Override
-    //? if <1.20.5 {
-    /*protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
-        this.writeToTag(tag, null);
-    }*/
-    //?} else {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         this.writeToTag(tag, registries);
     }
-    //?}
 
     /** 存档主体（两个版本共用） */
     private void writeToTag(CompoundTag tag, HolderLookup.Provider registries) {
@@ -294,19 +280,11 @@ public class GrillBlockEntity extends BlockEntity {
     }
 
     @Override
-    //? if <1.20.5 {
-    /*public CompoundTag getUpdateTag() {
-        CompoundTag tag = new CompoundTag();
-        this.writeToTag(tag, null);
-        return tag;
-    }*/
-    //?} else {
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         this.writeToTag(tag, registries);
         return tag;
     }
-    //?}
 
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() {

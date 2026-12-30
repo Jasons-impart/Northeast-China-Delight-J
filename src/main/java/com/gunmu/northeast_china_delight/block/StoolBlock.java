@@ -5,9 +5,6 @@ import com.gunmu.northeast_china_delight.entity.SeatEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
-//? if <1.20.5 {
-/*import net.minecraft.world.InteractionHand;
-*///?}
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -81,19 +78,11 @@ public class StoolBlock extends DishBlock {
         builder.add(FACING);
     }
 
-    //? if <1.20.5 {
-    /*@Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 InteractionHand hand, BlockHitResult hitResult) {
-        return sit(level, pos, player);
-    }*/
-    //?} else {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
                                                BlockHitResult hitResult) {
         return sit(level, pos, player);
     }
-    //?}
 
     private static InteractionResult sit(Level level, BlockPos pos, Player player) {
         if (player.isSecondaryUseActive() || player.isPassenger()

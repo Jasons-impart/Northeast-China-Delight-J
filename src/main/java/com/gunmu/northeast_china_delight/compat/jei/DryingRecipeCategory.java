@@ -1,6 +1,5 @@
 // 这个分类完全靠机械动力的模型（AllPartialModels）+ catnip 的 GUI 元素渲染，
 // 1.20.1 与 1.21.1 均装有机械动力 6.x，1.20.4 线没有机械动力所以整块跳过。
-//? if <1.20.2 || >=1.20.5 {
 package com.gunmu.northeast_china_delight.compat.jei;
 
 import com.gunmu.northeast_china_delight.NortheastChinaDelight;
@@ -129,4 +128,3 @@ public class DryingRecipeCategory implements IRecipeCategory<DryingJeiRecipe> {
         }
     }
 }
-//?}

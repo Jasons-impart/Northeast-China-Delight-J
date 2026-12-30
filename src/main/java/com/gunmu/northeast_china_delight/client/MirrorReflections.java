@@ -9,9 +9,7 @@ import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
-//? if >=1.20.5 {
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
-//?}
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
@@ -49,9 +47,6 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-//? if <1.20.5 {
-/*import java.util.Optional;
-*///?}
 import java.util.Set;
 
 /**
@@ -328,20 +323,12 @@ public final class MirrorReflections {
         private final Map<RenderType, Integer> passCache = new HashMap<>();
 
         MirrorBufferSource() {
-            //? if >=1.20.5 {
             super(new ByteBufferBuilder(INITIAL_CAPACITY), new LinkedHashMap<>());
-            //?} else {
-            /*super(new BufferBuilder(INITIAL_CAPACITY), new LinkedHashMap<>());
-            *///?}
         }
 
         @Override
         public VertexConsumer getBuffer(RenderType renderType) {
-            //? if >=1.20.5 {
             this.fixedBuffers.computeIfAbsent(renderType, t -> new ByteBufferBuilder(INITIAL_CAPACITY));
-            //?} else {
-            /*this.fixedBuffers.computeIfAbsent(renderType, t -> new BufferBuilder(INITIAL_CAPACITY));
-            *///?}
             this.passCache.computeIfAbsent(renderType, MirrorBufferSource::classifyPass);
             VertexConsumer consumer = super.getBuffer(renderType);
             this.activeTypes.add(renderType);
@@ -393,7 +380,6 @@ public final class MirrorReflections {
 
         /** 渲染中途异常时丢弃未提交的缓冲，防止下一帧带着脏状态继续绘制 */
         void discardPending() {
-            //? if >=1.20.5 {
             if (this.startedBuilders.isEmpty() && this.activeTypes.isEmpty()) {
                 return;
             }
@@ -407,24 +393,10 @@ public final class MirrorReflections {
             this.startedBuilders.clear();
             this.activeTypes.clear();
             this.lastSharedType = null;
-            //?} else {
-            /*if (this.startedBuffers.isEmpty() && this.activeTypes.isEmpty()) {
-                return;
-            }
-            for (BufferBuilder dirty : this.startedBuffers) {
-                if (dirty.building()) {
-                    dirty.discard();
-                }
-            }
-            this.startedBuffers.clear();
-            this.activeTypes.clear();
-            this.lastState = Optional.empty();
-            *///?}
             trimCache();
         }
 
         private void trimCache() {
-            //? if >=1.20.5 {
             if (this.startedBuilders.isEmpty() && this.fixedBuffers.size() > MAX_CACHED_BUFFERS) {
                 for (ByteBufferBuilder buf : this.fixedBuffers.values()) {
                     buf.close();
@@ -432,27 +404,15 @@ public final class MirrorReflections {
                 this.fixedBuffers.clear();
                 this.passCache.clear();
             }
-            //?} else {
-            /*if (this.startedBuffers.isEmpty() && this.fixedBuffers.size() > MAX_CACHED_BUFFERS) {
-                this.fixedBuffers.clear();
-                this.passCache.clear();
-            }
-            *///?}
         }
 
         private static int classifyPass(RenderType type) {
             if (isGlintType(type)) {
                 return PASS_GLINT;
             }
-            //? if >=1.20.5 {
             if (type.sortOnUpload()) {
                 return PASS_TRANSLUCENT;
             }
-            //?} else {
-            /*if (type.toString().toLowerCase(Locale.ROOT).contains("translucent")) {
-                return PASS_TRANSLUCENT;
-            }
-            *///?}
             return PASS_NORMAL;
         }
 
@@ -462,10 +422,6 @@ public final class MirrorReflections {
                     || type == RenderType.glintTranslucent()
                     || type == RenderType.entityGlint()
                     || type == RenderType.entityGlintDirect()
-                    //? if <1.20.5 {
-                    /*|| type == RenderType.armorGlint()
-                    || type == RenderType.glintDirect()
-                    *///?}
             ) {
                 return true;
             }
@@ -476,20 +432,11 @@ public final class MirrorReflections {
     /** 只要位置的四边形（模板、深度用，不写颜色） */
     private static void quad(Matrix4f pose, Vec3[] corners) {
         RenderSystem.setShader(GameRenderer::getPositionShader);
-        //? if >=1.20.5 {
         BufferBuilder builder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
         for (Vec3 v : corners) {
             builder.addVertex(pose, (float) v.x, (float) v.y, (float) v.z);
         }
         BufferUploader.drawWithShader(builder.buildOrThrow());
-        //?} else {
-        /*BufferBuilder builder = Tesselator.getInstance().getBuilder();
-        builder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
-        for (Vec3 v : corners) {
-            builder.vertex(pose, (float) v.x, (float) v.y, (float) v.z).endVertex();
-        }
-        BufferUploader.drawWithShader(builder.end());
-        *///?}
     }
 
     /**
@@ -507,22 +454,12 @@ public final class MirrorReflections {
         RenderSystem.setShader(GameRenderer::getPositionColorTexLightmapShader);
         RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_BLOCKS);
         Minecraft.getInstance().gameRenderer.lightTexture().turnOnLightLayer();
-        //? if >=1.20.5 {
         BufferBuilder builder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP);
         for (int i = 0; i < 4; i++) {
             builder.addVertex(pose, (float) corners[i].x, (float) corners[i].y, (float) corners[i].z)
                     .setColor(shade, shade, shade, alpha).setUv(uv[i][0], uv[i][1]).setLight(light);
         }
         BufferUploader.drawWithShader(builder.buildOrThrow());
-        //?} else {
-        /*BufferBuilder builder = Tesselator.getInstance().getBuilder();
-        builder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP);
-        for (int i = 0; i < 4; i++) {
-            builder.vertex(pose, (float) corners[i].x, (float) corners[i].y, (float) corners[i].z)
-                    .color(shade, shade, shade, alpha).uv(uv[i][0], uv[i][1]).uv2(light).endVertex();
-        }
-        BufferUploader.drawWithShader(builder.end());
-        *///?}
         Minecraft.getInstance().gameRenderer.lightTexture().turnOffLightLayer();
     }
 

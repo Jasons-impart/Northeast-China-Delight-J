@@ -27,11 +27,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-//? if <1.20.2 {
-/*import net.minecraftforge.client.model.data.ModelData;
-*///?} else {
 import net.neoforged.neoforge.client.model.data.ModelData;
-//?}
 
 import java.util.ArrayList;
 import java.util.List;
@@ -499,17 +495,10 @@ public class VatRenderer implements BlockEntityRenderer<VatBlockEntity> {
                 .getTextureAtlas(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS).apply(texture);
     }
 
-    //? if <1.20.2 {
-    /*private static net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions fluidExtensions(
-            net.minecraft.world.level.material.Fluid fluid) {
-        return net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions.of(fluid);
-    }*/
-    //?} else {
     private static net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions fluidExtensions(
             net.minecraft.world.level.material.Fluid fluid) {
         return net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions.of(fluid);
     }
-    //?}
 
     /** 流体染色；水单独给群系默认水色，别画成白的（JEI 的大锅烹饪页也用） */
     public static int fluidTint(net.minecraft.world.level.material.Fluid fluid) {
@@ -562,19 +551,11 @@ public class VatRenderer implements BlockEntityRenderer<VatBlockEntity> {
     }
 
     private static float spriteU(TextureAtlasSprite sprite, float normalized) {
-        //? if <1.20.2 {
-        /*return sprite.getU(normalized * 16.0F);
-        *///?} else {
         return sprite.getU(normalized);
-        //?}
     }
 
     private static float spriteV(TextureAtlasSprite sprite, float normalized) {
-        //? if <1.20.2 {
-        /*return sprite.getV(normalized * 16.0F);
-        *///?} else {
         return sprite.getV(normalized);
-        //?}
     }
 
     private static void boxWash(com.mojang.blaze3d.vertex.VertexConsumer vc, PoseStack.Pose pose,
@@ -648,16 +629,6 @@ public class VatRenderer implements BlockEntityRenderer<VatBlockEntity> {
                              float cx, float cy, float cz, float cu, float cv,
                              float dx, float dy, float dz, float du, float dv,
                              float nx, float ny, float nz) {
-        //? if <1.20.5 {
-        /*vc.vertex(pose.pose(), ax, ay, az).color(r, g, b, alpha).uv(au, av)
-                .overlayCoords(overlay).uv2(light).normal(pose.normal(), nx, ny, nz).endVertex();
-        vc.vertex(pose.pose(), bx, by, bz).color(r, g, b, alpha).uv(bu, bv)
-                .overlayCoords(overlay).uv2(light).normal(pose.normal(), nx, ny, nz).endVertex();
-        vc.vertex(pose.pose(), cx, cy, cz).color(r, g, b, alpha).uv(cu, cv)
-                .overlayCoords(overlay).uv2(light).normal(pose.normal(), nx, ny, nz).endVertex();
-        vc.vertex(pose.pose(), dx, dy, dz).color(r, g, b, alpha).uv(du, dv)
-                .overlayCoords(overlay).uv2(light).normal(pose.normal(), nx, ny, nz).endVertex();*/
-        //?} else {
         vc.addVertex(pose, ax, ay, az).setColor(r, g, b, alpha).setUv(au, av)
                 .setOverlay(overlay).setLight(light).setNormal(pose, nx, ny, nz);
         vc.addVertex(pose, bx, by, bz).setColor(r, g, b, alpha).setUv(bu, bv)
@@ -666,6 +637,5 @@ public class VatRenderer implements BlockEntityRenderer<VatBlockEntity> {
                 .setOverlay(overlay).setLight(light).setNormal(pose, nx, ny, nz);
         vc.addVertex(pose, dx, dy, dz).setColor(r, g, b, alpha).setUv(du, dv)
                 .setOverlay(overlay).setLight(light).setNormal(pose, nx, ny, nz);
-        //?}
     }
 }

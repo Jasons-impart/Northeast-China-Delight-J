@@ -35,21 +35,11 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.AABB;
-//? if <1.20.5 {
-/*import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.world.item.crafting.Recipe;
-*///?} else {
 import com.mojang.serialization.JsonOps;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.item.crafting.RecipeHolder;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
-*///?} else {
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
-//?}
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -76,28 +66,16 @@ public final class GrillGameTests {
     }
 
     private static GrillDataRecipe decode(ResourceLocation id, JsonObject json) {
-        //? if <1.20.5 {
-        /*return ModGrillRecipes.SERIALIZER.get().fromJson(id, json);
-        *///?} else {
         return ModGrillRecipes.SERIALIZER.get().codec().codec().parse(JsonOps.INSTANCE, json).getOrThrow();
-        //?}
     }
 
     private static RecipeManager manager(GameTestHelper helper) {
-        //? if <1.20.5 {
-        /*return new RecipeManager();
-        *///?} else {
         return new RecipeManager(helper.getLevel().registryAccess());
-        //?}
     }
 
     private static void replace(RecipeManager manager, Map<ResourceLocation, GrillDataRecipe> recipes) {
-        //? if <1.20.5 {
-        /*List<Recipe<?>> entries = new ArrayList<>(recipes.values());
-        *///?} else {
         List<RecipeHolder<?>> entries = new ArrayList<>();
         recipes.forEach((id, recipe) -> entries.add(new RecipeHolder<>(id, recipe)));
-        //?}
         manager.replaceRecipes(entries);
     }
 
@@ -106,38 +84,21 @@ public final class GrillGameTests {
     }
 
     private static CompoundTag save(GameTestHelper helper, GrillBlockEntity grill) {
-        //? if <1.20.5 {
-        /*return grill.saveWithoutMetadata();
-        *///?} else {
         return grill.saveWithoutMetadata(helper.getLevel().registryAccess());
-        //?}
     }
 
     private static GrillBlockEntity load(GameTestHelper helper, CompoundTag tag) {
         GrillBlockEntity grill = emptyGrill();
-        //? if <1.20.5 {
-        /*grill.load(tag);
-        *///?} else {
         grill.loadWithComponents(tag, helper.getLevel().registryAccess());
-        //?}
         return grill;
     }
 
     private static GrillDataRecipe networkCopy(GameTestHelper helper, ResourceLocation id, GrillDataRecipe source) {
-        //? if <1.20.5 {
-        /*FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
-        *///?} else {
         RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(),
                 helper.getLevel().registryAccess());
-        //?}
         try {
-            //? if <1.20.5 {
-            /*ModGrillRecipes.SERIALIZER.get().toNetwork(buffer, source);
-            return ModGrillRecipes.SERIALIZER.get().fromNetwork(id, buffer);
-            *///?} else {
             ModGrillRecipes.SERIALIZER.get().streamCodec().encode(buffer, source);
             return ModGrillRecipes.SERIALIZER.get().streamCodec().decode(buffer);
-            //?}
         } finally {
             buffer.release();
         }
@@ -378,12 +339,10 @@ public final class GrillGameTests {
                 && copy.input().test(new ItemStack(ModItems.CORN.get()))
                 && copy.needsSeasoning(List.of(), new ItemStack(Items.SUGAR)),
                 "网络同步必须保留标签、稳定 ID、产物数量和时长");
-        //? if >=1.20.5 {
         JsonObject encoded = ModGrillRecipes.SERIALIZER.get().codec().codec()
                 .encodeStart(JsonOps.INSTANCE, source).getOrThrow().getAsJsonObject();
         helper.assertTrue(decode(SOURCE_ID, encoded).rule(SOURCE_ID).seconds() == 4,
                 "MapCodec 应可往返序列化配方");
-        //?}
         GrillDataRecipe disabled = decode(SOURCE_ID, JsonParser.parseString("""
                 {"type":"northeast_china_delight:grill","config":{"disabled":true}}
                 """).getAsJsonObject());
@@ -393,18 +352,8 @@ public final class GrillGameTests {
     }
 
     private static void assertRejected(GameTestHelper helper, JsonObject json) {
-        //? if <1.20.5 {
-        /*boolean rejected = false;
-        try {
-            decode(SOURCE_ID, json);
-        } catch (RuntimeException exception) {
-            rejected = true;
-        }
-        helper.assertTrue(rejected, "无效的烤架配方未被拒绝：" + json);
-        *///?} else {
         helper.assertTrue(ModGrillRecipes.SERIALIZER.get().codec().codec().parse(JsonOps.INSTANCE, json)
                 .error().isPresent(), "无效的烤架配方应返回解码错误：" + json);
-        //?}
     }
 
     @GameTest(template = "empty")
@@ -515,11 +464,7 @@ public final class GrillGameTests {
                 GrillRecipes.byId(manager, DdIds.of(NortheastChinaDelight.MODID, "grill/grilled_corn")));
         grill.setFood(1, new ItemStack(ModItems.COLD_NOODLE_SHEET.get()),
                 GrillRecipes.byId(manager, DdIds.of(NortheastChinaDelight.MODID, "grill/grilled_cold_noodles")));
-        //? if <1.20.5 {
-        /*Player player = helper.makeMockSurvivalPlayer();
-        *///?} else {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        //?}
         // 点在方块正中（算作玉米那一份），刷子在副手、辣酱在主手：应刷到缺辣酱的冷面上，碗还回来
         player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.BRUSH));
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.CHILI_SAUCE.get()));

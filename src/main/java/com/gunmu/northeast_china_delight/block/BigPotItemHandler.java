@@ -4,11 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-//? if <1.20.2 {
-/*import net.minecraftforge.items.IItemHandler;
-*///?} else {
 import net.neoforged.neoforge.items.IItemHandler;
-//?}
 
 /**
  * 大灶从上面送料的物品能力。

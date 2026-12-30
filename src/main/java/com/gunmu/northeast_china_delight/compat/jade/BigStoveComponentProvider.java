@@ -15,11 +15,7 @@ import snownee.jade.api.config.IPluginConfig;
 import snownee.jade.api.ui.BoxStyle;
 import snownee.jade.api.ui.IElement;
 import snownee.jade.api.ui.IElementHelper;
-//? if <1.20.2 {
-/*import snownee.jade.api.ui.IProgressStyle;
-*///?} else {
 import snownee.jade.api.ui.ProgressStyle;
-//?}
 
 import java.util.ArrayList;
 import java.util.List;
@@ -110,12 +106,7 @@ public enum BigStoveComponentProvider implements IBlockComponentProvider {
         Component text = ratio >= 1.0F
                 ? Component.translatable("jade.northeast_china_delight.big_pot.done")
                 : Component.translatable("jade.northeast_china_delight.big_pot.cooking", Math.round(ratio * 100.0F));
-        //? if <1.20.2 {
-        /*IProgressStyle style = helper.progressStyle().textColor(0xFFFFFF);
-        tooltip.add(helper.progress(ratio, text, style, BoxStyle.DEFAULT, false));
-        *///?} else {
         ProgressStyle style = helper.progressStyle().textColor(0xFFFFFF);
         tooltip.add(helper.progress(ratio, text, style, BoxStyle.getNestedBox(), false));
-        //?}
     }
 }

@@ -20,27 +20,17 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
-//? if <1.20.5 {
-/*import net.minecraft.core.RegistryAccess;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.world.Container;
-*///?} else {
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.crafting.RecipeInput;
-//?}
 
 /**
  * 「大锅烹饪」数据包配方（{@code northeast_china_delight:big_pot_cooking}）：JSON 原样包在 {@code config} 里，
  * 解出来的规则见 {@link BigPotRecipe}。和舂捣一样不走原版合成匹配，大锅自己拿规则对锅里的东西（{@link BigPotRecipes}）。
  */
 public final class BigPotDataRecipe implements Recipe<
-        //? if <1.20.5 {
-        /*Container
-        *///?} else {
         RecipeInput
-        //?}
         > {
 
     private final JsonObject config;
@@ -72,22 +62,14 @@ public final class BigPotDataRecipe implements Recipe<
 
     @Override
     public boolean matches(
-            //? if <1.20.5 {
-            /*Container input, Level level
-            *///?} else {
             RecipeInput input, Level level
-            //?}
     ) {
         return false;
     }
 
     @Override
     public ItemStack assemble(
-            //? if <1.20.5 {
-            /*Container input, RegistryAccess registries
-            *///?} else {
             RecipeInput input, HolderLookup.Provider registries
-            //?}
     ) {
         return this.rule == null ? ItemStack.EMPTY : this.rule.result().copy();
     }
@@ -99,11 +81,7 @@ public final class BigPotDataRecipe implements Recipe<
 
     @Override
     public ItemStack getResultItem(
-            //? if <1.20.5 {
-            /*RegistryAccess registries
-            *///?} else {
             HolderLookup.Provider registries
-            //?}
     ) {
         return this.rule == null ? ItemStack.EMPTY : this.rule.result().copy();
     }
@@ -129,12 +107,6 @@ public final class BigPotDataRecipe implements Recipe<
         return false;
     }
 
-    //? if <1.20.5 {
-    /*@Override
-    public ResourceLocation getId() {
-        return this.id;
-    }
-    *///?}
 
     @Override
     public RecipeSerializer<?> getSerializer() {
@@ -147,22 +119,6 @@ public final class BigPotDataRecipe implements Recipe<
     }
 
     public static final class Serializer implements RecipeSerializer<BigPotDataRecipe> {
-        //? if <1.20.5 {
-        /*@Override
-        public BigPotDataRecipe fromJson(ResourceLocation id, JsonObject json) {
-            return new BigPotDataRecipe(GsonHelper.getAsJsonObject(json, "config"), id);
-        }
-
-        @Override
-        public BigPotDataRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buffer) {
-            return new BigPotDataRecipe(JsonParser.parseString(buffer.readUtf()).getAsJsonObject(), id);
-        }
-
-        @Override
-        public void toNetwork(FriendlyByteBuf buffer, BigPotDataRecipe recipe) {
-            buffer.writeUtf(recipe.config.toString());
-        }
-        *///?} else {
         private static final MapCodec<BigPotDataRecipe> CODEC = Codec.PASSTHROUGH.fieldOf("config")
                 .flatXmap(dynamic -> {
                     try {
@@ -189,6 +145,5 @@ public final class BigPotDataRecipe implements Recipe<
         public StreamCodec<RegistryFriendlyByteBuf, BigPotDataRecipe> streamCodec() {
             return STREAM_CODEC;
         }
-        //?}
     }
 }

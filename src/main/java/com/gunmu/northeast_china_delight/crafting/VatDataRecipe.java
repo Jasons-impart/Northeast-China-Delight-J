@@ -13,23 +13,13 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
-//? if <1.20.5 {
-/*import net.minecraft.core.RegistryAccess;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.world.Container;
-*///?} else {
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.crafting.RecipeInput;
-//?}
 
 public final class VatDataRecipe implements Recipe<
-        //? if <1.20.5 {
-        /*Container
-        *///?} else {
         RecipeInput
-        //?}
         > {
 
     private final JsonObject config;
@@ -59,22 +49,14 @@ public final class VatDataRecipe implements Recipe<
 
     @Override
     public boolean matches(
-            //? if <1.20.5 {
-            /*Container input,
-            *///?} else {
             RecipeInput input,
-            //?}
             Level level) {
         return false;
     }
 
     @Override
     public ItemStack assemble(
-            //? if <1.20.5 {
-            /*Container input, RegistryAccess registries
-            *///?} else {
             RecipeInput input, HolderLookup.Provider registries
-            //?}
     ) {
         return ItemStack.EMPTY;
     }
@@ -86,11 +68,7 @@ public final class VatDataRecipe implements Recipe<
 
     @Override
     public ItemStack getResultItem(
-            //? if <1.20.5 {
-            /*RegistryAccess registries
-            *///?} else {
             HolderLookup.Provider registries
-            //?}
     ) {
         return ItemStack.EMPTY;
     }
@@ -105,12 +83,6 @@ public final class VatDataRecipe implements Recipe<
         return false;
     }
 
-    //? if <1.20.5 {
-    /*@Override
-    public ResourceLocation getId() {
-        return this.id;
-    }
-    *///?}
 
     @Override
     public RecipeSerializer<?> getSerializer() {
@@ -123,22 +95,6 @@ public final class VatDataRecipe implements Recipe<
     }
 
     public static final class Serializer implements RecipeSerializer<VatDataRecipe> {
-        //? if <1.20.5 {
-        /*@Override
-        public VatDataRecipe fromJson(ResourceLocation id, JsonObject json) {
-            return new VatDataRecipe(json.getAsJsonObject("config"), id);
-        }
-
-        @Override
-        public VatDataRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buffer) {
-            return new VatDataRecipe(JsonParser.parseString(buffer.readUtf()).getAsJsonObject(), id);
-        }
-
-        @Override
-        public void toNetwork(FriendlyByteBuf buffer, VatDataRecipe recipe) {
-            buffer.writeUtf(recipe.config.toString());
-        }
-        *///?} else {
         private static final MapCodec<VatDataRecipe> CODEC = Codec.PASSTHROUGH.fieldOf("config")
                 .xmap(dynamic -> new VatDataRecipe(
                                 (JsonObject) dynamic.convert(JsonOps.INSTANCE).getValue(), null),
@@ -157,6 +113,5 @@ public final class VatDataRecipe implements Recipe<
         public StreamCodec<RegistryFriendlyByteBuf, VatDataRecipe> streamCodec() {
             return STREAM_CODEC;
         }
-        //?}
     }
 }

@@ -13,18 +13,10 @@ public final class DdIds {
     }
 
     public static ResourceLocation of(String namespace, String path) {
-        //? if <1.20.5 {
-        /*return new ResourceLocation(namespace, path);*/
-        //?} else {
         return ResourceLocation.fromNamespaceAndPath(namespace, path);
-        //?}
     }
 
     public static ResourceLocation parse(String id) {
-        //? if <1.20.5 {
-        /*return new ResourceLocation(id);*/
-        //?} else {
         return ResourceLocation.parse(id);
-        //?}
     }
 }

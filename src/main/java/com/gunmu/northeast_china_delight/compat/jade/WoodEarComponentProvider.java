@@ -11,11 +11,7 @@ import snownee.jade.api.TooltipPosition;
 import snownee.jade.api.config.IPluginConfig;
 import snownee.jade.api.ui.BoxStyle;
 import snownee.jade.api.ui.IElementHelper;
-//? if <1.20.2 {
-/*import snownee.jade.api.ui.IProgressStyle;
-*///?} else {
 import snownee.jade.api.ui.ProgressStyle;
-//?}
 
 /** 段木木耳的生长阶段；Jade 里用进度条显示，成熟时直接提示可以收获。 */
 public enum WoodEarComponentProvider implements IBlockComponentProvider
@@ -51,12 +47,7 @@ public enum WoodEarComponentProvider implements IBlockComponentProvider
                 : Component.translatable("jade.northeast_china_delight.wood_ear.progress",
                         Math.round(ratio * 100.0F));
         IElementHelper helper = IElementHelper.get();
-        //? if <1.20.2 {
-        /*IProgressStyle style = helper.progressStyle().textColor(0xFFFFFF);
-        tooltip.add(helper.progress(ratio, text, style, BoxStyle.DEFAULT, false));
-        *///?} else {
         ProgressStyle style = helper.progressStyle().textColor(0xFFFFFF);
         tooltip.add(helper.progress(ratio, text, style, BoxStyle.getNestedBox(), false));
-        //?}
     }
 }

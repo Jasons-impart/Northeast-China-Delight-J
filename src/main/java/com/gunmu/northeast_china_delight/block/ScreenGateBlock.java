@@ -5,9 +5,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
-//? if <1.20.5 {
-/*import net.minecraft.world.InteractionHand;
-*///?}
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -65,11 +62,7 @@ public class ScreenGateBlock extends FenceGateBlock {
     private final WoodType woodType;
 
     public ScreenGateBlock(BlockBehaviour.Properties properties, WoodType woodType) {
-        //? if <1.20.5 {
-        /*super(properties, woodType);
-        *///?} else {
         super(woodType, properties);
-        //?}
         this.woodType = woodType;
         registerDefaultState(defaultBlockState().setValue(HINGE, DoorHingeSide.RIGHT));
     }
@@ -149,19 +142,11 @@ public class ScreenGateBlock extends FenceGateBlock {
         builder.add(HINGE);
     }
 
-    //? if <1.20.5 {
-    /*@Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 InteractionHand hand, BlockHitResult hitResult) {
-        return toggle(state, level, pos, player);
-    }
-    *///?} else {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
                                                BlockHitResult hitResult) {
         return toggle(state, level, pos, player);
     }
-    //?}
 
     /** 照原版栅栏门开关门（声音、游戏事件都一样），只是不改朝向 */
     private InteractionResult toggle(BlockState state, Level level, BlockPos pos, Player player) {

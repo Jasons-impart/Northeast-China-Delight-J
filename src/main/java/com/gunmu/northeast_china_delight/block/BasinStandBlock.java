@@ -14,9 +14,7 @@ import net.minecraft.stats.Stats;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-//? if >=1.20.5 {
 import net.minecraft.world.ItemInteractionResult;
-//?}
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
@@ -89,18 +87,6 @@ public class BasinStandBlock extends FacingDecorBlock implements EntityBlock {
         return new BasinStandBlockEntity(pos, state);
     }
 
-    //? if <1.20.5 {
-    /*@Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 InteractionHand hand, BlockHitResult hitResult) {
-        ItemStack held = player.getItemInHand(hand);
-        if (held.isEmpty()) {
-            // 和 1.21.1 一样只认主手空着：主手拿着东西没用上时还会再拿副手问一遍，那时不该把盆拿下来
-            return hand == InteractionHand.MAIN_HAND ? handleEmptyHand(state, level, pos, player) : InteractionResult.PASS;
-        }
-        return useBasin(held, state, level, pos, player, hand);
-    }
-    *///?} else {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hitResult) {
@@ -116,7 +102,6 @@ public class BasinStandBlock extends FacingDecorBlock implements EntityBlock {
                                                BlockHitResult hitResult) {
         return player.getMainHandItem().isEmpty() ? handleEmptyHand(state, level, pos, player) : InteractionResult.PASS;
     }
-    //?}
 
     /** 空手右键：正常右键水盆洗脸，潜行右键或其它状态则取下盆。 */
     private static InteractionResult handleEmptyHand(BlockState state, Level level, BlockPos pos, Player player) {

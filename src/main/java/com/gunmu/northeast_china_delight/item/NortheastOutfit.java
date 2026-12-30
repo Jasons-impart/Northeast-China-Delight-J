@@ -10,13 +10,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.trading.MerchantOffer;
-//? if <1.20.2 {
-/*import net.minecraftforge.event.entity.living.LivingDamageEvent;
-import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
-*///?} else {
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
-//?}
 
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -84,15 +79,9 @@ public final class NortheastOutfit {
     }
 
     /** 一棒子敲懵：穿齐了用木槌近身打中，缓慢两秒，并记下来等原版击退时加力度 */
-    //? if <1.20.2 {
-    /*public static void onLivingDamage(LivingDamageEvent event) {
-        malletHit(event.getEntity(), event.getSource());
-    }
-    *///?} else {
     public static void onLivingDamage(LivingDamageEvent.Post event) {
         malletHit(event.getEntity(), event.getSource());
     }
-    //?}
 
     private static void malletHit(LivingEntity target, DamageSource source) {
         if (target.level().isClientSide() || !source.is(DamageTypes.PLAYER_ATTACK)

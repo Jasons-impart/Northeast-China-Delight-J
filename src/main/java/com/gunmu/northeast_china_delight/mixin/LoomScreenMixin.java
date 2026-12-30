@@ -6,14 +6,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.LoomMenu;
 import net.minecraft.world.item.BannerItem;
-//? if <1.20.5 {
-/*import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import org.spongepowered.asm.mixin.injection.Redirect;
-*///?} else {
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
-//?}
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -30,24 +23,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(LoomScreen.class)
 public abstract class LoomScreenMixin extends AbstractContainerScreen<LoomMenu> {
 
-    //? if <1.20.5 {
-    /*@Shadow private java.util.List<?> resultBannerPatterns;
-    *///?} else {
     @Shadow private BannerPatternLayers resultBannerPatterns;
-    //?}
 
     protected LoomScreenMixin(LoomMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
     }
 
-    //? if <1.20.5 {
-    /*@Redirect(method = "containerChanged", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/world/item/ItemStack;getItem()Lnet/minecraft/world/item/Item;", ordinal = 0))
-    private Item northeast$bannerOrPlaceholder(ItemStack result) {
-        Item item = result.getItem();
-        return item instanceof BannerItem ? item : Items.WHITE_BANNER;
-    }
-    *///?}
 
     @Inject(method = "containerChanged", at = @At("TAIL"))
     private void northeast$noPreviewForCurtain(CallbackInfo ci) {

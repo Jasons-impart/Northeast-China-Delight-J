@@ -2,12 +2,10 @@ package com.gunmu.northeast_china_delight.compat.create;
 
 import com.gunmu.northeast_china_delight.NortheastChinaDelight;
 import com.gunmu.northeast_china_delight.crafting.DryingRecipes;
-//? if <1.20.2 || >=1.20.5 {
 import com.simibubi.create.api.registry.CreateRegistries;
 import com.simibubi.create.content.kinetics.fan.EncasedFanBlock;
 import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
 import com.simibubi.create.content.kinetics.fan.processing.FanProcessingType;
-//?}
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -17,16 +15,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-//? if <1.20.2 {
-/*import net.minecraftforge.eventbus.api.IEventBus;
-*///?} else {
 import net.neoforged.bus.api.IEventBus;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.registries.DeferredRegister;
-*///?} else {
 import net.neoforged.neoforge.registries.DeferredRegister;
-//?}
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -36,7 +26,6 @@ import java.util.function.Supplier;
  */
 public class ModFanProcessingTypes {
 
-    //? if <1.20.2 || >=1.20.5 {
     public static final DeferredRegister<FanProcessingType> FAN_PROCESSING_TYPES =
             DeferredRegister.create(CreateRegistries.FAN_PROCESSING_TYPE, NortheastChinaDelight.MODID);
 
@@ -119,5 +108,4 @@ public class ModFanProcessingTypes {
         public void affectEntity(Entity entity, Level level) {
         }
     }
-    //?}
 }

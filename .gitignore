@@ -12,7 +12,7 @@ build
 .userhome
 .userhome-*
 
-# 构建完成的模组包：各节点的 versions/<版本>/build/libs/ 才是权威产物，
+# 构建完成的模组包：build/libs/ 才是权威产物，
 # 根目录 lib/ 只是本地收集处；libs/ 里只保留第三方编译依赖
 /lib/
 !libs/Registrate-MC1.21-1.3.0+67.jar
@@ -61,5 +61,3 @@ out
 
 # 开发辅助脚本（素材 / 模型 / 结构生成、游戏辅助）：只在本机保留，不入库
 /tools/
-# 个人设计/审计文档：只在本机留着，不入库
-/docs/

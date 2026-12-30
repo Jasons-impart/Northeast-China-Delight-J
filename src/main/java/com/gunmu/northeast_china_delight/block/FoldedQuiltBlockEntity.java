@@ -100,32 +100,18 @@ public class FoldedQuiltBlockEntity extends BlockEntity
     }
 
     @Override
-    //? if <1.20.5 {
-    /*protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
-        writeSelection(tag);
-    }*/
-    //?} else {
     protected void saveAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries)
     {
         super.saveAdditional(tag, registries);
         writeSelection(tag);
     }
-    //?}
 
     @Override
-    //? if <1.20.5 {
-    /*public void load(CompoundTag tag) {
-        super.load(tag);
-        readSelection(tag);
-    }*/
-    //?} else {
     protected void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries)
     {
         super.loadAdditional(tag, registries);
         readSelection(tag);
     }
-    //?}
 
     private void writeSelection(CompoundTag tag)
     {

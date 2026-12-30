@@ -8,9 +8,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-//? if >=1.20.5 {
 import net.minecraft.world.ItemInteractionResult;
-//?}
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
@@ -73,15 +71,6 @@ public class BasinBlock extends PlacedDishBlock
         super.spawnDestroyParticles(level, player, pos, state);
     }
 
-    //? if <1.20.5 {
-    /*@Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 InteractionHand hand, BlockHitResult hitResult)
-    {
-        ItemStack held = player.getItemInHand(hand);
-        return held.isEmpty() ? pickUpBasin(state, level, pos, player) : pourOrScoop(held, state, level, pos, player, hand);
-    }*/
-    //?} else {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hitResult)
@@ -98,7 +87,6 @@ public class BasinBlock extends PlacedDishBlock
     {
         return pickUpBasin(state, level, pos, player);
     }
-    //?}
 
     /** 地上的盆：潜行空手右键收回物品栏（背包满了就掉在脚下） */
     private InteractionResult pickUpBasin(BlockState state, Level level, BlockPos pos, Player player)

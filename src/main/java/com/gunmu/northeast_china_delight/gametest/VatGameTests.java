@@ -35,27 +35,12 @@ import org.jetbrains.annotations.Nullable;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonParseException;
-//? if <1.20.2 {
-/*import net.minecraftforge.gametest.GameTestHolder;
-*///?} else {
 import net.neoforged.neoforge.gametest.GameTestHolder;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.gametest.PrefixGameTestTemplate;
-*///?} else {
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.IFluidHandler;
-import net.minecraftforge.items.IItemHandler;
-*///?} else {
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
-//?}
 
 import java.util.List;
 import java.util.ArrayList;
@@ -71,11 +56,7 @@ public final class VatGameTests {
     }
 
     private static Player mockPlayer(GameTestHelper helper, GameType gameType) {
-        //? if <1.20.5 {
-        /*return gameType == GameType.CREATIVE ? helper.makeMockPlayer() : helper.makeMockSurvivalPlayer();
-        *///?} else {
         return helper.makeMockPlayer(gameType);
-        //?}
     }
 
     private static final BlockPos AT = new BlockPos(1, 1, 1);
@@ -279,17 +260,6 @@ public final class VatGameTests {
         JsonObject json = new JsonObject();
         json.addProperty("type", NortheastChinaDelight.MODID + ":vat");
         json.add("config", config);
-        //? if <1.20.5 {
-        /*VatDataRecipe source = ModVatRecipes.SERIALIZER.get().fromJson(id, json);
-        net.minecraft.network.FriendlyByteBuf buffer = new net.minecraft.network.FriendlyByteBuf(
-                io.netty.buffer.Unpooled.buffer());
-        try {
-            ModVatRecipes.SERIALIZER.get().toNetwork(buffer, source);
-            return ModVatRecipes.SERIALIZER.get().fromNetwork(id, buffer).rule(id);
-        } finally {
-            buffer.release();
-        }
-        *///?} else {
         VatDataRecipe source = ModVatRecipes.SERIALIZER.get().codec().codec()
                 .parse(com.mojang.serialization.JsonOps.INSTANCE, json).getOrThrow();
         net.minecraft.network.RegistryFriendlyByteBuf buffer = new net.minecraft.network.RegistryFriendlyByteBuf(
@@ -300,7 +270,6 @@ public final class VatGameTests {
         } finally {
             buffer.release();
         }
-        //?}
     }
 
     private static VatBlockEntity finishedVat(GameTestHelper helper, VatRecipes.Kind kind) {
@@ -577,13 +546,8 @@ public final class VatGameTests {
     @GameTest(template = "empty")
     public static void vatDataPackIdsOverrideAndDisable(GameTestHelper helper) {
         ResourceLocation id = DdIds.of(NortheastChinaDelight.MODID, "vat/bean_sprouts");
-        //? if <1.20.5 {
-        /*VatDataRecipe source = (VatDataRecipe) helper.getLevel().getRecipeManager().byKey(id)
-                .orElseThrow();
-        *///?} else {
         VatDataRecipe source = (VatDataRecipe) helper.getLevel().getRecipeManager().byKey(id)
                 .orElseThrow().value();
-        //?}
         JsonObject override = JsonParser.parseString("""
                 {"type":"northeast_china_delight:vat", "config":{
                   "kind":"BEAN_SPROUTS", "priority":20, "seal":"CLOTH", "seconds":7,
@@ -593,12 +557,8 @@ public final class VatGameTests {
                     "result":"northeast_china_delight:bean_sprouts"}]
                 }}
                 """).getAsJsonObject();
-        //? if <1.20.5 {
-        /*VatDataRecipe changed = ModVatRecipes.SERIALIZER.get().fromJson(id, override);
-        *///?} else {
         VatDataRecipe changed = ModVatRecipes.SERIALIZER.get().codec()
                 .codec().parse(com.mojang.serialization.JsonOps.INSTANCE, override).getOrThrow();
-        //?}
         if (source.rule(id) == null || source.rule(id).seconds() != VatRecipes.BEAN_SPROUTS_SECONDS
                 || !source.rule(id).id().equals(id.toString())
                 || changed.rule(id) == null || changed.rule(id).seconds() != 7) {
@@ -606,12 +566,8 @@ public final class VatGameTests {
         }
         JsonObject disabled = override.deepCopy();
         disabled.getAsJsonObject("config").addProperty("disabled", true);
-        //? if <1.20.5 {
-        /*VatDataRecipe removed = ModVatRecipes.SERIALIZER.get().fromJson(id, disabled);
-        *///?} else {
         VatDataRecipe removed = ModVatRecipes.SERIALIZER.get().codec()
                 .codec().parse(com.mojang.serialization.JsonOps.INSTANCE, disabled).getOrThrow();
-        //?}
         if (removed.rule(id) != null) {
             helper.fail("被数据包禁用的大缸配方不应继续提供规则");
         }
@@ -1336,13 +1292,8 @@ public final class VatGameTests {
 
         // 通过加载器方块能力（管道实际入口）验证侧向灌水与手动水桶补零头钳位到 3000 mB
         IFluidHandler capHandler;
-        //? if <1.20.2 {
-        /*capHandler = vat.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER,
-                Direction.NORTH).orElse(null);
-        *///?} else {
         capHandler = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,
                 pos, Direction.NORTH);
-        //?}
         if (capHandler == null) {
             helper.fail("大缸侧面必须暴露方块流体能力");
         }
@@ -1561,15 +1512,9 @@ public final class VatGameTests {
         // 自定义输入流体 NBT 存档往返
         VatBlockEntity vat = placeVat(helper);
         vat.setInputFluid(ModFluids.soySauceSource(), 1500);
-        //? if <1.20.5 {
-        /*net.minecraft.nbt.CompoundTag tag = vat.saveWithoutMetadata();
-        vat.clearContents();
-        vat.load(tag);
-        *///?} else {
         net.minecraft.nbt.CompoundTag tag = vat.saveWithoutMetadata(helper.getLevel().registryAccess());
         vat.clearContents();
         vat.loadWithComponents(tag, helper.getLevel().registryAccess());
-        //?}
         if (vat.nonWaterInputFluid() == null || !vat.nonWaterInputFluid().isSame(ModFluids.soySauceSource())
                 || vat.inputMb() != 1500 || vat.waterMb() != 0 || vat.sourWaterMb() != 0) {
             helper.fail("自定义输入流体应完整经过 NBT 存档往返");
@@ -1963,12 +1908,7 @@ public final class VatGameTests {
 
     @Nullable
     private static IItemHandler itemHandlerAt(ServerLevel level, BlockPos pos, Direction side) {
-        //? if <1.20.2 {
-        /*net.minecraft.world.level.block.entity.BlockEntity be = level.getBlockEntity(pos);
-        return be == null ? null : be.getCapability(ForgeCapabilities.ITEM_HANDLER, side).orElse(null);
-        *///?} else {
         return level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side);
-        //?}
     }
 
     private static VatBlockEntity placeVat(GameTestHelper helper) {

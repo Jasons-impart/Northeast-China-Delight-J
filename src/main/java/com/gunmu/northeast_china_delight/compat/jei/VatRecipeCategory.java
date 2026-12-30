@@ -7,21 +7,15 @@ import com.gunmu.northeast_china_delight.item.ModItems;
 import com.gunmu.northeast_china_delight.util.DdIds;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-//? if >=1.20.5 {
 import mezz.jei.api.gui.builder.IIngredientConsumer;
-//?}
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
-//? if >=1.20.5 {
 import mezz.jei.api.gui.ingredient.IRecipeSlotDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotDrawablesView;
-//?}
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
-//? if >=1.20.5 {
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.gui.widgets.IRecipeWidget;
-//?}
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
@@ -30,9 +24,7 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-//? if >=1.20.5 {
 import net.minecraft.client.gui.navigation.ScreenPosition;
-//?}
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -44,16 +36,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
-//? if <1.20.2 {
-/*import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
-*///?} else {
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.client.model.data.ModelData;
-*///?} else {
 import net.neoforged.neoforge.client.model.data.ModelData;
-//?}
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -142,22 +126,13 @@ public class VatRecipeCategory implements IRecipeCategory<VatJeiRecipe> {
 
     public VatRecipeCategory(IGuiHelper guiHelper) {
         this.guiHelper = guiHelper;
-        //? if <1.20.5 {
-        /*this.icon = guiHelper.createDrawableItemStack(new ItemStack(ModItems.VAT.get()));
-        this.arrow = guiHelper.createDrawable(WIDGETS, ARROW_U, ARROW_V, ARROW_W, ARROW_H);*/
-        //?} else {
         this.icon = guiHelper.createDrawableItemLike(ModItems.VAT.get());
         this.arrow = guiHelper.getRecipeArrow();
-        //?}
         this.background = guiHelper.createBlankDrawable(WIDTH, HEIGHT);
     }
 
     private static IRecipeSlotBuilder withSlotBackground(IRecipeSlotBuilder slot, IGuiHelper guiHelper) {
-        //? if <1.20.5 {
-        /*return slot.setBackground(guiHelper.getSlotDrawable(), -1, -1);*/
-        //?} else {
         return slot.setStandardSlotBackground();
-        //?}
     }
 
     @Override
@@ -345,43 +320,7 @@ public class VatRecipeCategory implements IRecipeCategory<VatJeiRecipe> {
      * <p>旧版 JEI 也没法给槽位做「显示覆盖」，所以多档配方在这里画的是第一档
      * （槽位里摆的也是第一档）——换档轮播是 1.21 分支的功能。</p>
      */
-    //? if <1.20.5 {
-    /*@Override
-    public void draw(VatJeiRecipe recipe, IRecipeSlotsView slotsView, GuiGraphics graphics,
-                     double mouseX, double mouseY) {
-        VatJeiRecipe.State state = recipe.first();
 
-        // 缸口里的液面：先画液面再盖缸（缸口是透明的）
-        if (state.hasLiquid() && state.liquid() != null) {
-            drawFluidRhombus(graphics, state.liquid(), MOUTH_X, MOUTH_Y,
-                    MOUTH_HALF_WIDTH, MOUTH_HALF_HEIGHT);
-        }
-        drawVatBlock(graphics, VAT_X + VAT_ICON_SIZE / 2F, VAT_Y + VAT_ICON_SIZE / 2F + 2, 22.0F);
-        // 每个材料格引一条线到缸上对应的位置
-        for (Row row : rowsOf(state)) {
-            int right = row.pair() ? ROW_RIGHT_PAIR : ROW_RIGHT_SINGLE;
-            int centerY = row.y() + SLOT / 2;
-            graphics.fill(right + 1, centerY, LEADER_BUS_X + 1, centerY + 1, LEADER_COLOR);
-            drawLine(graphics, LEADER_BUS_X, centerY, row.targetX(), row.targetY(), LEADER_COLOR);
-        }
-        // 箭头：从缸指向产物
-        this.arrow.draw(graphics, ARROW_X, ARROW_Y);
-
-        // 发酵时长写在箭头下方
-        drawProcessTime(graphics, state, this.arrow.getWidth());
-        Font font = Minecraft.getInstance().font;
-
-        // 额外条件注记（"要在会下雪的群系里酿"），小一号字写在时长下面
-        Component note = state.note();
-        if (note != null) {
-            int noteX = (WIDTH - font.width(note)) / 2;
-            graphics.drawString(font, note, noteX, CONTENT_HEIGHT - 10, 0xFF666666, false);
-        }
-        drawCollectionInfo(graphics, state);
-    }*/
-    //?}
-
-    //? if >=1.20.5 {
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, VatJeiRecipe recipe, IFocusGroup focuses) {
         builder.addWidget(new VatWidget(recipe.states(), builder.getRecipeSlots(),
@@ -535,7 +474,6 @@ public class VatRecipeCategory implements IRecipeCategory<VatJeiRecipe> {
             return a.getItem() == b.getItem() && a.getCount() == b.getCount();
         }
     }
-    //?}
 
     private static void drawProcessTime(GuiGraphics graphics, VatJeiRecipe.State state, int arrowWidth) {
         Component text = Component.translatable(state.timeKey(),
