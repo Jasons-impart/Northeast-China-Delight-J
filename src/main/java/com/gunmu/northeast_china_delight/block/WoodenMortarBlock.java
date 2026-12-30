@@ -576,8 +576,7 @@ public class WoodenMortarBlock extends BaseEntityBlock {
     /**
      * 舂捣成功一次就发进度：木槌发「开舂」，1.21 的重锤发「大锤小用」。
      *
-     * <p>刻意只认「用的是什么工具」而不认配方 —— 以后加新的舂捣配方不用回来改这里。
-     * 重锤那段用 stonecutter 圈起来，1.20.x 编出来的 jar 里根本没有这段代码。</p>
+     * <p>刻意只认「用的是什么工具」而不认配方 —— 以后加新的舂捣配方不用回来改这里。</p>
      */
     private static void awardPound(Player player, ItemStack tool) {
         if (!(player instanceof ServerPlayer serverPlayer)) {
