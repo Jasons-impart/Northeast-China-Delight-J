@@ -26,12 +26,11 @@ public abstract class PlayerQuiltSleepMixin implements QuiltSleepData
     private static final EntityDataAccessor<Integer> DATA_SLEEP_SIDE =
             SynchedEntityData.defineId(Player.class, EntityDataSerializers.INT);
 
-    @Inject(method = "defineSynchedData(Lnet/minecraft/network/syncher/SynchedEntityData$Builder;)V",
-            at = @At("TAIL"))
-    private void northeast_china_delight$defineQuiltData(SynchedEntityData.Builder builder, CallbackInfo callback)
+    @Inject(method = "defineSynchedData()V", at = @At("TAIL"))
+    private void northeast_china_delight$defineQuiltData(CallbackInfo callback)
     {
-        builder.define(DATA_QUILT_POS, Optional.empty());
-        builder.define(DATA_SLEEP_SIDE, -1);
+        ncd$player().getEntityData().define(DATA_QUILT_POS, Optional.empty());
+        ncd$player().getEntityData().define(DATA_SLEEP_SIDE, -1);
     }
 
     @Override
