@@ -6,11 +6,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
-//? if <1.20.5 {
-/*import net.minecraft.world.InteractionResult;
-*///?} else {
-import net.minecraft.world.ItemInteractionResult;
-//?}
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -39,25 +35,14 @@ public final class BasinCauldronInteractions {
         CauldronInteraction scoop = (state, level, pos, player, hand, stack) -> CauldronInteraction.fillBucket(
                 state, level, pos, player, hand, stack, new ItemStack(ModItems.WATER_BASIN.get()),
                 s -> s.getValue(LayeredCauldronBlock.LEVEL) == 3, SoundEvents.BUCKET_FILL);
-        //? if <1.20.5 {
-        /*CauldronInteraction.EMPTY.put(ModItems.WATER_BASIN.get(), pour);
+        CauldronInteraction.EMPTY.put(ModItems.WATER_BASIN.get(), pour);
         CauldronInteraction.WATER.put(ModItems.WATER_BASIN.get(), pour);
         CauldronInteraction.WATER.put(ModItems.LARGE_BASIN.get(), scoop);
-        *///?} else {
-        CauldronInteraction.EMPTY.map().put(ModItems.WATER_BASIN.get(), pour);
-        CauldronInteraction.WATER.map().put(ModItems.WATER_BASIN.get(), pour);
-        CauldronInteraction.WATER.map().put(ModItems.LARGE_BASIN.get(), scoop);
-        //?}
     }
 
     /** 照原版 emptyBucket 写，只是还回来的是空盆不是空桶 */
-    //? if <1.20.5 {
-    /*private static InteractionResult pour(BlockState state, Level level, BlockPos pos, Player player,
+    private static InteractionResult pour(BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, ItemStack stack) {
-    *///?} else {
-    private static ItemInteractionResult pour(BlockState state, Level level, BlockPos pos, Player player,
-                                              InteractionHand hand, ItemStack stack) {
-    //?}
         if (!level.isClientSide) {
             Item used = stack.getItem();
             player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(ModItems.LARGE_BASIN.get())));
@@ -67,10 +52,6 @@ public final class BasinCauldronInteractions {
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
             level.gameEvent(null, GameEvent.FLUID_PLACE, pos);
         }
-        //? if <1.20.5 {
-        /*return InteractionResult.sidedSuccess(level.isClientSide);
-        *///?} else {
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
-        //?}
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 }

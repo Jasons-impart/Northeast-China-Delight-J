@@ -1,0 +1,60 @@
+{
+    "type": "forge:conditional",
+    "recipes": [
+        {
+            "conditions": [
+                {
+                    "type": "forge:mod_loaded",
+                    "modid": "create"
+                }
+            ],
+            "recipe": {
+                "type": "create:sequenced_assembly",
+                "ingredient": {
+                    "tag": "forge:foods/starch"
+                },
+                "loops": 1,
+                "results": [
+                    {
+                        "item": "northeast_china_delight:mung_bean_sheet"
+                    }
+                ],
+                "sequence": [
+                    {
+                        "type": "create:filling",
+                        "ingredients": [
+                            {
+                                "tag": "forge:foods/starch"
+                            },
+                            {
+                                "amount": 200,
+                                "fluid": "minecraft:water"
+                            }
+                        ],
+                        "results": [
+                            {
+                                "item": "northeast_china_delight:sweet_potato_starch"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "create:pressing",
+                        "ingredients": [
+                            {
+                                "tag": "forge:foods/starch"
+                            }
+                        ],
+                        "results": [
+                            {
+                                "item": "northeast_china_delight:sweet_potato_starch"
+                            }
+                        ]
+                    }
+                ],
+                "transitionalItem": {
+                    "item": "northeast_china_delight:sweet_potato_starch"
+                }
+            }
+        }
+    ]
+}

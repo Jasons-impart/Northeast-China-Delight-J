@@ -1,11 +1,7 @@
 package com.gunmu.northeast_china_delight.block;
 
 import net.minecraft.world.item.ItemStack;
-//? if <1.20.2 {
-/*import net.minecraftforge.items.IItemHandler;
-*///?} else {
-import net.neoforged.neoforge.items.IItemHandler;
-//?}
+import net.minecraftforge.items.IItemHandler;
 
 /**
  * 大缸的三态物品能力（原版漏斗 / 机械动力动力臂 / 溜槽 / 漏斗口共用）。

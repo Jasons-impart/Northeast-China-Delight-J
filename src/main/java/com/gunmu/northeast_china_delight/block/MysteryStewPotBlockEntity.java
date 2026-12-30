@@ -32,28 +32,14 @@ public class MysteryStewPotBlockEntity extends BlockEntity {
     }
 
     @Override
-    //? if <1.20.5 {
-    /*protected void saveAdditional(CompoundTag tag) {
+    protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         tag.put("Effects", MysteryStewEffects.save(effects));
-    }*/
-    //?} else {
-    protected void saveAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        tag.put("Effects", MysteryStewEffects.save(effects));
     }
-    //?}
 
     @Override
-    //? if <1.20.5 {
-    /*public void load(CompoundTag tag) {
+    public void load(CompoundTag tag) {
         super.load(tag);
         effects = MysteryStewEffects.load(tag.getList("Effects", Tag.TAG_COMPOUND));
-    }*/
-    //?} else {
-    protected void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        effects = MysteryStewEffects.load(tag.getList("Effects", Tag.TAG_COMPOUND));
     }
-    //?}
 }

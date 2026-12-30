@@ -216,8 +216,7 @@ public class GrillCampfireRenderer implements BlockEntityRenderer<GrillBlockEnti
             this.alpha = alpha;
         }
 
-        //? if <1.20.5 {
-        /*@Override
+        @Override
         public VertexConsumer vertex(double x, double y, double z) {
             this.delegate.vertex(x, y, z);
             return this;
@@ -266,43 +265,6 @@ public class GrillCampfireRenderer implements BlockEntityRenderer<GrillBlockEnti
         @Override
         public void unsetDefaultColor() {
             this.delegate.unsetDefaultColor();
-        }*/
-        //?} else {
-        @Override
-        public VertexConsumer addVertex(float x, float y, float z) {
-            this.delegate.addVertex(x, y, z);
-            return this;
         }
-
-        @Override
-        public VertexConsumer setColor(int red, int green, int blue, int alpha) {
-            this.delegate.setColor(this.red, this.green, this.blue, this.alpha);
-            return this;
-        }
-
-        @Override
-        public VertexConsumer setUv(float u, float v) {
-            this.delegate.setUv(u, v);
-            return this;
-        }
-
-        @Override
-        public VertexConsumer setUv1(int u, int v) {
-            this.delegate.setUv1(u, v);
-            return this;
-        }
-
-        @Override
-        public VertexConsumer setUv2(int u, int v) {
-            this.delegate.setUv2(u, v);
-            return this;
-        }
-
-        @Override
-        public VertexConsumer setNormal(float x, float y, float z) {
-            this.delegate.setNormal(x, y, z);
-            return this;
-        }
-        //?}
     }
 }

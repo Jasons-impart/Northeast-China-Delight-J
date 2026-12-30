@@ -40,21 +40,12 @@ public class PlatedDishBlock extends PlacedDishBlock
         return this.plate;
     }
 
-    //? if <1.20.5 {
-    /*@Override
+    @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hit)
     {
         return hand == InteractionHand.MAIN_HAND ? takeBack(level, pos, player) : InteractionResult.PASS;
     }
-    *///?} else {
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
-                                               BlockHitResult hit)
-    {
-        return takeBack(level, pos, player);
-    }
-    //?}
 
     private InteractionResult takeBack(Level level, BlockPos pos, Player player)
     {

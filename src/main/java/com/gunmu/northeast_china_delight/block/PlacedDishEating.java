@@ -6,9 +6,6 @@ import com.gunmu.northeast_china_delight.util.DdIds;
 import com.gunmu.northeast_china_delight.util.DdPlayers;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
-//? if >=1.20.5 {
-import net.minecraft.core.component.DataComponents;
-//?}
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -111,11 +108,7 @@ public final class PlacedDishEating
             return InteractionResult.PASS;
         }
         ItemStack dishStack = new ItemStack(dishItem);
-        //? if <1.20.5 {
-        /*FoodProperties food = dishStack.getFoodProperties(player);
-        *///?} else {
-        FoodProperties food = dishStack.get(DataComponents.FOOD);
-        //?}
+        FoodProperties food = dishStack.getFoodProperties(player);
         if (food == null || !player.canEat(food.canAlwaysEat()))
         {
             return InteractionResult.PASS;
@@ -143,13 +136,8 @@ public final class PlacedDishEating
 
         LAST_BITE_TICK.put(player.getUUID(), now);
 
-        //? if <1.20.5 {
-        /*int fullNutrition = food.getNutrition();
+        int fullNutrition = food.getNutrition();
         float fullSaturationPoints = fullNutrition * food.getSaturationModifier() * 2.0F;
-        *///?} else {
-        int fullNutrition = food.nutrition();
-        float fullSaturationPoints = food.saturation();
-        //?}
         int biteNutrition = biteNutrition(fullNutrition, currentBites, totalBites);
         float satMultiplier = totalBites > 1 ? MULTI_BITE_SATURATION_MULTIPLIER : 1.0F;
         float biteSaturationPoints = (fullSaturationPoints * satMultiplier) / Math.max(1, totalBites);

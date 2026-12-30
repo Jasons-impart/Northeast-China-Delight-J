@@ -1,0 +1,23 @@
+{
+    "type": "farmersdelight:cooking",
+    "experience": 1.0,
+    "ingredients": [
+        {
+            "tag": "forge:foods/sauerkraut"
+        },
+        {
+            "tag": "forge:dough/wheat"
+        },
+        {
+            "tag": "forge:raw_pork"
+        },
+        {
+            "tag": "forge:foods/cracklings"
+        }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+        "count": 1,
+        "item": "northeast_china_delight:sauerkraut_crackling_dumpling"
+    }
+}

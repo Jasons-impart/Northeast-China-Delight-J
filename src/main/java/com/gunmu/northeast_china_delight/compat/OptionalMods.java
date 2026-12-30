@@ -18,10 +18,6 @@ public final class OptionalMods
 
     public static boolean isLoaded(String modId)
     {
-        //? if <1.20.2 {
-        /*return net.minecraftforge.fml.ModList.get().isLoaded(modId);
-        *///?} else {
-        return net.neoforged.fml.ModList.get().isLoaded(modId);
-        //?}
+        return net.minecraftforge.fml.ModList.get().isLoaded(modId);
     }
 }

@@ -1,0 +1,73 @@
+{
+    "type": "northeast_china_delight:vat",
+    "config": {
+        "kind": "FISH_SAUCE",
+        "verb": {
+            "translate": "process.northeast_china_delight.vat.fermenting"
+        },
+        "priority": 40,
+        "seal": "PRESS",
+        "seconds": 240,
+        "liquid": {
+            "water_min": 0,
+            "water_max": 0,
+            "water_after": "KEEP",
+            "product": "northeast_china_delight:fish_sauce",
+            "product_mb": 250
+        },
+        "slots": [
+            {
+                "ingredient": {
+                    "matcher": "raw_fish"
+                },
+                "fate": "CONSUME",
+                "bounds": {
+                    "type": "exact",
+                    "count": 3
+                }
+            },
+            {
+                "ingredient": {
+                    "tag": "forge:foods/seasonings/salt"
+                },
+                "fate": "CONSUME",
+                "bounds": {
+                    "type": "exact",
+                    "count": 6
+                },
+                "layer": "SEASONING"
+            }
+        ],
+        "biome_seconds": {
+            "COLD": 1.25,
+            "WARM": 0.5,
+            "HOT": 0.5
+        },
+        "display_models": [
+            {
+                "ingredient": {
+                    "item": "minecraft:cod"
+                },
+                "model": "northeast_china_delight:block/vat/cod"
+            },
+            {
+                "ingredient": {
+                    "item": "minecraft:salmon"
+                },
+                "model": "northeast_china_delight:block/vat/salmon"
+            },
+            {
+                "ingredient": {
+                    "item": "northeast_china_delight:hairtail"
+                },
+                "model": "northeast_china_delight:block/vat/hairtail"
+            },
+            {
+                "ingredient": {
+                    "tag": "forge:raw_fishes"
+                },
+                "model": "northeast_china_delight:block/vat/cod"
+            }
+        ]
+    }
+}

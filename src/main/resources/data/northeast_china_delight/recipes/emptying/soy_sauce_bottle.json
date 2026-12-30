@@ -1,0 +1,31 @@
+{
+    "type": "forge:conditional",
+    "recipes": [
+        {
+            "conditions": [
+                {
+                    "type": "forge:mod_loaded",
+                    "modid": "create"
+                }
+            ],
+            "recipe": {
+                "type": "create:emptying",
+                "ingredients": [
+                    {
+                        "type": "northeast_china_delight:full_bottle",
+                        "item": "northeast_china_delight:soy_sauce"
+                    }
+                ],
+                "results": [
+                    {
+                        "item": "minecraft:glass_bottle"
+                    },
+                    {
+                        "amount": 250,
+                        "fluid": "northeast_china_delight:soy_sauce"
+                    }
+                ]
+            }
+        }
+    ]
+}

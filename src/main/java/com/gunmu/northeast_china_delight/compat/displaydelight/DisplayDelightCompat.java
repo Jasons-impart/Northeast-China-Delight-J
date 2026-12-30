@@ -30,11 +30,7 @@ public final class DisplayDelightCompat
 
     public static boolean isLoaded()
     {
-        //? if <1.20.2 {
-        /*return net.minecraftforge.fml.ModList.get().isLoaded(MODID);
-        *///?} else {
-        return net.neoforged.fml.ModList.get().isLoaded(MODID);
-        //?}
+        return net.minecraftforge.fml.ModList.get().isLoaded(MODID);
     }
 
     /** 盘子方块；没装展示乐事时返回 null */

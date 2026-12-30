@@ -2,42 +2,26 @@ plugins {
     id 'idea'
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.147' apply false
-    id 'net.neoforged.moddev.legacyforge' version '2.0.147' apply false
+    id 'net.neoforged.moddev.legacyforge' version '2.0.147'
 }
 
-if (sc.current.version.compareTo('1.20.2') < 0) {
-    apply plugin: 'net.neoforged.moddev.legacyforge'
-} else if (sc.current.version.compareTo('1.20.5') >= 0) {
-    apply plugin: 'net.neoforged.moddev'
-}
-
-version = "${mod_version}+${sc.current.version}"
+version = "${mod_version}+${minecraft_version}"
 group = mod_group_id
 
-allprojects {
-    repositories {
-        maven { url 'https://maven.aliyun.com/nexus/content/groups/public/' }
-        maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' }
-        maven { name = 'BlameJared'; url = 'https://maven.blamejared.com' }
-    }
-
-    // NeoForge 的 moddev 插件会先注册 maven.neoforged.net，而 Gradle 按仓库声明顺序查询，
-    // 于是每个 maven.modrinth 依赖都会先打到 neoforged 那边去（那边没有这个组，偶发连接超时
-    // 会让整个构建失败）。把 maven.modrinth 组从 neoforged 仓库排除，别的依赖解析不受影响。
-    repositories.configureEach { repo ->
-        if (repo instanceof MavenArtifactRepository && String.valueOf(repo.url).contains('maven.neoforged.net/releases')) {
-            repo.content {
-                excludeGroup 'maven.modrinth'
-            }
-        }
-    }
+repositories {
+    maven { url 'https://maven.aliyun.com/nexus/content/groups/public/' }
+    maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' }
+    maven { name = 'BlameJared'; url = 'https://maven.blamejared.com' }
+    maven { name = 'CreateMod'; url = 'https://maven.createmod.net' }
+    maven { name = 'Ithundxr'; url = 'https://maven.ithundxr.dev/mirror' }
 }
 
-if (sc.current.version.compareTo('1.20.2') < 0) {
-    repositories {
-        maven { name = 'CreateMod'; url = 'https://maven.createmod.net' }
-        maven { name = 'Ithundxr'; url = 'https://maven.ithundxr.dev/mirror' }
+// 排除 neoforged 仓库中的 maven.modrinth 组，避免解析 Modrinth 依赖时超时
+repositories.configureEach { repo ->
+    if (repo instanceof MavenArtifactRepository && String.valueOf(repo.url).contains('maven.neoforged.net/releases')) {
+        repo.content {
+            excludeGroup 'maven.modrinth'
+        }
     }
 }
 
@@ -45,258 +29,128 @@ base {
     archivesName = mod_id
 }
 
-java.toolchain.languageVersion = sc.current.version.compareTo('1.20.5') >= 0
-        ? JavaLanguageVersion.of(21) : JavaLanguageVersion.of(17)
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 tasks.withType(JavaCompile).configureEach {
-    if (sc.current.version.compareTo('1.20.5') < 0) {
-        it.options.release.set(17)
-    }
+    it.options.release.set(17)
+    options.encoding = 'UTF-8'
+    options.compilerArgs.addAll(['-Xmaxerrs', '2000'])
 }
 
-if (sc.current.version.compareTo('1.20.2') < 0) {
-    // 1.20.1（Forge 47.1）：legacyforge 负责生成并打包 mixin refmap。
-    mixin {
-        add(sourceSets.main, "${mod_id}.refmap.json")
-        config "${mod_id}.mixins.json"
+// 1.20.1（Forge 47.1）：legacyforge 负责生成并打包 mixin refmap。
+mixin {
+    add(sourceSets.main, "${mod_id}.refmap.json")
+    config "${mod_id}.mixins.json"
+}
+
+legacyForge {
+    version = "${project.minecraft_version}-${project.forge_version}"
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
     }
 
-    legacyForge {
-        version = "${project.minecraft_version}-${project.forge_version}"
-
-        parchment {
-            mappingsVersion = project.parchment_mappings_version
-            minecraftVersion = project.parchment_minecraft_version
+    runs {
+        client {
+            client()
+            gameDirectory = file("${rootDir}/run")
         }
 
-        runs {
-            client {
-                client()
-                gameDirectory = file("${rootDir}/run/${sc.current.version}")
-            }
-
-            server {
-                server()
-                programArgument '--nogui'
-                gameDirectory = file("${rootDir}/run/${sc.current.version}")
-            }
-
-            gameTestServer {
-                type = "gameTestServer"
-                systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
-            }
-
-            data {
-                data()
-                programArguments.addAll '--mod', project.mod_id, '--all',
-                        '--output', file("${rootDir}/src/generated/resources/").getAbsolutePath(),
-                        '--existing', file("${rootDir}/src/main/resources/").getAbsolutePath()
-            }
-
-            configureEach {
-                systemProperty 'forge.logging.markers', 'REGISTRIES'
-                systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
-            }
+        server {
+            server()
+            programArgument '--nogui'
+            gameDirectory = file("${rootDir}/run")
         }
 
-        mods {
-            "${mod_id}" {
-                sourceSet(sourceSets.main)
-            }
+        gameTestServer {
+            type = "gameTestServer"
+            systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        data {
+            data()
+            programArguments.addAll '--mod', project.mod_id, '--all',
+                    '--output', file("${rootDir}/src/generated/resources/").getAbsolutePath(),
+                    '--existing', file("${rootDir}/src/main/resources/").getAbsolutePath()
+        }
+
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
         }
     }
-} else if (sc.current.version.compareTo('1.20.5') >= 0) {
-    neoForge {
-        version = project.neo_version
 
-        parchment {
-            mappingsVersion = project.parchment_mappings_version
-            minecraftVersion = project.parchment_minecraft_version
-        }
-
-        runs {
-            client {
-                client()
-                systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-            }
-
-            server {
-                server()
-                programArgument '--nogui'
-                systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-            }
-
-            gameTestServer {
-                type = "gameTestServer"
-                systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-            }
-
-            data {
-                data()
-                programArguments.addAll '--mod', project.mod_id, '--all',
-                        '--output', file("${rootDir}/src/generated/resources/").getAbsolutePath(),
-                        '--existing', file("${rootDir}/src/main/resources/").getAbsolutePath()
-            }
-
-            configureEach {
-                systemProperty 'forge.logging.markers', 'REGISTRIES'
-                logLevel = org.slf4j.event.Level.DEBUG
-                gameDirectory = file("${rootDir}/run/${sc.current.version}")
-            }
-        }
-
-        mods {
-            "${mod_id}" {
-                sourceSet(sourceSets.main)
-            }
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
         }
     }
 }
-
-// mods { sourceSet(main) } 已在版本分支登记，不能重复登记，否则 ModDevGradle 会报 Duplicate source set。
 
 configurations {
-    if (sc.current.version.compareTo('1.20.5') < 0) {
-        maybeCreate('localRuntime')
-    }
+    maybeCreate('localRuntime')
     runtimeClasspath.extendsFrom localRuntime
 }
 
 dependencies {
-    if (sc.current.version.compareTo('1.20.2') < 0) {
+    compileOnly "maven.modrinth:farmers-delight:${farmersdelight_version}"
+    localRuntime "maven.modrinth:farmers-delight:${farmersdelight_version}"
 
-        compileOnly "maven.modrinth:farmers-delight:${farmersdelight_version}"
-        localRuntime "maven.modrinth:farmers-delight:${farmersdelight_version}"
+    compileOnly "maven.modrinth:create:${create_version}"
+    localRuntime "maven.modrinth:create:${create_version}"
+    compileOnly "net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}"
+    compileOnly "dev.engine-room.flywheel:flywheel-forge-api-${minecraft_version}:${flywheel_version}"
+    compileOnly "com.tterrag.registrate:Registrate:${registrate_version}"
 
-        compileOnly "maven.modrinth:create:${create_version}"
-        localRuntime "maven.modrinth:create:${create_version}"
-        compileOnly "net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}"
-        compileOnly "dev.engine-room.flywheel:flywheel-forge-api-${minecraft_version}:${flywheel_version}"
-        compileOnly "com.tterrag.registrate:Registrate:${registrate_version}"
+    compileOnly "maven.modrinth:jade:${jade_version}"
+    localRuntime "maven.modrinth:jade:${jade_version}"
 
-        compileOnly "maven.modrinth:jade:${jade_version}"
-        localRuntime "maven.modrinth:jade:${jade_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}"
 
-        compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-        compileOnly "mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}"
+    // 高级战利品显示（ALI）兼容：只用它的插件 API 做展示，没装 ALI 时本模组的类不会被加载
+    compileOnly "maven.modrinth:advanced-loot-info:${ali_version}"
+    compileOnly "maven.modrinth:advanced-core-info:${aci_version}"
+    localRuntime "mezz.jei:jei-${minecraft_version}-forge:${jei_version}"
 
-        // 高级战利品显示（ALI）兼容：只用它的插件 API 做展示，没装 ALI 时本模组的类不会被加载
-        compileOnly "maven.modrinth:advanced-loot-info:${ali_version}"
-        compileOnly "maven.modrinth:advanced-core-info:${aci_version}"
-        localRuntime "mezz.jei:jei-${minecraft_version}-forge:${jei_version}"
+    annotationProcessor "org.spongepowered:mixin:0.8.5:processor"
 
-        annotationProcessor "org.spongepowered:mixin:0.8.5:processor"
-
-        compileOnly "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
-        annotationProcessor "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
-        localRuntime "io.github.llamalad7:mixinextras-forge:${mixinextras_version}"
-        jarJar "io.github.llamalad7:mixinextras-forge:${mixinextras_version}"
-
-    } else if (sc.current.version.compareTo('1.20.5') >= 0) {
-        compileOnly "maven.modrinth:farmers-delight:${farmersdelight_version}"
-        localRuntime "maven.modrinth:farmers-delight:${farmersdelight_version}"
-
-        compileOnly "maven.modrinth:create:${create_version}"
-        localRuntime "maven.modrinth:create:${create_version}"
-
-        compileOnly "maven.modrinth:jade:${jade_version}"
-        localRuntime "maven.modrinth:jade:${jade_version}"
-
-        localRuntime "maven.modrinth:fruits-delight:${fruitsdelight_version}"
-
-        compileOnly "mezz.jei:jei-1.21.1-neoforge-api:${jei_version}"
-
-        // 高级战利品显示（ALI）兼容：只用它的插件 API 做展示（@AliEntrypoint 由 ALI 注解扫描发现），
-        // 没装 ALI 时本模组的类不会被加载，所以只是编译期依赖。见 compat/ali/AliGlmPlugin.java
-        compileOnly "maven.modrinth:advanced-loot-info:${ali_version}"
-        compileOnly "maven.modrinth:advanced-core-info:${aci_version}"
-        localRuntime "mezz.jei:jei-1.21.1-neoforge:${jei_version}"
-
-        // Create 的 catnip GUI 渲染库（在 Ponder jar 里，Create 用 jarjar 内嵌）
-        // 编译期必须显式依赖才能拿到 net.createmod.catnip.* 的类
-        compileOnly files(
-            "${rootDir}/libs/ponder-neoforge-1.0.82+mc1.21.1.jar",
-            "${rootDir}/libs/flywheel-neoforge-1.21.1-1.0.6.jar",
-            "${rootDir}/libs/Registrate-MC1.21-1.3.0+67.jar")
-    }
+    compileOnly "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
+    annotationProcessor "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
+    localRuntime "io.github.llamalad7:mixinextras-forge:${mixinextras_version}"
+    jarJar "io.github.llamalad7:mixinextras-forge:${mixinextras_version}"
 }
 
 sourceSets.main.resources.srcDir "${rootDir}/src/generated/resources"
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
     var replaceProperties = [
-            minecraft_version      : minecraft_version,
-            minecraft_version_range: minecraft_version_range,
-            loader_version_range   : loader_version_range,
-            mod_id                 : mod_id,
-            mod_name               : mod_name,
-            mod_license            : mod_license,
-            mod_version            : mod_version,
-            mod_authors            : mod_authors,
-            mod_description        : mod_description,
+            minecraft_version           : minecraft_version,
+            minecraft_version_range     : minecraft_version_range,
+            forge_version_range         : forge_version_range,
+            loader_version_range        : loader_version_range,
+            mod_id                      : mod_id,
+            mod_name                    : mod_name,
+            mod_license                 : mod_license,
+            mod_version                 : mod_version,
+            mod_authors                 : mod_authors,
+            mod_description             : mod_description,
             farmersdelight_version_range: farmersdelight_version_range,
-            create_version_range   : create_version_range,
-            jei_version_range      : jei_version_range
+            create_version_range        : create_version_range,
+            jade_version_range          : jade_version_range,
+            jei_version_range           : jei_version_range
     ]
-    if (sc.current.version.compareTo('1.20.2') < 0) {
-        replaceProperties.forge_version_range = forge_version_range
-        replaceProperties.jade_version_range = jade_version_range
-    } else {
-        replaceProperties.neo_version = neo_version
-        replaceProperties.neo_version_range = neo_version_range
-    }
     inputs.properties replaceProperties
     expand replaceProperties
-    from(sc.current.version.compareTo('1.20.5') >= 0
-            ? "${rootDir}/src/main/templates"
-            : "${rootDir}/src/main/templates-forge")
+    from "${rootDir}/src/main/templates"
     into "build/generated/sources/modMetadata"
 }
 sourceSets.main.resources.srcDir generateModMetadata
-if (sc.current.version.compareTo('1.20.5') >= 0) {
-    neoForge.ideSyncTask generateModMetadata
-}
 
-if (sc.current.version.compareTo('1.20.5') < 0) {
-    apply from: "${rootDir}/gradle/legacy-data-port.gradle"
-
-    def legacyResourcesOut = sourceSets.main.output.resourcesDir
-    tasks.named('processResources', ProcessResources).configure { task ->
-        task.inputs.file("${rootDir}/gradle/legacy-data-port.gradle")
-        task.doLast {
-            portLegacyDataTree(legacyResourcesOut)
-        }
-    }
-
-    tasks.named('jar', Jar).configure {
-        manifest {
-            attributes 'MixinConfigs': "${mod_id}.mixins.json"
-        }
-    }
-
-    tasks.named('processResources', ProcessResources).configure {
-        filesMatching("${mod_id}.mixins.json") {
-            filter { String line -> line.replace('"compatibilityLevel": "JAVA_21"', '"compatibilityLevel": "JAVA_17"') }
-        }
-    }
-
-    // 1.20.1（Forge）生产环境里 Minecraft 是 SRG 名，mixin 配置必须声明 refmap，否则注入找不到目标。
-    // refmap 文件本身由上面的 mixin { } 扩展在编译期生成，这里只把文件名写进配置
-    if (sc.current.version.compareTo('1.20.2') < 0) {
-        def refmapName = "${mod_id}.refmap.json"
-        tasks.named('processResources', ProcessResources).configure { task ->
-            task.doLast {
-                def mixinJson = new File(legacyResourcesOut, "${mod_id}.mixins.json")
-                if (mixinJson.exists()) {
-                    def text = mixinJson.getText('UTF-8')
-                    if (!text.contains('"refmap"')) {
-                        text = text.replace('"compatibilityLevel": "JAVA_17",',
-                                '"compatibilityLevel": "JAVA_17",' + System.lineSeparator() + '  "refmap": "' + refmapName + '",')
-                        mixinJson.setText(text, 'UTF-8')
-                    }
-                }
-            }
-        }
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes 'MixinConfigs': "${mod_id}.mixins.json"
     }
 }
 
@@ -316,18 +170,12 @@ publishing {
 ['lib', 'libs'].each { folder ->
     def copyJar = tasks.register("copyJarTo${folder.capitalize()}", Copy) {
         // legacyforge 的 jar 是开发名包，发布目录必须使用重映射后的 reobfJar。
-        def packaged = tasks.findByName('reobfJar') != null ? tasks.named('reobfJar') : tasks.named('jar')
+        def packaged = tasks.named('reobfJar')
         dependsOn packaged
         from packaged.flatMap { it.archiveFile }
         into rootProject.file(folder)
     }
     tasks.named('build') { finalizedBy copyJar }
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
-    // 多版本移植期错误可能超过 javac 默认的 100 条上限，报全一点方便一次改完
-    options.compilerArgs.addAll(['-Xmaxerrs', '2000'])
 }
 
 idea {

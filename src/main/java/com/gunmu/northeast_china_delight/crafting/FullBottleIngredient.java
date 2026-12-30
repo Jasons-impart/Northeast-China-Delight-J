@@ -1,8 +1,7 @@
 // 1.20.1（Forge 47.1）专用：匹配未消耗的满瓶调料（damage == 0）。
 // Forge 自带的 forge:partial_nbt 要求 ItemStack 必须带有非空 tag 且含 Damage:0 键，
 // 但 1.20.1 全新制作的物品 tag 为 null，会导致动物油块合成与 Create 分液配方全部拒收全新满瓶。
-//? if <1.20.2 {
-/*package com.gunmu.northeast_china_delight.crafting;
+package com.gunmu.northeast_china_delight.crafting;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -126,4 +125,3 @@ public final class FullBottleIngredient extends AbstractIngredient {
         }
     }
 }
-*///?}

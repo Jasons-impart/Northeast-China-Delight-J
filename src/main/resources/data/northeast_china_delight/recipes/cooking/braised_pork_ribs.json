@@ -1,0 +1,30 @@
+{
+    "type": "farmersdelight:cooking",
+    "container": {
+        "count": 1,
+        "item": "minecraft:bowl"
+    },
+    "experience": 1.0,
+    "ingredients": [
+        {
+            "item": "northeast_china_delight:pork_ribs"
+        },
+        {
+            "item": "northeast_china_delight:pork_ribs"
+        },
+        {
+            "tag": "forge:crops/potato"
+        },
+        {
+            "tag": "forge:foods/seasonings/soy_sauce"
+        },
+        {
+            "tag": "forge:sugar"
+        }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+        "count": 1,
+        "item": "northeast_china_delight:braised_pork_ribs"
+    }
+}

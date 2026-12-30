@@ -1,0 +1,20 @@
+{
+    "type": "farmersdelight:cooking",
+    "experience": 0.35,
+    "ingredients": [
+        {
+            "tag": "forge:sugar"
+        },
+        {
+            "item": "northeast_china_delight:roasted_peanuts"
+        },
+        {
+            "item": "northeast_china_delight:roasted_peanuts"
+        }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+        "count": 1,
+        "item": "northeast_china_delight:candied_peanuts"
+    }
+}

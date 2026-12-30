@@ -21,8 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(HumanoidArmorLayer.class)
 public abstract class HumanoidArmorLayerQuiltMixin {
 
-    //? if <1.20.5 {
-    /*@Inject(
+    @Inject(
             method = "renderArmorPiece(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;ILnet/minecraft/client/model/HumanoidModel;)V",
             at = @At("HEAD"),
             cancellable = true,
@@ -34,24 +33,7 @@ public abstract class HumanoidArmorLayerQuiltMixin {
         if (northeast_china_delight$isCoveredByQuilt(entity, slot)) {
             ci.cancel();
         }
-    }*/
-    //?} else {
-    @Inject(
-            method = "renderArmorPiece(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;ILnet/minecraft/client/model/HumanoidModel;FFFFFF)V",
-            at = @At("HEAD"),
-            cancellable = true,
-            require = 0
-    )
-    private void northeast_china_delight$hideArmorUnderQuilt(
-            PoseStack poseStack, MultiBufferSource buffer, LivingEntity entity,
-            EquipmentSlot slot, int packedLight, HumanoidModel<?> model,
-            float limbSwing, float limbSwingAmount, float partialTick,
-            float ageInTicks, float netHeadYaw, float headPitch, CallbackInfo ci) {
-        if (northeast_china_delight$isCoveredByQuilt(entity, slot)) {
-            ci.cancel();
-        }
     }
-    //?}
 
     @Unique
     private static boolean northeast_china_delight$isCoveredByQuilt(LivingEntity entity, EquipmentSlot slot) {

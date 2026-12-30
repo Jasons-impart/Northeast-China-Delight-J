@@ -215,21 +215,12 @@ public final class VatRecipes {
             return List.of();
         }
         List<VatRecipe> recipes = new ArrayList<>();
-        //? if <1.20.5 {
-        /*for (VatDataRecipe entry : manager.getAllRecipesFor(ModVatRecipes.TYPE.get())) {
+        for (VatDataRecipe entry : manager.getAllRecipesFor(ModVatRecipes.TYPE.get())) {
             VatRecipe recipe = entry.rule(entry.getId());
             if (recipe != null) {
                 recipes.add(recipe);
             }
         }
-        *///?} else {
-        for (var entry : manager.getAllRecipesFor(ModVatRecipes.TYPE.get())) {
-            VatRecipe recipe = entry.value().rule(entry.id());
-            if (recipe != null) {
-                recipes.add(recipe);
-            }
-        }
-        //?}
         recipes.sort(java.util.Comparator.comparingInt(VatRecipe::priority).reversed()
                 .thenComparing(VatRecipe::id));
         return List.copyOf(recipes);

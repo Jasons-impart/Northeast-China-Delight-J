@@ -19,36 +19,20 @@ public final class DdNbt {
 
     public static void saveAllItems(CompoundTag tag, NonNullList<ItemStack> list, boolean includeEmpty,
                                    HolderLookup.Provider registries) {
-        //? if <1.20.5 {
-        /*ContainerHelper.saveAllItems(tag, list, includeEmpty);*/
-        //?} else {
-        ContainerHelper.saveAllItems(tag, list, includeEmpty, registries);
-        //?}
+        ContainerHelper.saveAllItems(tag, list, includeEmpty);
     }
 
     /** 从 tag 里读回物品列表（与 1.21 一样：只覆盖 NBT 里存在的槽位） */
     public static void loadAllItems(CompoundTag tag, NonNullList<ItemStack> list,
                                    HolderLookup.Provider registries) {
-        //? if <1.20.5 {
-        /*ContainerHelper.loadAllItems(tag, list);*/
-        //?} else {
-        ContainerHelper.loadAllItems(tag, list, registries);
-        //?}
+        ContainerHelper.loadAllItems(tag, list);
     }
 
     public static ItemStack parseItem(CompoundTag tag, HolderLookup.Provider registries) {
-        //? if <1.20.5 {
-        /*return ItemStack.of(tag);*/
-        //?} else {
-        return ItemStack.parse(registries, tag).orElse(ItemStack.EMPTY);
-        //?}
+        return ItemStack.of(tag);
     }
 
     public static Tag saveItem(ItemStack stack, HolderLookup.Provider registries) {
-        //? if <1.20.5 {
-        /*return stack.save(new CompoundTag());*/
-        //?} else {
-        return stack.save(registries);
-        //?}
+        return stack.save(new CompoundTag());
     }
 }

@@ -1,0 +1,51 @@
+{
+    "type": "northeast_china_delight:big_pot_cooking",
+    "config": {
+        "liquid": {
+            "fluid": "minecraft:water",
+            "amount": 1000
+        },
+        "ingredients": [
+            {
+                "item": "minecraft:chicken"
+            },
+            {
+                "tag": "forge:crops/potato"
+            },
+            {
+                "tag": "forge:dough/wheat",
+                "count": 2
+            },
+            {
+                "tag": "forge:crops/green_bean"
+            },
+            {
+                "tag": "forge:crops/green_onion"
+            },
+            {
+                "tag": "forge:crops/green_pepper"
+            }
+        ],
+        "seasonings": [
+            {
+                "tag": "forge:foods/seasonings/soy_sauce"
+            },
+            {
+                "tag": "forge:foods/seasonings/salt"
+            },
+            {
+                "tag": "forge:foods/seasonings/cooking_oil"
+            }
+        ],
+        "container": {
+            "item": "northeast_china_delight:large_basin"
+        },
+        "result": {
+            "item": "northeast_china_delight:ground_pot_chicken",
+            "count": 1
+        },
+        "cooking_time": 600,
+        "lid_speedup": 40,
+        "experience": 1.0
+    }
+}

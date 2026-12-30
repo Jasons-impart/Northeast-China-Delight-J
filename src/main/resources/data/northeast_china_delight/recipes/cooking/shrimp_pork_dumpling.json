@@ -1,0 +1,23 @@
+{
+    "type": "farmersdelight:cooking",
+    "experience": 0.35,
+    "ingredients": [
+        {
+            "tag": "forge:foods/shrimp"
+        },
+        {
+            "tag": "forge:raw_pork"
+        },
+        {
+            "tag": "forge:crops/napa_cabbage"
+        },
+        {
+            "tag": "forge:dough/wheat"
+        }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+        "count": 1,
+        "item": "northeast_china_delight:shrimp_pork_dumpling"
+    }
+}

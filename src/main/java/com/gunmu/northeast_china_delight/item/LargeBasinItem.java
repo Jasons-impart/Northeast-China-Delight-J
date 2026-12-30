@@ -27,16 +27,9 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.Nullable;
-//? if <1.20.5 {
-/*import com.google.common.collect.ImmutableMultimap;
+import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import net.minecraft.world.entity.ai.attributes.Attribute;
-*///?} else {
-import com.gunmu.northeast_china_delight.NortheastChinaDelight;
-import com.gunmu.northeast_china_delight.util.DdIds;
-import net.minecraft.world.entity.EquipmentSlotGroup;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
-//?}
 
 /**
  * 大脸盆（空盆）。对着水右键舀一盆水，得到水盆；潜行右键方块放在地上（潜行空手右键收回）；
@@ -118,12 +111,7 @@ public class LargeBasinItem extends ItemNameBlockItem implements Equipable
 
     private static boolean hasBindingCurse(ItemStack stack)
     {
-        //? if <1.20.5 {
-        /*return net.minecraft.world.item.enchantment.EnchantmentHelper.hasBindingCurse(stack);
-        *///?} else {
-        return net.minecraft.world.item.enchantment.EnchantmentHelper.has(
-                stack, net.minecraft.world.item.enchantment.EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE);
-        //?}
+        return net.minecraft.world.item.enchantment.EnchantmentHelper.hasBindingCurse(stack);
     }
 
     /**
@@ -179,11 +167,7 @@ public class LargeBasinItem extends ItemNameBlockItem implements Equipable
         }
         if (!level.isClientSide)
         {
-            //? if <1.20.2 {
-            /*ItemStack picked = pickup.pickupBlock(level, pos, state);
-            *///?} else {
-            ItemStack picked = pickup.pickupBlock(player, level, pos, state);
-            //?}
+            ItemStack picked = pickup.pickupBlock(level, pos, state);
             if (picked.isEmpty())
             {
                 return InteractionResultHolder.fail(stack);
@@ -204,8 +188,7 @@ public class LargeBasinItem extends ItemNameBlockItem implements Equipable
      * 「方块物品 + 能扣头上」。这里只补一个属性修改器，所以没耐久、也不进附魔表
      * （{@code Item#isEnchantable} 默认要求「不可堆叠 + 有耐久组件」，本物品两条都不满足）。</p>
      */
-    //? if <1.20.5 {
-    /*private static final java.util.UUID ARMOR_MODIFIER_ID = java.util.UUID.fromString("6f2f5d1e-6e2a-4a3d-9f0e-1b7c4d5a8e11");
+    private static final java.util.UUID ARMOR_MODIFIER_ID = java.util.UUID.fromString("6f2f5d1e-6e2a-4a3d-9f0e-1b7c4d5a8e11");
 
     @Override
     public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot)
@@ -220,29 +203,14 @@ public class LargeBasinItem extends ItemNameBlockItem implements Equipable
                         new AttributeModifier(ARMOR_MODIFIER_ID, "large_basin_armor", 1.0D, AttributeModifier.Operation.ADDITION))
                 .build();
     }
-    *///?} else {
-    private static final ItemAttributeModifiers HEAD_ARMOR_MODIFIERS = ItemAttributeModifiers.builder()
-            .add(Attributes.ARMOR,
-                    new AttributeModifier(DdIds.of(NortheastChinaDelight.MODID, "large_basin_armor"), 1.0D, AttributeModifier.Operation.ADD_VALUE),
-                    EquipmentSlotGroup.HEAD)
-            .build();
-
-    @Override
-    public ItemAttributeModifiers getDefaultAttributeModifiers()
-    {
-        return HEAD_ARMOR_MODIFIERS;
-    }
-    //?}
 
     /*
      * 1.20.1 没有 RegisterClientExtensionsEvent，客户端渲染器只能从物品这里挂；
      * 1.21.1 那份在 NortheastChinaDelight.ClientModEvents#onRegisterClientExtensions。
      */
-    //? if <1.20.2 {
-    /*@Override
+    @Override
     public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer)
     {
         consumer.accept(com.gunmu.northeast_china_delight.client.LargeBasinItemRenderer.CLIENT_EXTENSION);
     }
-    *///?}
 }

@@ -7,9 +7,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-//? if >=1.20.5 {
-import net.minecraft.world.ItemInteractionResult;
-//?}
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -84,8 +81,7 @@ public class PaperLatticeWindowBlock extends LatticeWindowBlock {
         return PaperCut.ROUND;
     }
 
-    //? if <1.20.5 {
-    /*@Override
+    @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hitResult) {
         ItemStack held = player.getItemInHand(hand);
@@ -94,24 +90,7 @@ public class PaperLatticeWindowBlock extends LatticeWindowBlock {
             return hand == InteractionHand.MAIN_HAND ? takeOff(state, level, pos, player) : InteractionResult.PASS;
         }
         return peelOff(held, state, level, pos);
-    }*/
-    //?} else {
-    @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
-                                              Player player, InteractionHand hand, BlockHitResult hitResult) {
-        InteractionResult result = peelOff(stack, state, level, pos);
-        return result == InteractionResult.PASS
-                ? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
-                : ItemInteractionResult.sidedSuccess(level.isClientSide());
     }
-
-    /** 空手右键：把窗花取下来（只认主手空着，手里拿着东西时让给物品自己的用法） */
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
-                                               BlockHitResult hitResult) {
-        return player.getMainHandItem().isEmpty() ? takeOff(state, level, pos, player) : InteractionResult.PASS;
-    }
-    //?}
 
     /** 空手取窗花：直接放进背包（背包满了掉在脚下） */
     private static InteractionResult takeOff(BlockState state, Level level, BlockPos pos, Player player) {

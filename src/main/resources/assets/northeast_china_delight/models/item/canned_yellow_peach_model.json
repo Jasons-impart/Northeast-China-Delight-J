@@ -1,5 +1,5 @@
 {
-  "loader": "neoforge:composite",
+  "loader": "forge:composite",
   "textures": {
     "particle": "northeast_china_delight:block/canned_yellow_peach"
   },

@@ -1,0 +1,25 @@
+{
+    "values": [
+        "northeast_china_delight:green_radish",
+        "northeast_china_delight:bellflower_root",
+        "minecraft:carrot",
+        "minecraft:golden_carrot",
+        "minecraft:beetroot",
+        {
+            "id": "#forge:crops/radish",
+            "required": false
+        },
+        {
+            "id": "#forge:crops/bellflower",
+            "required": false
+        },
+        {
+            "id": "#forge:crops/carrot",
+            "required": false
+        },
+        {
+            "id": "#forge:crops/beetroot",
+            "required": false
+        }
+    ]
+}

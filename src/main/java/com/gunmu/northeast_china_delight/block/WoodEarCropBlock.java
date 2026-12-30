@@ -37,9 +37,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class WoodEarCropBlock extends HorizontalDirectionalBlock implements BonemealableBlock
 {
-    //? if >=1.20.2 {
-    public static final MapCodec<WoodEarCropBlock> CODEC = simpleCodec(WoodEarCropBlock::new);
-    //?}
 
     public static final int MAX_AGE = 3;
     public static final IntegerProperty AGE = IntegerProperty.create("age", 0, MAX_AGE);
@@ -72,13 +69,6 @@ public class WoodEarCropBlock extends HorizontalDirectionalBlock implements Bone
         registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(AGE, 0));
     }
 
-    //? if >=1.20.2 {
-    @Override
-    public MapCodec<WoodEarCropBlock> codec()
-    {
-        return CODEC;
-    }
-    //?}
 
     /** 把「原木在北面」时的盒子转到原木所在的那一面（和方块状态里 y 旋转的方向一致） */
     static VoxelShape attachedShape(double[] b, Direction facing)
@@ -161,41 +151,20 @@ public class WoodEarCropBlock extends HorizontalDirectionalBlock implements Bone
 
     private static boolean cropGrowPre(ServerLevel level, BlockPos pos, BlockState state, boolean def)
     {
-        //? if <1.20.2 {
-        /*return net.minecraftforge.common.ForgeHooks.onCropsGrowPre(level, pos, state, def);
-        *///?} else if <1.20.5 {
-        /*return net.neoforged.neoforge.common.CommonHooks.onCropsGrowPre(level, pos, state, def);*/
-        //?} else {
-        return net.neoforged.neoforge.common.CommonHooks.canCropGrow(level, pos, state, def);
-        //?}
+        return net.minecraftforge.common.ForgeHooks.onCropsGrowPre(level, pos, state, def);
     }
 
     private static void cropGrowPost(ServerLevel level, BlockPos pos, BlockState state)
     {
-        //? if <1.20.2 {
-        /*net.minecraftforge.common.ForgeHooks.onCropsGrowPost(level, pos, state);
-        *///?} else if <1.20.5 {
-        /*net.neoforged.neoforge.common.CommonHooks.onCropsGrowPost(level, pos, state);*/
-        //?} else {
-        net.neoforged.neoforge.common.CommonHooks.fireCropGrowPost(level, pos, state);
-        //?}
+        net.minecraftforge.common.ForgeHooks.onCropsGrowPost(level, pos, state);
     }
 
-    //? if <1.20.5 {
-    /*@Override
+    @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hit)
     {
         return harvest(state, level, pos);
     }
-    *///?} else {
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
-                                               BlockHitResult hit)
-    {
-        return harvest(state, level, pos);
-    }
-    //?}
 
     /** 成熟了才收：掉 2~3 个木耳，退回小耳接着长；没熟返回 PASS，手里的骨粉照常能用 */
     private static InteractionResult harvest(BlockState state, Level level, BlockPos pos)
@@ -215,11 +184,7 @@ public class WoodEarCropBlock extends HorizontalDirectionalBlock implements Bone
     }
 
     @Override
-    //? if <1.20.2 {
-    /*public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, boolean isClient)
-    *///?} else {
-    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state)
-    //?}
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, boolean isClient)
     {
         return state.getValue(AGE) < MAX_AGE;
     }
@@ -237,11 +202,7 @@ public class WoodEarCropBlock extends HorizontalDirectionalBlock implements Bone
     }
 
     @Override
-    //? if <1.20.2 {
-    /*public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state)
-    *///?} else {
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state)
-    //?}
+    public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state)
     {
         return new ItemStack(ModItems.WOOD_EAR.get());
     }

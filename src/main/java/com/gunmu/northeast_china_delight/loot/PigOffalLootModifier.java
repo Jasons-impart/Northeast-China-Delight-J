@@ -10,16 +10,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-//? if <1.20.2 {
-/*import net.minecraftforge.common.loot.IGlobalLootModifier;
-*///?} else {
-import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.common.loot.LootModifier;
-*///?} else {
-import net.neoforged.neoforge.common.loot.LootModifier;
-//?}
+import net.minecraftforge.common.loot.IGlobalLootModifier;
+import net.minecraftforge.common.loot.LootModifier;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,13 +28,8 @@ public class PigOffalLootModifier extends LootModifier {
     public static final float LOOTING_BONUS = 0.05F;
     public static final int MAX_KINDS = 2;
 
-    //? if <1.20.5 {
-    /*public static final Codec<PigOffalLootModifier> CODEC = RecordCodecBuilder.create(
+    public static final Codec<PigOffalLootModifier> CODEC = RecordCodecBuilder.create(
             instance -> codecStart(instance).apply(instance, PigOffalLootModifier::new));
-    *///?} else {
-    public static final MapCodec<PigOffalLootModifier> CODEC = RecordCodecBuilder.mapCodec(
-            instance -> codecStart(instance).apply(instance, PigOffalLootModifier::new));
-    //?}
 
     /** 普通 → 着火时的熏制替换（没有熏制版的不换），惰性初始化防止注册表未绑定 */
     private static java.util.Map<Item, Item> smokedMap = null;
@@ -104,30 +91,13 @@ public class PigOffalLootModifier extends LootModifier {
 
     /** 获取攻击者的抢夺附魔等级 */
     private static int getLootingLevel(LootContext context) {
-        //? if <1.20.5 {
-        /*var attacker = context.getParamOrNull(net.minecraft.world.level.storage.loot.parameters.LootContextParams.KILLER_ENTITY);
-        *///?} else {
-        var attacker = context.getParamOrNull(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ATTACKING_ENTITY);
-        //?}
+        var attacker = context.getParamOrNull(net.minecraft.world.level.storage.loot.parameters.LootContextParams.KILLER_ENTITY);
         if (!(attacker instanceof net.minecraft.world.entity.LivingEntity living)) {
             return 0;
         }
-        //? if <1.20.5 {
-        /*return net.minecraft.world.item.enchantment.EnchantmentHelper.getMobLooting(living);
-        *///?} else {
-        var registry = context.getLevel().registryAccess()
-                .lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT);
-        var looting = registry.getOrThrow(net.minecraft.world.item.enchantment.Enchantments.LOOTING);
-        return net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantmentLevel(looting, living);
-        //?}
+        return net.minecraft.world.item.enchantment.EnchantmentHelper.getMobLooting(living);
     }    @Override
-    //? if <1.20.5 {
-    /*public Codec<? extends IGlobalLootModifier> codec() {
-        return CODEC;
-    }*/
-    //?} else {
-    public MapCodec<? extends IGlobalLootModifier> codec() {
+    public Codec<? extends IGlobalLootModifier> codec() {
         return CODEC;
     }
-    //?}
 }

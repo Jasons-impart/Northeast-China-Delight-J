@@ -1,0 +1,58 @@
+{
+    "parent": "northeast_china_delight:guobao_feast",
+    "display": {
+        "icon": {
+            "item": "minecraft:potion",
+            "nbt": "{CustomPotionColor:65280}"
+        },
+        "title": {
+            "translate": "advancements.northeast_china_delight.three_effects.title"
+        },
+        "description": {
+            "translate": "advancements.northeast_china_delight.three_effects.description"
+        },
+        "frame": "challenge",
+        "show_toast": true,
+        "announce_to_chat": true
+    },
+    "criteria": {
+        "greasy_combo": {
+            "trigger": "minecraft:effects_changed",
+            "conditions": {
+                "effects": {
+                    "northeast_china_delight:greasy": {
+                        
+                    },
+                    "northeast_china_delight:warmth": {
+                        
+                    },
+                    "northeast_china_delight:nourishing": {
+                        
+                    }
+                }
+            }
+        },
+        "refreshing_combo": {
+            "trigger": "minecraft:effects_changed",
+            "conditions": {
+                "effects": {
+                    "northeast_china_delight:refreshing": {
+                        
+                    },
+                    "northeast_china_delight:warmth": {
+                        
+                    },
+                    "northeast_china_delight:nourishing": {
+                        
+                    }
+                }
+            }
+        }
+    },
+    "requirements": [
+        [
+            "greasy_combo",
+            "refreshing_combo"
+        ]
+    ]
+}

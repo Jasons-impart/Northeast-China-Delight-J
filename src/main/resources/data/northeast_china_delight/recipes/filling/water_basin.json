@@ -1,0 +1,30 @@
+{
+    "type": "forge:conditional",
+    "recipes": [
+        {
+            "conditions": [
+                {
+                    "type": "forge:mod_loaded",
+                    "modid": "create"
+                }
+            ],
+            "recipe": {
+                "type": "create:filling",
+                "ingredients": [
+                    {
+                        "item": "northeast_china_delight:large_basin"
+                    },
+                    {
+                        "amount": 1000,
+                        "fluid": "minecraft:water"
+                    }
+                ],
+                "results": [
+                    {
+                        "item": "northeast_china_delight:water_basin"
+                    }
+                ]
+            }
+        }
+    ]
+}

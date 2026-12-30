@@ -6,18 +6,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.crafting.Ingredient;
-//? if <1.20.2 {
-/*import net.minecraft.sounds.SoundEvent;
-*///?} else {
-import com.gunmu.northeast_china_delight.util.DdIds;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
-
-import java.util.EnumMap;
-import java.util.List;
-//?}
+import net.minecraft.sounds.SoundEvent;
 
 /**
  * 本模组的盔甲材料。现在只有大花袄一件：
@@ -41,8 +30,7 @@ public final class ModArmorMaterials {
     private ModArmorMaterials() {
     }
 
-    //? if <1.20.2 {
-    /*public static final ArmorMaterial FLORAL_JACKET = new ArmorMaterial() {
+    public static final ArmorMaterial FLORAL_JACKET = new ArmorMaterial() {
         @Override
         public int getDurabilityForType(ArmorItem.Type type) {
             return type == ArmorItem.Type.CHESTPLATE ? CHEST_DURABILITY : 0;
@@ -83,25 +71,6 @@ public final class ModArmorMaterials {
             return 0.0F;
         }
     };
-    *///?} else {
-    public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS =
-            DeferredRegister.create(Registries.ARMOR_MATERIAL, NortheastChinaDelight.MODID);
-
-    public static final Holder<ArmorMaterial> FLORAL_JACKET = ARMOR_MATERIALS.register(FLORAL_JACKET_NAME, () -> {
-        EnumMap<ArmorItem.Type, Integer> defense = new EnumMap<>(ArmorItem.Type.class);
-        for (ArmorItem.Type type : ArmorItem.Type.values()) {
-            defense.put(type, defense(type));
-        }
-        return new ArmorMaterial(defense, ENCHANTMENT_VALUE, SoundEvents.ARMOR_EQUIP_LEATHER,
-                () -> Ingredient.of(ItemTags.WOOL),
-                List.of(new ArmorMaterial.Layer(DdIds.of(NortheastChinaDelight.MODID, FLORAL_JACKET_NAME))),
-                0.0F, 0.0F);
-    });
-
-    public static void register(IEventBus modEventBus) {
-        ARMOR_MATERIALS.register(modEventBus);
-    }
-    //?}
 
     /** 只做了胸甲，别的槽位给 0 */
     private static int defense(ArmorItem.Type type) {

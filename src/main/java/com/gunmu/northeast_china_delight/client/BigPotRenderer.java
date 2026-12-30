@@ -135,9 +135,7 @@ public class BigPotRenderer implements BlockEntityRenderer<BigPotBlockEntity> {
             }
             pose.popPose();
         }
-        //? if <1.20.2 {
-        /*flushNoCullItems(buffer);
-        *///?}
+        flushNoCullItems(buffer);
     }
 
     /**
@@ -160,8 +158,7 @@ public class BigPotRenderer implements BlockEntityRenderer<BigPotBlockEntity> {
         };
     }
 
-    //? if <1.20.2 {
-    /*// 1.20.1 的方块实体阶段只结算固定的几种 RenderType；无剔除物品缓冲是新类型，
+    // 1.20.1 的方块实体阶段只结算固定的几种 RenderType；无剔除物品缓冲是新类型，
     // 不主动结算就会整批留在 BufferSource 里，表现为无模型食材完全不显示。
     private static void flushNoCullItems(MultiBufferSource buffer) {
         if (buffer instanceof MultiBufferSource.BufferSource buffers) {
@@ -169,7 +166,6 @@ public class BigPotRenderer implements BlockEntityRenderer<BigPotBlockEntity> {
             buffers.endBatch(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS));
         }
     }
-    *///?}
 
     /** 用实体式的方块图集缓冲画（按面的法线分明暗，同大缸里的展示模型） */
     private static void renderModel(PoseStack pose, MultiBufferSource buffer, BlockState state, BakedModel model,
@@ -247,10 +243,4 @@ public class BigPotRenderer implements BlockEntityRenderer<BigPotBlockEntity> {
         return sprite.getV0() + (sprite.getV1() - sprite.getV0()) * blocks / 2.0F;
     }
 
-    //? if >=1.20.2 {
-    @Override
-    public net.minecraft.world.phys.AABB getRenderBoundingBox(BigPotBlockEntity pot) {
-        return pot.renderBounds();
-    }
-    //?}
 }

@@ -1,0 +1,25 @@
+{
+    "values": [
+        "northeast_china_delight:green_onion",
+        {
+            "id": "farmersdelight:onion",
+            "required": false
+        },
+        {
+            "id": "#forge:crops/green_onion",
+            "required": false
+        },
+        {
+            "id": "#forge:crops/onion",
+            "required": false
+        },
+        {
+            "id": "#forge:crops/garlic",
+            "required": false
+        },
+        {
+            "id": "#forge:crops/ginger",
+            "required": false
+        }
+    ]
+}

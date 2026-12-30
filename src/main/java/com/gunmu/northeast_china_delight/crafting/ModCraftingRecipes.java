@@ -4,13 +4,8 @@ import com.gunmu.northeast_china_delight.NortheastChinaDelight;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
-//? if <1.20.2 {
-/*import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
-*///?} else {
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
-//?}
 
 import java.util.function.Supplier;
 
@@ -33,13 +28,11 @@ public final class ModCraftingRecipes {
 
     public static void register(IEventBus eventBus) {
         SERIALIZERS.register(eventBus);
-        //? if <1.20.2 {
-        /*eventBus.addListener((net.minecraftforge.registries.RegisterEvent event) -> {
+        eventBus.addListener((net.minecraftforge.registries.RegisterEvent event) -> {
             if (event.getRegistryKey().equals(net.minecraftforge.registries.ForgeRegistries.Keys.RECIPE_SERIALIZERS)) {
                 net.minecraftforge.common.crafting.CraftingHelper.register(
                         FullBottleIngredient.ID, FullBottleIngredient.SERIALIZER);
             }
         });
-        *///?}
     }
 }

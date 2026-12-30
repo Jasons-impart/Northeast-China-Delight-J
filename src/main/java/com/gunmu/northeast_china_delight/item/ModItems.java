@@ -12,12 +12,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.Item;
-//? if <1.20.5 {
-/*import net.minecraft.world.item.RecordItem;
-*///?} else {
-import net.minecraft.world.item.JukeboxPlayable;
-import net.minecraft.world.item.JukeboxSong;
-//?}
+import net.minecraft.world.item.RecordItem;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemNameBlockItem;
@@ -25,16 +20,8 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.material.Fluids;
-//? if <1.20.2 {
-/*import net.minecraftforge.eventbus.api.IEventBus;
-*///?} else {
-import net.neoforged.bus.api.IEventBus;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.registries.DeferredRegister;
-*///?} else {
-import net.neoforged.neoforge.registries.DeferredRegister;
-//?}
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
 
 import java.util.Collections;
 import java.util.ArrayList;
@@ -49,12 +36,8 @@ import java.util.function.Supplier;
  */
 public class ModItems {
 
-    //? if <1.20.2 {
-    /*public static final DeferredRegister<Item> ITEMS =
+    public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(net.minecraftforge.registries.ForgeRegistries.ITEMS, NortheastChinaDelight.MODID);
-    *///?} else {
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(NortheastChinaDelight.MODID);
-    //?}
 
     /** 油炸时一次烧完一整瓶的油：植物油、动物油（厨锅按这个标签判断） */
     public static final TagKey<Item> DEEP_FRY_OILS = TagKey.create(Registries.ITEM,
@@ -293,17 +276,9 @@ public class ModItems {
      * Supplier&lt;SoundEvent&gt; 的构造器，正好避开「音效注册表比物品注册晚」的坑；
      * 第四参是 tick 数（不是秒），116.3 秒 → 2326，与原版唱片机停曲时机一致。</p>
      */
-    //? if >=1.20.5 {
-    public static final ResourceKey<JukeboxSong> SONG_NORTHEAST = ResourceKey.create(
-            Registries.JUKEBOX_SONG, DdIds.of(NortheastChinaDelight.MODID, "northeast"));
     public static final Supplier<Item> MUSIC_DISC_NORTHEAST = regItem("music_disc_northeast",
-            Item::new, new Item.Properties().stacksTo(1)
-                    .jukeboxPlayable(SONG_NORTHEAST));
-    //?} else {
-    /*public static final Supplier<Item> MUSIC_DISC_NORTHEAST = regItem("music_disc_northeast",
             properties -> new RecordItem(15, ModSounds.MUSIC_DISC_NORTHEAST::get, properties, 2326),
             new Item.Properties().stacksTo(1));
-    *///?}
     public static final Supplier<Item> HAZELNUT_SUGAR_FIRE_BUN = food("hazelnut_sugar_fire_bun", 7, 0.6F);
     public static final Supplier<Item> XUN_JIANG_PIN_PAN = bowlFood("smoked_meat_platter", 10, 0.7F);
     public static final Supplier<Item> ORANGE_GUO_BAO_ROU = bowlFood("orange_crispy_pork", 9, 0.7F);
@@ -515,20 +490,11 @@ public class ModItems {
      */
     /** 1.20.1 的耐久由盔甲材料给（ArmorItem 构造时自己填）；1.21.1 要写在物品属性里 */
     private static Item.Properties jacketProperties() {
-        //? if <1.20.5 {
-        /*return new Item.Properties();
-        *///?} else {
-        return new Item.Properties().durability(ModArmorMaterials.CHEST_DURABILITY);
-        //?}
+        return new Item.Properties();
     }
 
     private static Item.Properties malletProperties() {
-        //? if <1.20.5 {
-        /*return new Item.Properties().stacksTo(1).durability(WoodenMalletItem.DURABILITY);
-        *///?} else {
-        return new Item.Properties().stacksTo(1).durability(WoodenMalletItem.DURABILITY)
-                .attributes(WoodenMalletItem.createAttributes());
-        //?}
+        return new Item.Properties().stacksTo(1).durability(WoodenMalletItem.DURABILITY);
     }
 
     /** 格子桌布的物品，和 ModBlocks.GINGHAM_TABLECLOTHS 一一对应 */
@@ -599,11 +565,7 @@ public class ModItems {
     private static <I extends Item> Supplier<I> regItem(String id,
                                                         Function<Item.Properties, ? extends I> factory,
                                                         Item.Properties properties) {
-        //? if <1.20.2 {
-        /*return ITEMS.register(id, () -> factory.apply(properties));
-        *///?} else {
-        return ITEMS.registerItem(id, factory, properties);
-        //?}
+        return ITEMS.register(id, () -> factory.apply(properties));
     }
 
     private static Supplier<Item> simple(String id) {
@@ -646,13 +608,11 @@ public class ModItems {
 
     private static Supplier<Item> bottledLiquid(String id) {
         return regItem(id, properties -> new Item(properties) {
-            //? if <1.20.2 {
-            /*@Override
+            @Override
             public net.minecraftforge.common.capabilities.ICapabilityProvider initCapabilities(
                     net.minecraft.world.item.ItemStack stack, net.minecraft.nbt.CompoundTag nbt) {
                 return SeasoningBottleFluidHandler.provider(stack);
             }
-            *///?}
         }, new Item.Properties()
                 .craftRemainder(Items.GLASS_BOTTLE));
     }
@@ -767,28 +727,16 @@ public class ModItems {
     }
 
     private static FoodProperties foodReturning(FoodProperties.Builder builder, ItemLike remainder) {
-        //? if <1.20.5 {
-        /*return builder.build();*/
-        //?} else {
-        return builder.usingConvertsTo(remainder).build();
-        //?}
+        return builder.build();
     }
 
     private static FoodProperties.Builder withSaturation(FoodProperties.Builder builder, float value) {
-        //? if <1.20.5 {
-        /*return builder.saturationMod(value);*/
-        //?} else {
-        return builder.saturationModifier(value);
-        //?}
+        return builder.saturationMod(value);
     }
 
     /** 不饿也能吃 / 喝（1.20.1 叫 alwaysEat） */
     private static FoodProperties.Builder alwaysEdible(FoodProperties.Builder builder) {
-        //? if <1.20.5 {
-        /*return builder.alwaysEat();*/
-        //?} else {
-        return builder.alwaysEdible();
-        //?}
+        return builder.alwaysEat();
     }
 
     private static FoodProperties.Builder steakFood() {

@@ -4,12 +4,7 @@ import com.gunmu.northeast_china_delight.crafting.VatRecipes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-//? if <1.21 {
-/*import net.minecraft.world.item.enchantment.Enchantment;
-*///?} else {
-import net.minecraft.core.Holder;
 import net.minecraft.world.item.enchantment.Enchantment;
-//?}
 
 /**
  * 瓶装调料：一瓶 = {@link #CAPACITY_MB} mB 液体，用一次扣 {@link #DOSE_MB} mB。剩余量直接用原版耐久（{@code DAMAGE}
@@ -26,15 +21,13 @@ public class SeasoningBottleItem extends Item {
         super(properties);
     }
 
-    //? if <1.20.2 {
-    /*@Override
+    @Override
     public net.minecraftforge.common.capabilities.ICapabilityProvider initCapabilities(
             ItemStack stack, net.minecraft.nbt.CompoundTag nbt) {
         // 1.20.1 没有 RegisterCapabilitiesEvent 的物品注册，流体能力从这里挂。
         // 没有对应流体的瓶子（食用油）返回 null，不暴露能力
         return SeasoningBottleFluidHandler.provider(stack);
     }
-    *///?}
 
     /** 耐久只用来记剩余毫升，不是工具，不能附魔。 */
     @Override
@@ -47,22 +40,10 @@ public class SeasoningBottleItem extends Item {
         return false;
     }
 
-    //? if <1.21 {
-    /*@Override
+    @Override
     public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
         return false;
     }
-    *///?} else {
-    @Override
-    public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
-        return false;
-    }
-
-    @Override
-    public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
-        return false;
-    }
-    //?}
 
     @Override
     public ItemStack getCraftingRemainingItem(ItemStack stack) {

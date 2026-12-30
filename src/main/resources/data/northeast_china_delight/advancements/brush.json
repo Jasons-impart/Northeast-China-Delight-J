@@ -1,0 +1,22 @@
+{
+    "parent": "northeast_china_delight:grill",
+    "display": {
+        "icon": {
+            "item": "minecraft:brush"
+        },
+        "title": {
+            "translate": "advancements.northeast_china_delight.brush.title"
+        },
+        "description": {
+            "translate": "advancements.northeast_china_delight.brush.description"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true
+    },
+    "criteria": {
+        "brush": {
+            "trigger": "minecraft:impossible"
+        }
+    }
+}

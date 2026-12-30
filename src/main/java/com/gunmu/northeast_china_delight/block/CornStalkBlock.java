@@ -6,9 +6,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-//? if >=1.20.5 {
-import net.minecraft.world.ItemInteractionResult;
-//?}
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -59,8 +56,7 @@ public class CornStalkBlock extends Block {
      *
      * 注意：空手收获要求两只手都空着，避免主手拿骨粉时副手空手误触发。
      */
-    //? if <1.20.5 {
-    /*@Override
+    @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hit) {
         ItemStack stack = player.getItemInHand(hand);
@@ -86,34 +82,7 @@ public class CornStalkBlock extends Block {
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
-    }*/
-    //?} else {
-    @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
-                                              Player player, InteractionHand hand, BlockHitResult hit) {
-        if (state.getValue(STAGE) != STAGE_RIPE) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        }
-        boolean withShears = stack.is(Items.SHEARS);
-        boolean emptyHand = player.getMainHandItem().isEmpty() && player.getOffhandItem().isEmpty();
-        if (!withShears && !emptyHand) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        }
-
-        if (!level.isClientSide) {
-            popResource(level, pos, new ItemStack(ModItems.CORN.get(), 2));
-            level.setBlock(pos, state.setValue(STAGE, STAGE_YOUNG), 2);
-            BlockPos belowPos = pos.below();
-            if (level.getBlockState(belowPos).getBlock() instanceof CornCropBlock crop) {
-                level.setBlock(belowPos, crop.getStateForAge(CornCropBlock.STALK_AGE), 2);
-            }
-            if (withShears) {
-                stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
-            }
-        }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide());
     }
-    //?}
 
     @Override
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {

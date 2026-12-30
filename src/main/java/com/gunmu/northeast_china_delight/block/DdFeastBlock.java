@@ -7,9 +7,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-//? if >=1.20.5 {
-import net.minecraft.world.ItemInteractionResult;
-//?}
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -39,9 +36,6 @@ import java.util.function.Supplier;
  */
 public class DdFeastBlock extends Block {
 
-    //? if >=1.20.2 {
-    public static final MapCodec<DdFeastBlock> CODEC = simpleCodec(DdFeastBlock::new);
-    //?}
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final int MAX_SERVINGS = 4;
@@ -65,12 +59,6 @@ public class DdFeastBlock extends Block {
                 .setValue(SERVINGS, MAX_SERVINGS));
     }
 
-    //? if >=1.20.2 {
-    @Override
-    public MapCodec<DdFeastBlock> codec() {
-        return CODEC;
-    }
-    //?}
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
@@ -102,8 +90,7 @@ public class DdFeastBlock extends Block {
     }
 
     @Override
-    //? if <1.20.5 {
-    /*public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hit) {
         ItemStack stack = player.getItemInHand(hand);
         // 潜行空手右键收回，同碗装菜、盘装菜（PlacedDishBlock）
@@ -152,60 +139,7 @@ public class DdFeastBlock extends Block {
                     0.8F, 0.8F + level.random.nextFloat() * 0.4F);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
-    }*/
-    //?} else {
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
-                                              Player player, InteractionHand hand, BlockHitResult hit) {
-        // 潜行空手右键收回，同碗装菜、盘装菜（PlacedDishBlock）；空手右键会先到这里，不先拦下就弹「需要碗」
-        if (stack.isEmpty() && player.isSecondaryUseActive()) {
-            return PlacedDishBlock.pickUp(state, level, pos, player) == InteractionResult.PASS
-                    ? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
-                    : ItemInteractionResult.sidedSuccess(level.isClientSide);
-        }
-        int servings = state.getValue(SERVINGS);
-        if (this.servingItem == null) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        }
-        // 必须拿碗来盛：右键一次盛走一份，碗被消耗，取一份「碗装XX」；
-        // 主手拿非碗物品（如方块）而副手拿碗时，若返回 PASS 会先触发主手放方块而截断副手交互，
-        // 因此主手阶段直接消费副手碗完成盛菜。
-        ItemStack bowlStack = stack;
-        if (!bowlStack.is(net.minecraft.world.item.Items.BOWL)) {
-            if (hand == InteractionHand.MAIN_HAND && player.getOffhandItem().is(net.minecraft.world.item.Items.BOWL)) {
-                bowlStack = player.getOffhandItem();
-            } else {
-                if (!level.isClientSide) {
-                    player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
-                            servings > 0 ? "message.northeast_china_delight.pot_need_bowl" : "message.northeast_china_delight.pot_empty"), true);
-                }
-                return ItemInteractionResult.sidedSuccess(level.isClientSide);
-            }
-        }
-        if (servings <= 0) {
-            if (!level.isClientSide) {
-                player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
-                        "message.northeast_china_delight.pot_empty"), true);
-            }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
-        }
-        if (!level.isClientSide) {
-            if (!player.getAbilities().instabuild) {
-                bowlStack.shrink(1);
-            }
-            popResource(level, pos, this.servingStack(level, pos));
-            if (servings == 1) {
-                // 最后一份：盆不倒空也不掉出来 —— 原地变成普通的大脸盆方块（想收走就把它敲下来）
-                level.setBlock(pos, PlacedDishBlock.withFacing(ModBlocks.LARGE_BASIN.get().defaultBlockState(), state),
-                        Block.UPDATE_ALL);
-            } else {
-                level.setBlock(pos, state.setValue(SERVINGS, servings - 1), Block.UPDATE_ALL);
-            }
-            level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.PLAYERS,
-                    0.8F, 0.8F + level.random.nextFloat() * 0.4F);
-        }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
-    //?}
 
     // 放在哪都行、底下的方块拆了也不掉，与碗装菜、盘装菜一致。
 

@@ -4,11 +4,7 @@ import com.gunmu.northeast_china_delight.NortheastChinaDelight;
 import com.gunmu.northeast_china_delight.util.DdIds;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-//? if <1.20.2 {
-/*import net.minecraft.advancements.Advancement;
-*///?} else {
-import net.minecraft.advancements.AdvancementHolder;
-//?}
+import net.minecraft.advancements.Advancement;
 
 /**
  * 玩法代码里直接发放的进度，以及把这些进度判给玩家的入口。
@@ -73,17 +69,10 @@ public final class ModAdvancements
         if (player.getServer() == null) {
             return;
         }
-        //? if <1.20.2 {
-        /*Advancement advancement = player.getServer().getAdvancements().getAdvancement(advancementId);
+        Advancement advancement = player.getServer().getAdvancements().getAdvancement(advancementId);
         if (advancement != null && advancement.getCriteria().containsKey(criterion)) {
             player.getAdvancements().award(advancement, criterion);
         }
-        *///?} else {
-        AdvancementHolder advancement = player.getServer().getAdvancements().get(advancementId);
-        if (advancement != null && advancement.value().criteria().containsKey(criterion)) {
-            player.getAdvancements().award(advancement, criterion);
-        }
-        //?}
     }
 
     /**

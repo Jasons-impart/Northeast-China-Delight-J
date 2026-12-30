@@ -60,50 +60,17 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.sounds.SoundSource;
-//? if <1.20.2 {
-/*import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-*///?} else {
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent;
-*///?}
-//? if <1.20.2 {
-/*import net.minecraftforge.event.level.BlockEvent;
-*///?} else {
-import net.neoforged.neoforge.event.level.BlockEvent;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-*///?} else {
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.event.AnvilUpdateEvent;
+import net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent;
+import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.AnvilUpdateEvent;
 import net.minecraftforge.event.GrindstoneEvent;
-*///?} else {
-import net.neoforged.neoforge.event.AnvilUpdateEvent;
-import net.neoforged.neoforge.event.GrindstoneEvent;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
-*///?} else {
-import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.event.TickEvent;
-*///?} else {
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.event.entity.player.PlayerWakeUpEvent;
+import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.player.PlayerWakeUpEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
-*///?} else {
-import net.neoforged.neoforge.event.entity.player.PlayerWakeUpEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-//?}
 
 /**
  * 三个和小玩法有关的钩子：
@@ -228,11 +195,7 @@ public final class ModGameplayEvents
         if (event.getEntity().level().isClientSide() || !(event.getEntity() instanceof EnderMan)) {
             return;
         }
-        //? if <1.20.2 {
-        /*LivingEntity target = event.getNewTarget();
-        *///?} else {
-        LivingEntity target = event.getNewAboutToBeSetTarget();
-        //?}
+        LivingEntity target = event.getNewTarget();
         if (!(target instanceof ServerPlayer player)) {
             return;
         }
@@ -254,8 +217,7 @@ public final class ModGameplayEvents
      *
      * <p>进度自己会把同一条判据去重，所以每秒重复判也没有副作用。</p>
      */
-    //? if <1.20.2 {
-    /*@SubscribeEvent
+    @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event)
     {
         // 1.20.1 的 Forge 只发一对 TickEvent，START / END 各来一次，只认 END（服务器跑完这一 tick）
@@ -267,16 +229,6 @@ public final class ModGameplayEvents
         applyRadiatorWarmth(event.getServer());
         validatePillowSleepLayouts(event.getServer());
     }
-    *///?} else {
-    @SubscribeEvent
-    public static void onServerTick(ServerTickEvent.Post event)
-    {
-        awardYardVisits(event.getServer());
-        applyOutfitStrength(event.getServer());
-        applyRadiatorWarmth(event.getServer());
-        validatePillowSleepLayouts(event.getServer());
-    }
-    //?}
 
     /** 「东北行头」四件套：每秒把短暂的力量 I 续上 */
     private static void applyOutfitStrength(MinecraftServer server)
@@ -638,8 +590,7 @@ public final class ModGameplayEvents
      * 只能在事件里给。1.20.5+ 走 {@code data/neoforge/data_maps/item/furnace_fuels.json}，
      * 这一段在那些版本上不编译。
      */
-    //? if <1.20.2 {
-    /*@SubscribeEvent
+    @SubscribeEvent
     public static void onFurnaceFuel(FurnaceFuelBurnTimeEvent event)
     {
         ItemStack stack = event.getItemStack();
@@ -657,5 +608,4 @@ public final class ModGameplayEvents
             event.setBurnTime(3200);
         }
     }
-    *///?}
 }

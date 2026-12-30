@@ -31,21 +31,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
-//? if <1.20.5 {
-/*import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.item.crafting.Recipe;
-*///?} else {
-import com.mojang.serialization.JsonOps;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.world.item.crafting.RecipeHolder;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
-*///?} else {
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
-//?}
 
 import java.util.ArrayList;
 import java.util.List;
@@ -70,28 +59,15 @@ public final class DryingGameTests {
     }
 
     private static DryingDataRecipe decode(ResourceLocation id, JsonObject json) {
-        //? if <1.20.5 {
-        /*return ModDryingRecipes.SERIALIZER.get().fromJson(id, json);
-        *///?} else {
-        return ModDryingRecipes.SERIALIZER.get().codec().codec().parse(JsonOps.INSTANCE, json).getOrThrow();
-        //?}
+        return ModDryingRecipes.SERIALIZER.get().fromJson(id, json);
     }
 
     private static RecipeManager manager(GameTestHelper helper) {
-        //? if <1.20.5 {
-        /*return new RecipeManager();
-        *///?} else {
-        return new RecipeManager(helper.getLevel().registryAccess());
-        //?}
+        return new RecipeManager();
     }
 
     private static void replace(RecipeManager manager, Map<ResourceLocation, DryingDataRecipe> recipes) {
-        //? if <1.20.5 {
-        /*List<Recipe<?>> entries = new ArrayList<>(recipes.values());
-        *///?} else {
-        List<RecipeHolder<?>> entries = new ArrayList<>();
-        recipes.forEach((id, recipe) -> entries.add(new RecipeHolder<>(id, recipe)));
-        //?}
+        List<Recipe<?>> entries = new ArrayList<>(recipes.values());
         manager.replaceRecipes(entries);
     }
 
@@ -100,20 +76,10 @@ public final class DryingGameTests {
     }
 
     private static DryingDataRecipe networkCopy(GameTestHelper helper, DryingDataRecipe source) {
-        //? if <1.20.5 {
-        /*FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
-        *///?} else {
-        RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(),
-                helper.getLevel().registryAccess());
-        //?}
+        FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
         try {
-            //? if <1.20.5 {
-            /*ModDryingRecipes.SERIALIZER.get().toNetwork(buffer, source);
+            ModDryingRecipes.SERIALIZER.get().toNetwork(buffer, source);
             return ModDryingRecipes.SERIALIZER.get().fromNetwork(SOURCE_ID, buffer);
-            *///?} else {
-            ModDryingRecipes.SERIALIZER.get().streamCodec().encode(buffer, source);
-            return ModDryingRecipes.SERIALIZER.get().streamCodec().decode(buffer);
-            //?}
         } finally {
             buffer.release();
         }
@@ -202,12 +168,6 @@ public final class DryingGameTests {
         helper.assertTrue(synced.input().test(new ItemStack(ModItems.SOY_MILK.get()))
                 && synced.results().size() == 2 && synced.results().get(0).getCount() == 2,
                 "网络同步必须保留标签食材和两个产物");
-        //? if >=1.20.5 {
-        var encoded = ModDryingRecipes.SERIALIZER.get().codec().codec()
-                .encodeStart(JsonOps.INSTANCE, source).getOrThrow();
-        helper.assertTrue(decode(SOURCE_ID, encoded.getAsJsonObject()).rule(SOURCE_ID).results().size() == 2,
-                "MapCodec 应可往返序列化两个产物");
-        //?}
         JsonObject disabled = JsonParser.parseString("""
                 {"type":"northeast_china_delight:drying","config":{"disabled":true}}
                 """).getAsJsonObject();

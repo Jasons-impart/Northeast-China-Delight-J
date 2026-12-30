@@ -1,0 +1,42 @@
+{
+    "type": "forge:conditional",
+    "recipes": [
+        {
+            "conditions": [
+                {
+                    "type": "forge:mod_loaded",
+                    "modid": "create"
+                }
+            ],
+            "recipe": {
+                "type": "create:mixing",
+                "ingredients": [
+                    {
+                        "tag": "forge:foods/starch"
+                    },
+                    {
+                        "tag": "forge:foods/starch"
+                    },
+                    {
+                        "tag": "forge:foods/starch"
+                    },
+                    {
+                        "tag": "forge:foods/starch"
+                    },
+                    {
+                        "tag": "forge:foods/seasonings/salt"
+                    },
+                    {
+                        "amount": 1000,
+                        "fluid": "minecraft:water"
+                    }
+                ],
+                "results": [
+                    {
+                        "item": "northeast_china_delight:vermicelli"
+                    }
+                ]
+            }
+        }
+    ]
+}

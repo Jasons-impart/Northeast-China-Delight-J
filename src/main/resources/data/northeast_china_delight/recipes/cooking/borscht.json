@@ -1,0 +1,33 @@
+{
+    "type": "farmersdelight:cooking",
+    "container": {
+        "count": 1,
+        "item": "minecraft:bowl"
+    },
+    "experience": 1.0,
+    "ingredients": [
+        {
+            "tag": "forge:raw_beef"
+        },
+        {
+            "tag": "forge:crops/cabbage"
+        },
+        {
+            "tag": "forge:crops/potato"
+        },
+        {
+            "tag": "forge:crops/tomato"
+        },
+        {
+            "tag": "forge:crops/onion"
+        },
+        {
+            "item": "farmersdelight:tomato_sauce"
+        }
+    ],
+    "recipe_book_tab": "meals",
+    "result": {
+        "count": 1,
+        "item": "northeast_china_delight:borscht"
+    }
+}

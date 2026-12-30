@@ -1,0 +1,12 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+        {
+            "tag": "forge:crops/snow_mustard"
+        }
+    ],
+    "result": {
+        "count": 2,
+        "item": "northeast_china_delight:snow_mustard_seeds"
+    }
+}

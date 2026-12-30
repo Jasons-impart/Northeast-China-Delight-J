@@ -23,26 +23,15 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
-//? if <1.20.5 {
-/*import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
-*///?} else {
-import net.minecraft.core.HolderLookup;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.world.item.crafting.RecipeInput;
-//?}
 
 import java.util.ArrayList;
 import java.util.List;
 
 public final class DryingDataRecipe implements Recipe<
-        //? if <1.20.5 {
-        /*Container
-        *///?} else {
-        RecipeInput
-        //?}
+        Container
         > {
 
     private final JsonObject config;
@@ -71,11 +60,7 @@ public final class DryingDataRecipe implements Recipe<
         if (inputJson == null) {
             throw new JsonParseException("风干配方缺少 input");
         }
-        //? if <1.20.5 {
-        /*Ingredient input = Ingredient.fromJson(inputJson);
-        *///?} else {
-        Ingredient input = Ingredient.CODEC_NONEMPTY.parse(JsonOps.INSTANCE, inputJson).getOrThrow();
-        //?}
+        Ingredient input = Ingredient.fromJson(inputJson);
         if (input.isEmpty()) {
             throw new JsonParseException("风干配方的食材不能为空");
         }
@@ -132,22 +117,14 @@ public final class DryingDataRecipe implements Recipe<
 
     @Override
     public boolean matches(
-            //? if <1.20.5 {
-            /*Container input,
-            *///?} else {
-            RecipeInput input,
-            //?}
+            Container input,
             Level level) {
         return false;
     }
 
     @Override
     public ItemStack assemble(
-            //? if <1.20.5 {
-            /*Container input, RegistryAccess registries
-            *///?} else {
-            RecipeInput input, HolderLookup.Provider registries
-            //?}
+            Container input, RegistryAccess registries
     ) {
         return getResultItem(registries);
     }
@@ -159,11 +136,7 @@ public final class DryingDataRecipe implements Recipe<
 
     @Override
     public ItemStack getResultItem(
-            //? if <1.20.5 {
-            /*RegistryAccess registries
-            *///?} else {
-            HolderLookup.Provider registries
-            //?}
+            RegistryAccess registries
     ) {
         return this.rule == null ? ItemStack.EMPTY : this.rule.results().get(0).copy();
     }
@@ -187,12 +160,10 @@ public final class DryingDataRecipe implements Recipe<
         return false;
     }
 
-    //? if <1.20.5 {
-    /*@Override
+    @Override
     public ResourceLocation getId() {
         return this.id;
     }
-    *///?}
 
     @Override
     public RecipeSerializer<?> getSerializer() {
@@ -205,8 +176,7 @@ public final class DryingDataRecipe implements Recipe<
     }
 
     public static final class Serializer implements RecipeSerializer<DryingDataRecipe> {
-        //? if <1.20.5 {
-        /*@Override
+        @Override
         public DryingDataRecipe fromJson(ResourceLocation id, JsonObject json) {
             return new DryingDataRecipe(GsonHelper.getAsJsonObject(json, "config"), id);
         }
@@ -220,33 +190,5 @@ public final class DryingDataRecipe implements Recipe<
         public void toNetwork(FriendlyByteBuf buffer, DryingDataRecipe recipe) {
             buffer.writeUtf(recipe.config.toString());
         }
-        *///?} else {
-        private static final MapCodec<DryingDataRecipe> CODEC = Codec.PASSTHROUGH.fieldOf("config")
-                .flatXmap(dynamic -> {
-                    try {
-                        JsonElement config = dynamic.convert(JsonOps.INSTANCE).getValue();
-                        if (!config.isJsonObject()) {
-                            return DataResult.error(() -> "风干配方 config 必须是对象");
-                        }
-                        return DataResult.success(new DryingDataRecipe(config.getAsJsonObject(), null));
-                    } catch (RuntimeException exception) {
-                        return DataResult.error(() -> "无效的风干配方：" + exception.getMessage());
-                    }
-                }, recipe -> DataResult.success(new Dynamic<>(JsonOps.INSTANCE, recipe.config)));
-
-        private static final StreamCodec<RegistryFriendlyByteBuf, DryingDataRecipe> STREAM_CODEC = StreamCodec.of(
-                (buffer, recipe) -> buffer.writeUtf(recipe.config.toString()),
-                buffer -> new DryingDataRecipe(JsonParser.parseString(buffer.readUtf()).getAsJsonObject(), null));
-
-        @Override
-        public MapCodec<DryingDataRecipe> codec() {
-            return CODEC;
-        }
-
-        @Override
-        public StreamCodec<RegistryFriendlyByteBuf, DryingDataRecipe> streamCodec() {
-            return STREAM_CODEC;
-        }
-        //?}
     }
 }

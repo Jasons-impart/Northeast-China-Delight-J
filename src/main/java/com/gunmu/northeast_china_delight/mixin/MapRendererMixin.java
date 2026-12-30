@@ -1,8 +1,7 @@
 package com.gunmu.northeast_china_delight.mixin;
 
 import net.minecraft.client.gui.MapRenderer;
-//? if <1.20.5 {
-/*import com.gunmu.northeast_china_delight.client.YardMapIconRenderer;
+import com.gunmu.northeast_china_delight.client.YardMapIconRenderer;
 import com.gunmu.northeast_china_delight.villager.YardMapIconMarker;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -15,7 +14,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.ArrayList;
 import java.util.List;
-*///?}
 import org.spongepowered.asm.mixin.Mixin;
 
 /**
@@ -26,8 +24,7 @@ import org.spongepowered.asm.mixin.Mixin;
 @Mixin(MapRenderer.class)
 public abstract class MapRendererMixin
 {
-    //? if <1.20.5 {
-    /*@Unique
+    @Unique
     private List<MapDecoration> ncd$pendingYardIcons;
 
     @Inject(method = "render", at = @At("HEAD"))
@@ -74,5 +71,4 @@ public abstract class MapRendererMixin
         }
         YardMapIconRenderer.render(poseStack, bufferSource, found, active, packedLight, index);
     }
-    *///?}
 }

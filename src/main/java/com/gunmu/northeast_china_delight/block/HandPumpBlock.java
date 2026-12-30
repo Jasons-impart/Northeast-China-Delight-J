@@ -15,9 +15,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-//? if >=1.20.5 {
-import net.minecraft.world.ItemInteractionResult;
-//?}
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -45,13 +42,8 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-//? if <1.20.2 {
-/*import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
-*///?} else {
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-//?}
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -132,19 +124,11 @@ public class HandPumpBlock extends FacingDecorBlock {
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
 
-    //? if <1.20.2 {
-    /*@Override
+    @Override
     public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         removeLowerHalfInCreative(level, pos, state, player);
         super.playerWillDestroy(level, pos, state, player);
     }
-    *///?} else {
-    @Override
-    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        removeLowerHalfInCreative(level, pos, state, player);
-        return super.playerWillDestroy(level, pos, state, player);
-    }
-    //?}
 
     /** 创造模式或未使用正确挖掘工具敲上半时，下半直接换成空气（35 = 通知客户端 + 不掉落），避免绕过采集要求白掉压水井 */
     private static void removeLowerHalfInCreative(Level level, BlockPos pos, BlockState state, Player player) {
@@ -195,31 +179,14 @@ public class HandPumpBlock extends FacingDecorBlock {
         return state.getValue(HALF) == DoubleBlockHalf.UPPER ? pos.below() : pos;
     }
 
-    //? if <1.20.5 {
-    /*@Override
+    @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hitResult) {
         InteractionResult result = pump(state, player.getItemInHand(hand), level, base(state, pos), player, hand);
         return result == InteractionResult.PASS && hand == InteractionHand.MAIN_HAND
                 ? splash(state, level, pos, player)
                 : result;
-    }*/
-    //?} else {
-    @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
-                                              Player player, InteractionHand hand, BlockHitResult hitResult) {
-        InteractionResult result = pump(state, stack, level, base(state, pos), player, hand);
-        return result == InteractionResult.PASS
-                ? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
-                : ItemInteractionResult.sidedSuccess(level.isClientSide());
     }
-
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
-                                               BlockHitResult hitResult) {
-        return splash(state, level, pos, player);
-    }
-    //?}
 
     private static InteractionResult pump(BlockState state, ItemStack held, Level level, BlockPos pos, Player player,
                                           InteractionHand hand) {
@@ -347,17 +314,12 @@ public class HandPumpBlock extends FacingDecorBlock {
     /** 标准方块流体能力：工作盆、流体罐，以及其他按通用接口接收水的外部方块。 */
     private static int fillFluidHandler(ServerLevel level, BlockPos target) {
         IFluidHandler handler;
-        //? if <1.20.2 {
-        /*net.minecraft.world.level.block.entity.BlockEntity blockEntity = level.getBlockEntity(target);
+        net.minecraft.world.level.block.entity.BlockEntity blockEntity = level.getBlockEntity(target);
         if (blockEntity == null) {
             return 0;
         }
         handler = blockEntity.getCapability(
                 net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER, null).orElse(null);
-        *///?} else {
-        handler = level.getCapability(
-                net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK, target, null);
-        //?}
         return handler == null ? 0 : handler.fill(new FluidStack(Fluids.WATER, PUMP_WATER_MB),
                 IFluidHandler.FluidAction.EXECUTE);
     }
@@ -401,12 +363,7 @@ public class HandPumpBlock extends FacingDecorBlock {
     }
 
     private static ItemStack waterBottle() {
-        //? if <1.20.5 {
-        /*return net.minecraft.world.item.alchemy.PotionUtils.setPotion(new ItemStack(Items.POTION),
+        return net.minecraft.world.item.alchemy.PotionUtils.setPotion(new ItemStack(Items.POTION),
                 net.minecraft.world.item.alchemy.Potions.WATER);
-        *///?} else {
-        return net.minecraft.world.item.alchemy.PotionContents.createItemStack(Items.POTION,
-                net.minecraft.world.item.alchemy.Potions.WATER);
-        //?}
     }
 }

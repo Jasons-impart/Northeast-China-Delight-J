@@ -141,22 +141,13 @@ final class GrillSeasoningOverlay {
     private static void vertex(VertexConsumer consumer, PoseStack.Pose pose, float x, float y, float z,
                                float u, float v, float r, float g, float b, float a,
                                int packedLight, int packedOverlay) {
-        //? if <1.20.5 {
-        /*consumer.vertex(pose.pose(), x, y, z)
+        consumer.vertex(pose.pose(), x, y, z)
                 .color(r, g, b, a)
                 .uv(u, v)
                 .overlayCoords(packedOverlay)
                 .uv2(packedLight)
                 .normal(pose.normal(), 0.0F, 0.0F, 1.0F)
-                .endVertex();*/
-        //?} else {
-        consumer.addVertex(pose, x, y, z)
-                .setColor(r, g, b, a)
-                .setUv(u, v)
-                .setOverlay(packedOverlay)
-                .setLight(packedLight)
-                .setNormal(pose, 0.0F, 0.0F, 1.0F);
-        //?}
+                .endVertex();
     }
 
     /**

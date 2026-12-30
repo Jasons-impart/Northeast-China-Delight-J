@@ -1,0 +1,30 @@
+{
+    "type": "forge:conditional",
+    "recipes": [
+        {
+            "conditions": [
+                {
+                    "type": "forge:mod_loaded",
+                    "modid": "create"
+                }
+            ],
+            "recipe": {
+                "type": "create:mixing",
+                "ingredients": [
+                    {
+                        "tag": "forge:crops/red_bean"
+                    },
+                    {
+                        "tag": "forge:sugar"
+                    }
+                ],
+                "results": [
+                    {
+                        "item": "northeast_china_delight:red_bean_paste",
+                        "count": 3
+                    }
+                ]
+            }
+        }
+    ]
+}

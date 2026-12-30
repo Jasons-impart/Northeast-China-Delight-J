@@ -6,14 +6,9 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-//? if <1.20.5 {
-/*import com.google.common.collect.ImmutableMultimap;
+import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import net.minecraft.world.entity.ai.attributes.Attribute;
-*///?} else {
-import net.minecraft.world.entity.EquipmentSlotGroup;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
-//?}
 
 /**
  * 木槌：木臼「舂捣」用的工具（配方里的 {@code tool}），本身也是一把钝器。
@@ -46,8 +41,7 @@ public class WoodenMalletItem extends Item
      * 两边判定「基础修饰符」的依据不同：1.20.1 认 UUID（{@code Item.BASE_ATTACK_DAMAGE_UUID} /
      * {@code BASE_ATTACK_SPEED_UUID}），1.21 认 id，都不能自造。
      */
-    //? if <1.20.5 {
-    /*@Override
+    @Override
     public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot)
     {
         if (slot != EquipmentSlot.MAINHAND)
@@ -62,19 +56,6 @@ public class WoodenMalletItem extends Item
                         ATTACK_SPEED_BONUS, AttributeModifier.Operation.ADDITION))
                 .build();
     }
-    *///?} else {
-    public static ItemAttributeModifiers createAttributes()
-    {
-        return ItemAttributeModifiers.builder()
-                .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(
-                        Item.BASE_ATTACK_DAMAGE_ID,
-                        ATTACK_DAMAGE_BONUS, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                .add(Attributes.ATTACK_SPEED, new AttributeModifier(
-                        Item.BASE_ATTACK_SPEED_ID,
-                        ATTACK_SPEED_BONUS, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                .build();
-    }
-    //?}
 
     /**
      * 打中生物掉 1 点耐久，照原版的剑：1.21.1 是 hurtEnemy 返回 true、postHurtEnemy 里扣；
@@ -83,19 +64,10 @@ public class WoodenMalletItem extends Item
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker)
     {
-        //? if <1.20.5 {
-        /*stack.hurtAndBreak(1, attacker, broken -> broken.broadcastBreakEvent(EquipmentSlot.MAINHAND));
-        *///?}
+        stack.hurtAndBreak(1, attacker, broken -> broken.broadcastBreakEvent(EquipmentSlot.MAINHAND));
         return true;
     }
 
-    //? if >=1.20.5 {
-    @Override
-    public void postHurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker)
-    {
-        stack.hurtAndBreak(1, attacker, EquipmentSlot.MAINHAND);
-    }
-    //?}
 
     /**
      * 可附魔的耐久工具。1.21 里「耐久 / 经验修补 / 消失诅咒」各自的可附对象写在
@@ -112,11 +84,9 @@ public class WoodenMalletItem extends Item
      * 1.20.1 没有 RegisterClientExtensionsEvent，客户端渲染器只能从物品这里挂；
      * 1.21.1 那份在 NortheastChinaDelight.ClientModEvents#onRegisterClientExtensions。
      */
-    //? if <1.20.2 {
-    /*@Override
+    @Override
     public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer)
     {
         consumer.accept(com.gunmu.northeast_china_delight.client.WoodenMalletItemRenderer.CLIENT_EXTENSION);
     }
-    *///?}
 }

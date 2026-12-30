@@ -26,8 +26,7 @@ public final class YardMapIconRenderer
     {
     }
 
-    //? if <1.20.5 {
-    /*public static void render(PoseStack poseStack, MultiBufferSource bufferSource,
+    public static void render(PoseStack poseStack, MultiBufferSource bufferSource,
                               List<MapDecoration> decorations, boolean active, int packedLight, int startIndex)
     {
         int index = startIndex;
@@ -52,5 +51,4 @@ public final class YardMapIconRenderer
             index++;
         }
     }
-    *///?}
 }

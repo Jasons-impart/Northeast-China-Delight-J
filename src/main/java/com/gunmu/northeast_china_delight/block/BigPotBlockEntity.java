@@ -98,8 +98,7 @@ public class BigPotBlockEntity extends BlockEntity {
         super(ModBlockEntities.BIG_POT.get(), pos, state);
     }
 
-    //? if <1.20.2 {
-    /*// 1.20.1（Forge）的物品能力挂在方块实体上：机械动力溜槽等从上面送料，见 BigPotItemHandler（1.20.2 起按方块注册）
+    // 1.20.1（Forge）的物品能力挂在方块实体上：机械动力溜槽等从上面送料，见 BigPotItemHandler（1.20.2 起按方块注册）
     private net.minecraftforge.common.util.LazyOptional<net.minecraftforge.items.IItemHandler> itemHandler =
             net.minecraftforge.common.util.LazyOptional.empty();
 
@@ -123,7 +122,6 @@ public class BigPotBlockEntity extends BlockEntity {
         super.invalidateCaps();
         this.itemHandler.invalidate();
     }
-    *///?}
 
     /** 盖上锅盖时存下这一个（只存一个） */
     public void putLid(ItemStack stack) {
@@ -154,12 +152,10 @@ public class BigPotBlockEntity extends BlockEntity {
                 origin.getX() + 2, origin.getY() + 2, origin.getZ() + 2);
     }
 
-    //? if <1.20.2 {
-    /*@Override
+    @Override
     public net.minecraft.world.phys.AABB getRenderBoundingBox() {
         return renderBounds();
-    }*/
-    //?}
+    }
 
     // ---------------------------------------------------------------- 读
 
@@ -199,11 +195,7 @@ public class BigPotBlockEntity extends BlockEntity {
     }
 
     private static boolean same(ItemStack a, ItemStack b) {
-        //? if <1.20.5 {
-        /*return ItemStack.isSameItemSameTags(a, b);
-        *///?} else {
-        return ItemStack.isSameItemSameComponents(a, b);
-        //?}
+        return ItemStack.isSameItemSameTags(a, b);
     }
 
     /** 锅里的食材（不含调料）：先放的在前、同样的并成一堆。谜之炖菜按这个数每一类有几个（crafting/MysteryStew） */
@@ -595,17 +587,10 @@ public class BigPotBlockEntity extends BlockEntity {
     // ---------------------------------------------------------------- 存档
 
     @Override
-    //? if <1.20.5 {
-    /*protected void saveAdditional(CompoundTag tag) {
+    protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         this.writeToTag(tag, NbtOps.INSTANCE);
-    }*/
-    //?} else {
-    protected void saveAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        this.writeToTag(tag, registries.createSerializationContext(NbtOps.INSTANCE));
     }
-    //?}
 
     /**
      * 物品用带注册表的 ops 编码（1.21.1 上物品组件里有附魔这类引用注册表的东西时，光 NbtOps 编不出来，
@@ -663,17 +648,10 @@ public class BigPotBlockEntity extends BlockEntity {
     }
 
     @Override
-    //? if <1.20.5 {
-    /*public void load(CompoundTag tag) {
+    public void load(CompoundTag tag) {
         super.load(tag);
         this.readFromTag(tag, NbtOps.INSTANCE);
-    }*/
-    //?} else {
-    protected void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        this.readFromTag(tag, registries.createSerializationContext(NbtOps.INSTANCE));
     }
-    //?}
 
     private void readFromTag(CompoundTag tag, com.mojang.serialization.DynamicOps<Tag> ops) {
         liquidMb = tag.getInt("LiquidMb");
@@ -740,17 +718,9 @@ public class BigPotBlockEntity extends BlockEntity {
     }
 
     @Override
-    //? if <1.20.5 {
-    /*public CompoundTag getUpdateTag() {
+    public CompoundTag getUpdateTag() {
         CompoundTag tag = new CompoundTag();
         this.writeToTag(tag, NbtOps.INSTANCE);
         return tag;
-    }*/
-    //?} else {
-    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
-        CompoundTag tag = new CompoundTag();
-        this.writeToTag(tag, registries.createSerializationContext(NbtOps.INSTANCE));
-        return tag;
     }
-    //?}
 }

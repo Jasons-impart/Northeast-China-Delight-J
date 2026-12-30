@@ -7,21 +7,10 @@ import com.gunmu.northeast_china_delight.item.ModItems;
 import com.gunmu.northeast_china_delight.util.DdIds;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-//? if >=1.20.5 {
-import mezz.jei.api.gui.builder.IIngredientConsumer;
-//?}
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
-//? if >=1.20.5 {
-import mezz.jei.api.gui.ingredient.IRecipeSlotDrawable;
-import mezz.jei.api.gui.ingredient.IRecipeSlotDrawablesView;
-//?}
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
-//? if >=1.20.5 {
-import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
-import mezz.jei.api.gui.widgets.IRecipeWidget;
-//?}
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
@@ -30,9 +19,6 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-//? if >=1.20.5 {
-import net.minecraft.client.gui.navigation.ScreenPosition;
-//?}
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -44,16 +30,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
-//? if <1.20.2 {
-/*import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
-*///?} else {
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.client.model.data.ModelData;
-*///?} else {
-import net.neoforged.neoforge.client.model.data.ModelData;
-//?}
+import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.minecraftforge.client.model.data.ModelData;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -142,22 +120,13 @@ public class VatRecipeCategory implements IRecipeCategory<VatJeiRecipe> {
 
     public VatRecipeCategory(IGuiHelper guiHelper) {
         this.guiHelper = guiHelper;
-        //? if <1.20.5 {
-        /*this.icon = guiHelper.createDrawableItemStack(new ItemStack(ModItems.VAT.get()));
-        this.arrow = guiHelper.createDrawable(WIDGETS, ARROW_U, ARROW_V, ARROW_W, ARROW_H);*/
-        //?} else {
-        this.icon = guiHelper.createDrawableItemLike(ModItems.VAT.get());
-        this.arrow = guiHelper.getRecipeArrow();
-        //?}
+        this.icon = guiHelper.createDrawableItemStack(new ItemStack(ModItems.VAT.get()));
+        this.arrow = guiHelper.createDrawable(WIDGETS, ARROW_U, ARROW_V, ARROW_W, ARROW_H);
         this.background = guiHelper.createBlankDrawable(WIDTH, HEIGHT);
     }
 
     private static IRecipeSlotBuilder withSlotBackground(IRecipeSlotBuilder slot, IGuiHelper guiHelper) {
-        //? if <1.20.5 {
-        /*return slot.setBackground(guiHelper.getSlotDrawable(), -1, -1);*/
-        //?} else {
-        return slot.setStandardSlotBackground();
-        //?}
+        return slot.setBackground(guiHelper.getSlotDrawable(), -1, -1);
     }
 
     @Override
@@ -345,8 +314,7 @@ public class VatRecipeCategory implements IRecipeCategory<VatJeiRecipe> {
      * <p>旧版 JEI 也没法给槽位做「显示覆盖」，所以多档配方在这里画的是第一档
      * （槽位里摆的也是第一档）——换档轮播是 1.21 分支的功能。</p>
      */
-    //? if <1.20.5 {
-    /*@Override
+    @Override
     public void draw(VatJeiRecipe recipe, IRecipeSlotsView slotsView, GuiGraphics graphics,
                      double mouseX, double mouseY) {
         VatJeiRecipe.State state = recipe.first();
@@ -378,164 +346,8 @@ public class VatRecipeCategory implements IRecipeCategory<VatJeiRecipe> {
             graphics.drawString(font, note, noteX, CONTENT_HEIGHT - 10, 0xFF666666, false);
         }
         drawCollectionInfo(graphics, state);
-    }*/
-    //?}
-
-    //? if >=1.20.5 {
-    @Override
-    public void createRecipeExtras(IRecipeExtrasBuilder builder, VatJeiRecipe recipe, IFocusGroup focuses) {
-        builder.addWidget(new VatWidget(recipe.states(), builder.getRecipeSlots(),
-                this.arrow));
     }
 
-    /**
-     * 画大缸、引线、箭头、液面和发酵时长，并负责多档配方的轮换。控件最后绘制，所以这些图形都盖在槽位之上；换档时用「显示覆盖」把当档的数量与液面写进槽里。
-     */
-    private static final class VatWidget implements IRecipeWidget {
-
-        private static final int TICKS_PER_STATE = 30;
-
-        private final List<VatJeiRecipe.State> states;
-        private final IRecipeSlotDrawablesView slots;
-        private final IDrawable arrow;
-
-        private int ticks;
-        private int index;
-
-        private VatWidget(List<VatJeiRecipe.State> states, IRecipeSlotDrawablesView slots,
-                          IDrawable arrow) {
-            this.states = states;
-            this.slots = slots;
-            this.arrow = arrow;
-        }
-
-        @Override
-        public ScreenPosition getPosition() {
-            return new ScreenPosition(0, 0);
-        }
-
-        @Override
-        public void tick() {
-            if (this.states.size() <= 1) {
-                return;
-            }
-            if (++this.ticks >= TICKS_PER_STATE) {
-                this.ticks = 0;
-                this.index = (this.index + 1) % this.states.size();
-            }
-            // JEI 自己的物品轮播到点时会清掉所有显示覆盖，所以每刻都重设一遍
-            apply(this.states.get(this.index));
-        }
-
-        @Override
-        public void drawWidget(GuiGraphics graphics, double mouseX, double mouseY) {
-            VatJeiRecipe.State state = this.states.get(this.index);
-
-            if (state.hasLiquid() && state.liquid() != null) {
-                drawFluidRhombus(graphics, state.liquid(), MOUTH_X, MOUTH_Y,
-                        MOUTH_HALF_WIDTH, MOUTH_HALF_HEIGHT);
-            }
-            drawVatBlock(graphics, VAT_X + VAT_ICON_SIZE / 2F, VAT_Y + VAT_ICON_SIZE / 2F + 2, 22.0F);
-            for (Row row : rowsOf(this.states.get(0))) {
-                int right = row.pair() ? ROW_RIGHT_PAIR : ROW_RIGHT_SINGLE;
-                int centerY = row.y() + SLOT / 2;
-                graphics.fill(right + 1, centerY, LEADER_BUS_X + 1, centerY + 1, LEADER_COLOR);
-                drawLine(graphics, LEADER_BUS_X, centerY, row.targetX(), row.targetY(), LEADER_COLOR);
-            }
-            this.arrow.draw(graphics, ARROW_X, ARROW_Y);
-
-            drawProcessTime(graphics, state, this.arrow.getWidth());
-            Font font = Minecraft.getInstance().font;
-
-            Component note = state.note();
-            if (note != null) {
-                int noteX = (WIDTH - font.width(note)) / 2;
-                graphics.drawString(font, note, noteX, CONTENT_HEIGHT - 10, 0xFF666666, false);
-            }
-            drawCollectionInfo(graphics, state);
-        }
-
-        private void apply(VatJeiRecipe.State state) {
-            VatJeiRecipe.State base = this.states.get(0);
-            overrideLayer(base.seasoning(), state.seasoning(), SEASONING_SLOTS);
-            overrideLayer(base.primary(), state.primary(), PRIMARY_SLOTS);
-            overrideFluid(SLOT_LIQUID, base.liquid(), base.liquidMb(), state.liquid(), state.liquidMb());
-            overrideResults(SLOT_RESULT, base.results(), state.results());
-            overrideFluid(SLOT_RESULT_FLUID, base.resultFluid(), base.resultFluidMb(),
-                    state.resultFluid(), state.resultFluidMb());
-        }
-
-        private void overrideLayer(List<List<ItemStack>> baseRows, List<List<ItemStack>> rows, String[] names) {
-            for (int i = 0; i < names.length; i++) {
-                overrideItems(names[i], baseRows, rows, i);
-            }
-        }
-
-        private void overrideItems(String slotName, List<List<ItemStack>> baseRows,
-                                   List<List<ItemStack>> rows, int rowIndex) {
-            List<ItemStack> base = rowIndex < baseRows.size() ? baseRows.get(rowIndex) : List.of();
-            List<ItemStack> now = rowIndex < rows.size() ? rows.get(rowIndex) : List.of();
-            this.slots.findSlotByName(slotName).ifPresent(slot -> {
-                if (sameItems(base, now)) {
-                    slot.clearDisplayOverrides();
-                    return;
-                }
-                IIngredientConsumer consumer = resetOverrides(slot);
-                for (ItemStack stack : now) {
-                    consumer.addItemStack(stack);
-                }
-            });
-        }
-
-        private void overrideResults(String slotName, List<ItemStack> base, List<ItemStack> now) {
-            this.slots.findSlotByName(slotName).ifPresent(slot -> {
-                if (sameItems(base, now)) {
-                    slot.clearDisplayOverrides();
-                    return;
-                }
-                IIngredientConsumer consumer = resetOverrides(slot);
-                for (ItemStack stack : now) {
-                    consumer.addItemStack(stack);
-                }
-            });
-        }
-
-        private void overrideFluid(String slotName, @Nullable Fluid baseFluid, long baseAmount,
-                                   @Nullable Fluid fluid, long amount) {
-            if (fluid == null || amount <= 0) {
-                return;
-            }
-            this.slots.findSlotByName(slotName).ifPresent(slot -> {
-                if (baseFluid == fluid && baseAmount == amount) {
-                    slot.clearDisplayOverrides();
-                    return;
-                }
-                resetOverrides(slot).addFluidStack(fluid, amount);
-            });
-        }
-
-        private static IIngredientConsumer resetOverrides(IRecipeSlotDrawable slot) {
-            slot.clearDisplayOverrides();
-            return slot.createDisplayOverrides();
-        }
-
-        private static boolean sameItems(List<ItemStack> a, List<ItemStack> b) {
-            if (a.size() != b.size()) {
-                return false;
-            }
-            for (int i = 0; i < a.size(); i++) {
-                if (!sameItem(a.get(i), b.get(i))) {
-                    return false;
-                }
-            }
-            return true;
-        }
-
-        private static boolean sameItem(ItemStack a, ItemStack b) {
-            return a.getItem() == b.getItem() && a.getCount() == b.getCount();
-        }
-    }
-    //?}
 
     private static void drawProcessTime(GuiGraphics graphics, VatJeiRecipe.State state, int arrowWidth) {
         Component text = Component.translatable(state.timeKey(),

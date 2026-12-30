@@ -1,0 +1,29 @@
+{
+    "type": "forge:conditional",
+    "recipes": [
+        {
+            "conditions": [
+                {
+                    "type": "forge:mod_loaded",
+                    "modid": "create"
+                }
+            ],
+            "recipe": {
+                "type": "create:mixing",
+                "ingredients": [
+                    {
+                        "item": "northeast_china_delight:sour_corn_kernels"
+                    },
+                    {
+                        "item": "northeast_china_delight:sour_corn_kernels"
+                    }
+                ],
+                "results": [
+                    {
+                        "item": "northeast_china_delight:sour_dough"
+                    }
+                ]
+            }
+        }
+    ]
+}

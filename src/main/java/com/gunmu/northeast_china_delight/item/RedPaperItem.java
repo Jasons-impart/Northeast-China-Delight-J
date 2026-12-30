@@ -4,9 +4,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
-//? if >=1.20.5 {
-import net.minecraft.world.entity.EquipmentSlot;
-//?}
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -34,12 +31,7 @@ public class RedPaperItem extends Item {
             return InteractionResultHolder.pass(paper);
         }
         if (!level.isClientSide) {
-            //? if <1.20.5 {
-            /*shears.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(otherHand));
-            *///?} else {
-            shears.hurtAndBreak(1, player,
-                    otherHand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
-            //?}
+            shears.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(otherHand));
             if (!player.getAbilities().instabuild) {
                 paper.shrink(1);
             }

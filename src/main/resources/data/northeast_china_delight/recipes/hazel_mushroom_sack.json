@@ -1,0 +1,18 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "category": "building",
+    "pattern": [
+        "XXX",
+        "XXX",
+        "XXX"
+    ],
+    "key": {
+        "X": {
+            "item": "northeast_china_delight:hazel_mushroom"
+        }
+    },
+    "result": {
+        "count": 1,
+        "item": "northeast_china_delight:hazel_mushroom_sack"
+    }
+}

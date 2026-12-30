@@ -11,13 +11,8 @@ import net.minecraft.client.renderer.Sheets;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-//? if <1.20.2 {
-/*import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
-*///?} else {
-import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-//?}
 
 import java.util.function.Supplier;
 
@@ -69,21 +64,13 @@ public class LargeBasinItemRenderer extends BlockEntityWithoutLevelRenderer
      * 物品栏图标模型。它不在方块/物品的默认取模型路径上，得先由
      * {@code ClientModEvents#onRegisterAdditionalModels} 登记才会被烘焙。
      */
-    //? if <1.20.2 {
-    /*private final ResourceLocation iconModel;
-    *///?} else {
-    private final ModelResourceLocation iconModel;
-    //?}
+    private final ResourceLocation iconModel;
 
     private LargeBasinItemRenderer(Supplier<Block> block, String icon)
     {
         super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels());
         this.block = block;
-        //? if <1.20.2 {
-        /*this.iconModel = DdIds.of(NortheastChinaDelight.MODID, "item/" + icon);
-        *///?} else {
-        this.iconModel = ModelResourceLocation.standalone(DdIds.of(NortheastChinaDelight.MODID, "item/" + icon));
-        //?}
+        this.iconModel = DdIds.of(NortheastChinaDelight.MODID, "item/" + icon);
     }
 
     /** 懒建：这个渲染器要等客户端起来才能造，不能放静态初始化。 */

@@ -14,13 +14,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-//? if <1.20.2 {
-/*import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
-*///?} else {
-import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-//?}
 
 import java.util.HashMap;
 import java.util.Map;
@@ -56,11 +51,7 @@ public class DdFeastItemRenderer extends BlockEntityWithoutLevelRenderer
     };
 
     /** 图标模型缓存：模型名按物品注册名拼（item/<注册名>_icon），每帧现拼太浪费。 */
-    //? if <1.20.2 {
-    /*private static final Map<Item, ResourceLocation> ICON_MODELS = new HashMap<>();
-    *///?} else {
-    private static final Map<Item, ModelResourceLocation> ICON_MODELS = new HashMap<>();
-    //?}
+    private static final Map<Item, ResourceLocation> ICON_MODELS = new HashMap<>();
 
     private static DdFeastItemRenderer instance;
 
@@ -81,20 +72,11 @@ public class DdFeastItemRenderer extends BlockEntityWithoutLevelRenderer
         return instance;
     }
 
-    //? if <1.20.2 {
-    /*private static ResourceLocation iconModel(Item item)
+    private static ResourceLocation iconModel(Item item)
     {
         return ICON_MODELS.computeIfAbsent(item, key -> DdIds.of(NortheastChinaDelight.MODID,
                 "item/" + BuiltInRegistries.ITEM.getKey(key).getPath() + "_icon"));
     }
-    *///?} else {
-    private static ModelResourceLocation iconModel(Item item)
-    {
-        return ICON_MODELS.computeIfAbsent(item, key -> ModelResourceLocation.standalone(DdIds.of(
-                NortheastChinaDelight.MODID,
-                "item/" + BuiltInRegistries.ITEM.getKey(key).getPath() + "_icon")));
-    }
-    //?}
 
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext displayContext,

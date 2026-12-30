@@ -111,11 +111,7 @@ public class BigPotRecipeCategory implements IRecipeCategory<BigPotJeiRecipe> {
 
     public BigPotRecipeCategory(IGuiHelper guiHelper) {
         this.guiHelper = guiHelper;
-        //? if <1.20.5 {
-        /*this.icon = guiHelper.createDrawableItemStack(new ItemStack(ModItems.BIG_IRON_POT.get()));*/
-        //?} else {
-        this.icon = guiHelper.createDrawableItemLike(ModItems.BIG_IRON_POT.get());
-        //?}
+        this.icon = guiHelper.createDrawableItemStack(new ItemStack(ModItems.BIG_IRON_POT.get()));
         this.background = guiHelper.createBlankDrawable(WIDTH, HEIGHT);
         this.heat = guiHelper.createDrawable(FD_GUI, 176, 0, 17, 15);
         this.timeIcon = guiHelper.createDrawable(FD_GUI, 176, 32, 8, 11);
@@ -144,30 +140,13 @@ public class BigPotRecipeCategory implements IRecipeCategory<BigPotJeiRecipe> {
         return this.icon;
     }
 
-    //? if <1.20.5 {
-    /*@Override
+    @Override
     public IDrawable getBackground() {
         return this.background;
     }
-    *///?}
-    //? if >=1.20.5 {
-    @Override
-    public int getWidth() {
-        return WIDTH;
-    }
-
-    @Override
-    public int getHeight() {
-        return HEIGHT;
-    }
-    //?}
 
     private IRecipeSlotBuilder withSlotBackground(IRecipeSlotBuilder slot) {
-        //? if <1.20.5 {
-        /*return slot.setBackground(this.guiHelper.getSlotDrawable(), -1, -1);*/
-        //?} else {
-        return slot.setStandardSlotBackground();
-        //?}
+        return slot.setBackground(this.guiHelper.getSlotDrawable(), -1, -1);
     }
 
     @Override

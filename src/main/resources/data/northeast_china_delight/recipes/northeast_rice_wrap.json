@@ -1,0 +1,22 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "category": "misc",
+    "ingredients": [
+        {
+            "tag": "forge:crops/cabbage"
+        },
+        {
+            "tag": "forge:cooked_rice"
+        },
+        {
+            "item": "northeast_china_delight:steamed_egg_soy_paste"
+        },
+        {
+            "item": "minecraft:baked_potato"
+        }
+    ],
+    "result": {
+        "count": 1,
+        "item": "northeast_china_delight:northeast_rice_wrap"
+    }
+}

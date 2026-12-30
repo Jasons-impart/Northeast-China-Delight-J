@@ -1,21 +1,12 @@
 package com.gunmu.northeast_china_delight.mixin;
 
 import com.gunmu.northeast_china_delight.entity.UseDurationData;
-//? if <1.20.5 {
-/*import net.minecraft.client.Minecraft;*/
-//?}
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemInHandRenderer;
-//? if >=1.20.5 {
-import net.minecraft.world.entity.LivingEntity;
-//?}
 import net.minecraft.world.item.ItemStack;
-//? if <1.20.5 {
-/*import org.spongepowered.asm.mixin.Final;*/
-//?}
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-//? if <1.20.5 {
-/*import org.spongepowered.asm.mixin.Shadow;*/
-//?}
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
@@ -27,8 +18,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(ItemInHandRenderer.class)
 public abstract class ItemInHandRendererEatMixin {
 
-    //? if <1.20.5 {
-    /*@Shadow
+    @Shadow
     @Final
     private Minecraft minecraft;
 
@@ -44,20 +34,5 @@ public abstract class ItemInHandRendererEatMixin {
             return Math.max(base, Math.max(active, remaining));
         }
         return base;
-    }*/
-    //?} else {
-    @Redirect(
-            method = "applyEatTransform",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;getUseDuration(Lnet/minecraft/world/entity/LivingEntity;)I")
-    )
-    private int northeast_china_delight$effectiveEatDuration(ItemStack stack, LivingEntity entity) {
-        int base = stack.getUseDuration(entity);
-        if (entity instanceof UseDurationData data) {
-            int active = data.ncd$getActiveUseDuration();
-            int remaining = entity.getUseItemRemainingTicks();
-            return Math.max(base, Math.max(active, remaining));
-        }
-        return base;
     }
-    //?}
 }

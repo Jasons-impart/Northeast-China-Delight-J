@@ -20,9 +20,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.WorldlyContainerHolder;
-//? if >=1.20.5 {
-import net.minecraft.world.ItemInteractionResult;
-//?}
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -303,8 +300,7 @@ public class BigStoveBlock extends Block implements EntityBlock, WorldlyContaine
 
     // ---------------------------------------------------------------- 右键
 
-    //? if <1.20.5 {
-    /*@Override
+    @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hitResult) {
         ItemStack held = player.getItemInHand(hand);
@@ -314,26 +310,6 @@ public class BigStoveBlock extends Block implements EntityBlock, WorldlyContaine
         }
         return useItem(held, state, level, pos, player, hand);
     }
-    *///?} else {
-    @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
-                                              Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (stack.isEmpty()) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        }
-        InteractionResult result = useItem(stack, state, level, pos, player, hand);
-        return result == InteractionResult.PASS
-                ? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
-                : ItemInteractionResult.sidedSuccess(level.isClientSide());
-    }
-
-    /** 空手右键：先揭锅盖、再拿锅（只认主手空着） */
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
-                                               BlockHitResult hitResult) {
-        return player.getMainHandItem().isEmpty() ? takeOff(state, level, pos, player) : InteractionResult.PASS;
-    }
-    //?}
 
     private InteractionResult useItem(ItemStack held, BlockState state, Level level, BlockPos pos,
                                       Player player, InteractionHand hand) {
@@ -492,11 +468,7 @@ public class BigStoveBlock extends Block implements EntityBlock, WorldlyContaine
 
     /** 机械动力的机械手（Deployer）用的是加载器的假玩家 */
     static boolean isFakePlayer(Player player) {
-        //? if <1.20.2 {
-        /*return player instanceof net.minecraftforge.common.util.FakePlayer;
-        *///?} else {
-        return player instanceof net.neoforged.neoforge.common.util.FakePlayer;
-        //?}
+        return player instanceof net.minecraftforge.common.util.FakePlayer;
     }
 
     // ---------------------------------------------------------------- 掉进锅里
@@ -659,11 +631,7 @@ public class BigStoveBlock extends Block implements EntityBlock, WorldlyContaine
             return new BigPotBlockEntity(pos, state);
         }
         // 另外三格：1.20.1 挂一个空的方块实体放物品能力（Forge 的能力只能挂在方块实体上），1.20.2 起按方块注册能力，不用
-        //? if <1.20.2 {
-        /*return new BigStovePartBlockEntity(pos, state);
-        *///?} else {
-        return null;
-        //?}
+        return new BigStovePartBlockEntity(pos, state);
     }
 
     /**

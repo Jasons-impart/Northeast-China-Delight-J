@@ -1,0 +1,26 @@
+{
+    "type": "farmersdelight:cooking",
+    "experience": 0.35,
+    "ingredients": [
+        {
+            "tag": "forge:crops/green_pepper"
+        },
+        {
+            "tag": "forge:crops/green_onion"
+        },
+        {
+            "tag": "forge:foods/seasonings/soy_sauce"
+        },
+        {
+            "tag": "forge:crops/cucumber"
+        },
+        {
+            "tag": "forge:foods/seasonings/vinegar"
+        }
+    ],
+    "recipe_book_tab": "misc",
+    "result": {
+        "count": 1,
+        "item": "northeast_china_delight:tiger_salad"
+    }
+}

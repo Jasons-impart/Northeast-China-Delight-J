@@ -73,23 +73,12 @@ public abstract class LivingEntityUseDurationMixin implements UseDurationData {
         }
     }
 
-    //? if <1.20.5 {
-    /*@Redirect(
+    @Redirect(
             method = "shouldTriggerItemUseEffects",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;getUseDuration()I")
     )
     private int northeast_china_delight$effectiveUseEffectsDuration(ItemStack stack) {
         int base = stack.getUseDuration();
         return Math.max(base, Math.max(this.ncd$activeUseDuration, this.useItemRemaining));
-    }*/
-    //?} else {
-    @Redirect(
-            method = "shouldTriggerItemUseEffects",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;getUseDuration(Lnet/minecraft/world/entity/LivingEntity;)I")
-    )
-    private int northeast_china_delight$effectiveUseEffectsDuration(ItemStack stack, LivingEntity entity) {
-        int base = stack.getUseDuration(entity);
-        return Math.max(base, Math.max(this.ncd$activeUseDuration, this.useItemRemaining));
     }
-    //?}
 }

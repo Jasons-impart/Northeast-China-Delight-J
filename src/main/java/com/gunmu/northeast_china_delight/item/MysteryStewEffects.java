@@ -8,14 +8,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-//? if <1.20.5 {
-/*import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.SuspiciousStewItem;
-*///?} else {
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.item.component.SuspiciousStewEffects;
-//?}
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,20 +40,8 @@ public final class MysteryStewEffects {
 
     /** 盆装谜之炖菜（物品）上存的效果；没有就是空的 */
     public static List<Entry> read(ItemStack stack) {
-        //? if <1.20.5 {
-        /*CompoundTag tag = stack.getTag();
+        CompoundTag tag = stack.getTag();
         return tag == null ? List.of() : load(tag.getList(ITEM_TAG, Tag.TAG_COMPOUND));
-        *///?} else {
-        SuspiciousStewEffects effects = stack.get(DataComponents.SUSPICIOUS_STEW_EFFECTS);
-        if (effects == null) {
-            return List.of();
-        }
-        List<Entry> out = new ArrayList<>();
-        for (SuspiciousStewEffects.Entry entry : effects.effects()) {
-            out.add(new Entry(entry.effect(), entry.duration()));
-        }
-        return out;
-        //?}
     }
 
     /**
@@ -66,8 +49,7 @@ public final class MysteryStewEffects {
      * 1.20.1 照原版的存法读：Effects 列表，每项 EffectId（数字 id，Forge 另存 forge:effect_id）+ EffectDuration（没写是 160 刻）
      */
     public static List<Entry> readBowl(ItemStack stack) {
-        //? if <1.20.5 {
-        /*CompoundTag tag = stack.getTag();
+        CompoundTag tag = stack.getTag();
         if (tag == null || !tag.contains("Effects", Tag.TAG_LIST)) {
             return List.of();
         }
@@ -87,18 +69,11 @@ public final class MysteryStewEffects {
             }
         }
         return out;
-        *///?} else {
-        return read(stack);
-        //?}
     }
 
     /** 把效果写到盆装谜之炖菜（物品）上，原来有的换掉 */
     public static void write(ItemStack stack, List<Entry> effects) {
-        //? if <1.20.5 {
-        /*stack.getOrCreateTag().put(ITEM_TAG, save(effects));
-        *///?} else {
-        stack.set(DataComponents.SUSPICIOUS_STEW_EFFECTS, component(effects));
-        //?}
+        stack.getOrCreateTag().put(ITEM_TAG, save(effects));
     }
 
     /**
@@ -108,8 +83,7 @@ public final class MysteryStewEffects {
      */
     public static ItemStack bowl(List<Entry> effects) {
         ItemStack stew = new ItemStack(Items.SUSPICIOUS_STEW);
-        //? if <1.20.5 {
-        /*ListTag list = new ListTag();
+        ListTag list = new ListTag();
         for (Entry entry : effects) {
             CompoundTag effect = new CompoundTag();
             effect.putInt(SuspiciousStewItem.EFFECT_ID_TAG, MobEffect.getId(entry.effect().value()));
@@ -120,21 +94,9 @@ public final class MysteryStewEffects {
         if (!list.isEmpty()) {
             stew.getOrCreateTag().put(SuspiciousStewItem.EFFECTS_TAG, list);
         }
-        *///?} else {
-        stew.set(DataComponents.SUSPICIOUS_STEW_EFFECTS, component(effects));
-        //?}
         return stew;
     }
 
-    //? if >=1.20.5 {
-    private static SuspiciousStewEffects component(List<Entry> effects) {
-        List<SuspiciousStewEffects.Entry> list = new ArrayList<>();
-        for (Entry entry : effects) {
-            list.add(new SuspiciousStewEffects.Entry(entry.effect(), entry.duration()));
-        }
-        return new SuspiciousStewEffects(list);
-    }
-    //?}
 
     /** 存档用的列表：每项 Id（效果注册名）+ Duration（刻） */
     public static ListTag save(List<Entry> effects) {

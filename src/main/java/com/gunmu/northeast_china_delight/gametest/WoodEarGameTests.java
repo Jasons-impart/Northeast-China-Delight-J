@@ -24,16 +24,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-//? if <1.20.2 {
-/*import net.minecraftforge.gametest.GameTestHolder;
-*///?} else {
-import net.neoforged.neoforge.gametest.GameTestHolder;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.gametest.PrefixGameTestTemplate;
-*///?} else {
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
-//?}
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
  * 木耳：段木木耳的种、长、收，野生木耳只长在树上，生成概率由配置控制。
@@ -50,11 +42,7 @@ public final class WoodEarGameTests {
     }
 
     private static Player survivalPlayer(GameTestHelper helper) {
-        //? if <1.20.5 {
-        /*return helper.makeMockSurvivalPlayer();
-        *///?} else {
-        return helper.makeMockPlayer(GameType.SURVIVAL);
-        //?}
+        return helper.makeMockSurvivalPlayer();
     }
 
     private static BlockState crop(int age) {

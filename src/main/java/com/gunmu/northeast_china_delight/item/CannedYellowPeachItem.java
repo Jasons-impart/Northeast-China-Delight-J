@@ -33,8 +33,7 @@ public class CannedYellowPeachItem extends BlockItem
         return super.useOn(context);
     }
 
-    //? if <1.20.5 {
-    /*@Override
+    @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity consumer)
     {
         ItemStack container = stack.getCraftingRemainingItem();
@@ -56,5 +55,4 @@ public class CannedYellowPeachItem extends BlockItem
         }
         return stack;
     }
-    *///?}
 }

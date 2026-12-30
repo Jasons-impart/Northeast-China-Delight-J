@@ -4,37 +4,15 @@ import com.gunmu.northeast_china_delight.util.DdIds;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.saveddata.maps.MapDecoration;
-//? if >=1.20.5 {
-import net.minecraft.core.Holder;
-import net.minecraft.world.level.saveddata.maps.MapDecorationType;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.eventbus.api.IEventBus;
-*///?} else {
-import net.neoforged.bus.api.IEventBus;
-//?}
-//? if <1.20.2 {
-/*import net.minecraftforge.registries.DeferredRegister;
-*///?} else {
-import net.neoforged.neoforge.registries.DeferredRegister;
-//?}
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
 import java.util.function.Supplier;
 
 public final class ModMapDecorations
 {
-    //? if <1.20.5 {
-    /*// 1.20.1：MapDecoration.Type 为封闭枚举，借用 TARGET_X 承载边界钳制与网络同步，
+    // 1.20.1：MapDecoration.Type 为封闭枚举，借用 TARGET_X 承载边界钳制与网络同步，
     // 渲染时由 MapItemSavedDataMixin + MapRendererMixin 替换为 northeast_yard.png 专属小屋图标
     public static final MapDecoration.Type DONGBEI_YARD = MapDecoration.Type.TARGET_X;
-    *///?} else {
-    public static final DeferredRegister<MapDecorationType> DECORATION_TYPES =
-            DeferredRegister.create(Registries.MAP_DECORATION_TYPE, NortheastChinaDelight.MODID);
-
-    public static final Supplier<MapDecorationType> DONGBEI_YARD =
-            DECORATION_TYPES.register("northeast_yard", () -> new MapDecorationType(
-                    DdIds.of(NortheastChinaDelight.MODID, "northeast_yard"),
-                    false, -1, true, true));
-    //?}
 
     private ModMapDecorations()
     {
@@ -46,18 +24,8 @@ public final class ModMapDecorations
      * <p>字段本身声明成 Supplier 是为了 <1.20.2 也能共用（Forge 的 RegistryObject 只是 Supplier），
      * 而 NeoForge 的 DeferredHolder 两种身份都有，所以这里直接转一下即可。</p>
      */
-    //? if >=1.20.5 {
-    @SuppressWarnings("unchecked")
-    public static Holder<MapDecorationType> dongbeiYardHolder()
-    {
-        return (Holder<MapDecorationType>) DONGBEI_YARD;
-    }
-    //?}
 
     public static void register(IEventBus eventBus)
     {
-        //? if >=1.20.5 {
-        DECORATION_TYPES.register(eventBus);
-        //?}
     }
 }

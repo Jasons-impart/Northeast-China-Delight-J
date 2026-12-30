@@ -29,9 +29,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class WildWoodEarBlock extends HorizontalDirectionalBlock
 {
-    //? if >=1.20.2 {
-    public static final MapCodec<WildWoodEarBlock> CODEC = simpleCodec(WildWoodEarBlock::new);
-    //?}
 
     private static final double[] NORTH_BOX = {4.5, 4.5, 0.0, 11.5, 11.5, 3.0};
     private static final VoxelShape[] SHAPES = new VoxelShape[4];
@@ -50,13 +47,6 @@ public class WildWoodEarBlock extends HorizontalDirectionalBlock
         registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    //? if >=1.20.2 {
-    @Override
-    public MapCodec<WildWoodEarBlock> codec()
-    {
-        return CODEC;
-    }
-    //?}
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
@@ -87,22 +77,13 @@ public class WildWoodEarBlock extends HorizontalDirectionalBlock
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
 
-    //? if <1.20.5 {
-    /*@Override
+    @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hit)
     {
         return hand == InteractionHand.MAIN_HAND && player.getMainHandItem().isEmpty()
                 ? pick(level, pos, player) : InteractionResult.PASS;
     }
-    *///?} else {
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
-                                               BlockHitResult hit)
-    {
-        return player.getMainHandItem().isEmpty() ? pick(level, pos, player) : InteractionResult.PASS;
-    }
-    //?}
 
     private static InteractionResult pick(Level level, BlockPos pos, Player player)
     {
@@ -120,11 +101,7 @@ public class WildWoodEarBlock extends HorizontalDirectionalBlock
     }
 
     @Override
-    //? if <1.20.2 {
-    /*public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state)
-    *///?} else {
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state)
-    //?}
+    public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state)
     {
         return new ItemStack(ModItems.WOOD_EAR.get());
     }

@@ -34,8 +34,7 @@ public final class YardMapIconMarker
         SUPPRESS_VANILLA_DRAW.set(suppress);
     }
 
-    //? if <1.20.5 {
-    /*public static boolean isYardDecoration(MapDecoration decoration)
+    public static boolean isYardDecoration(MapDecoration decoration)
     {
         if (decoration == null || decoration.getType() != MapDecoration.Type.TARGET_X)
         {
@@ -46,5 +45,4 @@ public final class YardMapIconMarker
                 && name.getContents() instanceof TranslatableContents contents
                 && MARKER_TRANSLATION_KEY.equals(contents.getKey());
     }
-    *///?}
 }

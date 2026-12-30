@@ -19,15 +19,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
-//? if <1.20.2 {
-/*import net.minecraftforge.common.ToolAction;
+import net.minecraftforge.common.ToolAction;
 import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.event.entity.living.ShieldBlockEvent;
-*///?} else {
-import net.neoforged.neoforge.common.ItemAbilities;
-import net.neoforged.neoforge.common.ItemAbility;
-import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
-//?}
 
 /**
  * 木锅盖：可盖在大灶的铁锅上（见 BigStoveBlock），也可拿在手里当盾牌。
@@ -77,17 +71,10 @@ public class PotLidItem extends Item implements Equipable {
         return UseAnim.BLOCK;
     }
 
-    //? if <1.20.5 {
-    /*@Override
+    @Override
     public int getUseDuration(ItemStack stack) {
         return USE_DURATION;
     }
-    *///?} else {
-    @Override
-    public int getUseDuration(ItemStack stack, LivingEntity entity) {
-        return USE_DURATION;
-    }
-    //?}
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
@@ -102,17 +89,10 @@ public class PotLidItem extends Item implements Equipable {
     }
 
     /** 让（Neo）Forge 把它当盾牌：LivingEntity#isBlocking 认的是这个，不是物品类 */
-    //? if <1.20.2 {
-    /*@Override
+    @Override
     public boolean canPerformAction(ItemStack stack, ToolAction toolAction) {
         return ToolActions.DEFAULT_SHIELD_ACTIONS.contains(toolAction);
     }
-    *///?} else {
-    @Override
-    public boolean canPerformAction(ItemStack stack, ItemAbility itemAbility) {
-        return ItemAbilities.DEFAULT_SHIELD_ACTIONS.contains(itemAbility);
-    }
-    //?}
 
     /**
      * 举着锅盖挡住了一下：挡下的伤害改成原本的三成（穿齐四件套时全挡、和盾牌一样），放木头挖掘中的声音，耐久自己扣（{@link #wear}）。
@@ -120,8 +100,7 @@ public class PotLidItem extends Item implements Equipable {
      * 没挡满，原版就当这一下没挡住（照样受伤、红一下、出受伤的声音），只是伤害少了一些；
      * 全挡（四件套）时原版照盾牌处理：不受伤、箭弹开、近身打的人被推开。
      */
-    //? if <1.20.2 {
-    /*public static void onShieldBlock(ShieldBlockEvent event) {
+    public static void onShieldBlock(ShieldBlockEvent event) {
         LivingEntity blocker = event.getEntity();
         ItemStack lid = blocker.getUseItem();
         if (!lid.is(ModItems.BIG_POT_LID.get())) {
@@ -132,19 +111,6 @@ public class PotLidItem extends Item implements Equipable {
         playBlockSound(blocker);
         wear(blocker, lid, event.getDamageSource());
     }
-    *///?} else {
-    public static void onShieldBlock(LivingShieldBlockEvent event) {
-        LivingEntity blocker = event.getEntity();
-        ItemStack lid = blocker.getUseItem();
-        if (!event.getBlocked() || !lid.is(ModItems.BIG_POT_LID.get())) {
-            return;
-        }
-        event.setBlockedDamage(event.getOriginalBlockedDamage() * blockedFraction(blocker));
-        event.setShieldDamage(0.0F);
-        playBlockSound(blocker);
-        wear(blocker, lid, event.getDamageSource());
-    }
-    //?}
 
     /**
      * 穿齐四件套时全挡，否则只挡三成。

@@ -1,0 +1,33 @@
+{
+    "type": "forge:conditional",
+    "recipes": [
+        {
+            "conditions": [
+                {
+                    "type": "forge:mod_loaded",
+                    "modid": "create"
+                }
+            ],
+            "recipe": {
+                "type": "minecraft:crafting_shaped",
+                "category": "misc",
+                "key": {
+                    "A": {
+                        "tag": "forge:ingots/iron"
+                    },
+                    "C": {
+                        "tag": "forge:plates/iron"
+                    }
+                },
+                "pattern": [
+                    "C C",
+                    "CAC"
+                ],
+                "result": {
+                    "count": 1,
+                    "item": "northeast_china_delight:big_iron_pot"
+                }
+            }
+        }
+    ]
+}

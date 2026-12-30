@@ -15,16 +15,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
-//? if <1.20.2 {
-/*import com.simibubi.create.api.registry.CreateRegistries;
+import com.simibubi.create.api.registry.CreateRegistries;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.RegisterEvent;
-*///?} else {
-import com.simibubi.create.api.registry.CreateRegistries;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.registries.DeferredRegister;
-//?}
 
 /**
  * 让机械动力动力臂直接交互大锅与大缸：
@@ -39,8 +32,7 @@ public final class CreateArmCompat {
     private CreateArmCompat() {
     }
 
-    //? if <1.20.2 {
-    /*public static void register(IEventBus bus) {
+    public static void register(IEventBus bus) {
         bus.addListener(CreateArmCompat::onRegister);
     }
 
@@ -51,24 +43,6 @@ public final class CreateArmCompat {
         event.register(CreateRegistries.ARM_INTERACTION_POINT_TYPE,
                 DdIds.of(NortheastChinaDelight.MODID, "vat"), VatPointType::new);
     }
-    *///?} else {
-    private static final DeferredRegister<ArmInteractionPointType> TYPES =
-            DeferredRegister.create(CreateRegistries.ARM_INTERACTION_POINT_TYPE, NortheastChinaDelight.MODID);
-
-    static {
-        TYPES.register("big_pot", BigPotPointType::new);
-        TYPES.register("vat", VatPointType::new);
-    }
-
-    public static void register(IEventBus bus) {
-        TYPES.register(bus);
-        bus.addListener(CreateArmCompat::commonSetup);
-    }
-
-    private static void commonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(ArmInteractionPointType::init);
-    }
-    //?}
 
     private static final class BigPotPointType extends ArmInteractionPointType {
         @Override
@@ -95,23 +69,13 @@ public final class CreateArmCompat {
             super(type, level, pos, state);
         }
 
-        //? if <1.20.2 {
-        /*@Override
+        @Override
         public ItemStack insert(ItemStack stack, boolean simulate) {
             if (stack.is(ModItems.BIG_POT_LID.get())) {
                 return BigStoveBlock.insertLid(level, pos, level.getBlockState(pos), stack, null, simulate);
             }
             return super.insert(stack, simulate);
         }
-        *///?} else {
-        @Override
-        public ItemStack insert(ArmBlockEntity arm, ItemStack stack, boolean simulate) {
-            if (stack.is(ModItems.BIG_POT_LID.get())) {
-                return BigStoveBlock.insertLid(level, pos, level.getBlockState(pos), stack, null, simulate);
-            }
-            return super.insert(arm, stack, simulate);
-        }
-        //?}
 
         @Override
         protected Vec3 getInteractionPositionVector() {

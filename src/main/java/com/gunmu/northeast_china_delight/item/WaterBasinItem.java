@@ -3,12 +3,7 @@ package com.gunmu.northeast_china_delight.item;
 import com.gunmu.northeast_china_delight.block.BasinStandBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-//? if <1.20.5 {
-/*import net.minecraft.nbt.CompoundTag;
-*///?} else {
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.item.component.CustomData;
-//?}
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -52,18 +47,9 @@ public class WaterBasinItem extends ItemNameBlockItem
 
     public static int getWashUses(ItemStack stack)
     {
-        //? if <1.20.5 {
-        /*CompoundTag tag = stack.getTag();
+        CompoundTag tag = stack.getTag();
         return tag == null ? 0
                 : Math.max(0, Math.min(BasinStandBlockEntity.USES_BEFORE_EMPTY, tag.getInt(TAG_WASH_USES)));
-        *///?} else {
-        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        if (data == null)
-        {
-            return 0;
-        }
-        return Math.max(0, Math.min(BasinStandBlockEntity.USES_BEFORE_EMPTY, data.copyTag().getInt(TAG_WASH_USES)));
-        //?}
     }
 
     public static ItemStack withWashUses(ItemStack stack, int uses)
@@ -73,11 +59,7 @@ public class WaterBasinItem extends ItemNameBlockItem
         {
             return stack;
         }
-        //? if <1.20.5 {
-        /*stack.getOrCreateTag().putInt(TAG_WASH_USES, clamped);
-        *///?} else {
-        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putInt(TAG_WASH_USES, clamped));
-        //?}
+        stack.getOrCreateTag().putInt(TAG_WASH_USES, clamped);
         return stack;
     }
 
@@ -131,11 +113,9 @@ public class WaterBasinItem extends ItemNameBlockItem
      * 1.20.1 没有 RegisterClientExtensionsEvent，客户端渲染器只能从物品这里挂；
      * 1.21.1 那份在 NortheastChinaDelight.ClientModEvents#onRegisterClientExtensions。
      */
-    //? if <1.20.2 {
-    /*@Override
+    @Override
     public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer)
     {
         consumer.accept(com.gunmu.northeast_china_delight.client.LargeBasinItemRenderer.WATER_BASIN_CLIENT_EXTENSION);
     }
-    *///?}
 }

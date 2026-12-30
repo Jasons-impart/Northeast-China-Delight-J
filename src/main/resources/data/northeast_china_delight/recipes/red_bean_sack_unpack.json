@@ -1,0 +1,13 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "category": "misc",
+    "ingredients": [
+        {
+            "item": "northeast_china_delight:red_bean_sack"
+        }
+    ],
+    "result": {
+        "count": 9,
+        "item": "northeast_china_delight:red_bean"
+    }
+}

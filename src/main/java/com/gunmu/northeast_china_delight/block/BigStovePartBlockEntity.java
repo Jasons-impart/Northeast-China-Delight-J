@@ -11,17 +11,14 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class BigStovePartBlockEntity extends BlockEntity {
 
-    //? if <1.20.2 {
-    /*private net.minecraftforge.common.util.LazyOptional<net.minecraftforge.items.IItemHandler> itemHandler =
+    private net.minecraftforge.common.util.LazyOptional<net.minecraftforge.items.IItemHandler> itemHandler =
             net.minecraftforge.common.util.LazyOptional.empty();
-    *///?}
 
     public BigStovePartBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.BIG_STOVE_PART.get(), pos, state);
     }
 
-    //? if <1.20.2 {
-    /*@Override
+    @Override
     public <T> net.minecraftforge.common.util.LazyOptional<T> getCapability(
             net.minecraftforge.common.capabilities.Capability<T> capability,
             @org.jetbrains.annotations.Nullable net.minecraft.core.Direction side) {
@@ -41,5 +38,4 @@ public class BigStovePartBlockEntity extends BlockEntity {
         super.invalidateCaps();
         this.itemHandler.invalidate();
     }
-    *///?}
 }

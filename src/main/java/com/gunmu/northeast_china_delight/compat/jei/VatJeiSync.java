@@ -4,15 +4,9 @@ import com.gunmu.northeast_china_delight.crafting.VatRecipeValidator;
 import com.gunmu.northeast_china_delight.crafting.VatRecipes;
 import com.mojang.logging.LogUtils;
 import org.slf4j.Logger;
-//? if <1.20.2 {
-/*import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.client.event.RecipesUpdatedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-*///?} else {
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.client.event.RecipesUpdatedEvent;
-import net.neoforged.bus.api.SubscribeEvent;
-//?}
 
 public final class VatJeiSync {
 
@@ -22,11 +16,7 @@ public final class VatJeiSync {
     }
 
     public static void register() {
-        //? if <1.20.2 {
-        /*MinecraftForge.EVENT_BUS.register(VatJeiSync.class);
-        *///?} else {
-        NeoForge.EVENT_BUS.register(VatJeiSync.class);
-        //?}
+        MinecraftForge.EVENT_BUS.register(VatJeiSync.class);
     }
 
     @SubscribeEvent

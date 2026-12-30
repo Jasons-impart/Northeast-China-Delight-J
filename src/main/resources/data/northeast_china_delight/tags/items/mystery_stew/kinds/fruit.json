@@ -1,0 +1,17 @@
+{
+    "values": [
+        "northeast_china_delight:frozen_pear",
+        "minecraft:apple",
+        "minecraft:melon_slice",
+        "minecraft:sweet_berries",
+        "minecraft:glow_berries",
+        {
+            "id": "#forge:foods/fruit",
+            "required": false
+        },
+        {
+            "id": "#forge:foods/berry",
+            "required": false
+        }
+    ]
+}

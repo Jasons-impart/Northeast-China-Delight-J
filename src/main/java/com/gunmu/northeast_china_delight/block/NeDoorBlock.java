@@ -2,9 +2,7 @@ package com.gunmu.northeast_china_delight.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
-//? if <1.20.5 {
-/*import net.minecraft.world.InteractionHand;
-*///?}
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DoorBlock;
@@ -27,16 +25,11 @@ public class NeDoorBlock extends DoorBlock {
     private final boolean openByHand;
 
     public NeDoorBlock(BlockBehaviour.Properties properties, BlockSetType type, boolean openByHand) {
-        //? if <1.20.2 {
-        /*super(properties, type);
-        *///?} else {
-        super(type, properties);
-        //?}
+        super(properties, type);
         this.openByHand = openByHand;
     }
 
-    //? if <1.20.5 {
-    /*@Override
+    @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hitResult) {
         if (!openByHand || type().canOpenByHand()) {
@@ -45,15 +38,4 @@ public class NeDoorBlock extends DoorBlock {
         setOpen(player, level, state, pos, !state.getValue(OPEN));
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
-    *///?} else {
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
-                                               BlockHitResult hitResult) {
-        if (!openByHand || type().canOpenByHand()) {
-            return super.useWithoutItem(state, level, pos, player, hitResult);
-        }
-        setOpen(player, level, state, pos, !state.getValue(OPEN));
-        return InteractionResult.sidedSuccess(level.isClientSide);
-    }
-    //?}
 }

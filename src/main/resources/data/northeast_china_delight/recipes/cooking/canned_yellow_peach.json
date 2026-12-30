@@ -1,0 +1,40 @@
+{
+    "type": "forge:conditional",
+    "recipes": [
+        {
+            "conditions": [
+                {
+                    "type": "forge:mod_loaded",
+                    "modid": "fruitsdelight"
+                }
+            ],
+            "recipe": {
+                "type": "farmersdelight:cooking",
+                "container": {
+                    "count": 1,
+                    "item": "minecraft:glass_bottle"
+                },
+                "experience": 0.35,
+                "ingredients": [
+                    {
+                        "item": "fruitsdelight:peach"
+                    },
+                    {
+                        "item": "fruitsdelight:peach"
+                    },
+                    {
+                        "tag": "forge:sugar"
+                    },
+                    {
+                        "tag": "forge:sugar"
+                    }
+                ],
+                "recipe_book_tab": "misc",
+                "result": {
+                    "count": 1,
+                    "item": "northeast_china_delight:canned_yellow_peach"
+                }
+            }
+        }
+    ]
+}
