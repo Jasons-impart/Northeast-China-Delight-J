@@ -1898,7 +1898,7 @@ public final class VatGameTests {
                         || s.liquidMb() != (long) layers * VatRecipes.WATER_MB_PER_LEVEL
                         || s.resultFluid() == null || !s.resultFluid().isSame(ModFluids.sourWaterSource())
                         || s.resultFluidMb() != s.liquidMb()
-                        || s.seconds() != layers * VatRecipes.SOUR_WATER_PICKLE_SECONDS_PER_LEVEL) {
+                        || s.seconds() != layers * VatRecipes.SOUR_WATER_PICKLE_SECONDS_PER_LAYER) {
                     helper.fail("酸引水泡菜 JEI 第 " + layers + " 层展示数据错误：" + page.id());
                 }
             }
