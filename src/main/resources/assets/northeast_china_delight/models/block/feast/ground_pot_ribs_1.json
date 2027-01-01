@@ -1,0 +1,146 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "northeast_china_delight:block/feast/ground_pot_ribs",
+    "food": "northeast_china_delight:block/feast/ground_pot_ribs"
+  },
+  "elements": [
+    {
+      "name": "Broth",
+      "from": [
+        3,
+        5.18,
+        3
+      ],
+      "to": [
+        13,
+        5.18,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Braised short rib",
+      "from": [
+        4.512,
+        3.84,
+        4.627
+      ],
+      "to": [
+        8.512,
+        6.84,
+        7.627
+      ],
+      "rotation": {
+        "origin": [
+          6.512,
+          5.34,
+          6.127
+        ],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            8.5,
+            3,
+            10.5,
+            4.5
+          ],
+          "texture": "#food"
+        },
+        "south": {
+          "uv": [
+            11.5,
+            3,
+            13.5,
+            4.5
+          ],
+          "texture": "#food"
+        },
+        "east": {
+          "uv": [
+            14.5,
+            3,
+            16,
+            4.5
+          ],
+          "texture": "#food"
+        },
+        "north": {
+          "uv": [
+            11.5,
+            3,
+            13.5,
+            4.5
+          ],
+          "texture": "#food"
+        },
+        "west": {
+          "uv": [
+            14.5,
+            3,
+            16,
+            4.5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Pot side flatbread",
+      "from": [
+        2.94,
+        6.39,
+        3.64
+      ],
+      "to": [
+        5.94,
+        6.39,
+        7.64
+      ],
+      "rotation": {
+        "origin": [
+          4.44,
+          6.39,
+          5.64
+        ],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            9,
+            0,
+            10.5,
+            2
+          ],
+          "texture": "#food"
+        },
+        "down": {
+          "uv": [
+            11.5,
+            0,
+            13,
+            2
+          ],
+          "texture": "#food"
+        }
+      }
+    }
+  ]
+}

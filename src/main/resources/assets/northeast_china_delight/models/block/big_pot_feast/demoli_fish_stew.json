@@ -1,0 +1,259 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "northeast_china_delight:block/big_pot_feast/demoli_fish_stew",
+    "food": "northeast_china_delight:block/big_pot_feast/demoli_fish_stew"
+  },
+  "elements": [
+    {
+      "name": "Broth",
+      "from": [-1.95, 14.8, -1.95],
+      "to": [17.95, 14.8, 17.95],
+      "faces": {
+        "up": {"uv": [0, 0, 5, 5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Carp head",
+      "from": [-1.078, 14.38, 5.532],
+      "to": [2.922, 18.38, 10.532],
+      "rotation": {"origin": [7.922, 14.8, 8.032], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [7.5, 2.25, 8.5, 3.5], "texture": "#food"},
+        "south": {"uv": [13.5, 4, 14.5, 5], "texture": "#food"},
+        "north": {"uv": [13.5, 4, 14.5, 5], "texture": "#food"},
+        "west": {"uv": [7.5, 4, 8.75, 5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Scored carp flank",
+      "from": [2.922, 14.79, 5.032],
+      "to": [11.922, 18.79, 11.032],
+      "rotation": {"origin": [7.922, 14.8, 8.032], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [11.75, 0, 14, 1.5], "texture": "#food"},
+        "south": {"uv": [9, 2.25, 11.25, 3.25], "texture": "#food"},
+        "east": {"uv": [5.5, 4, 7, 5], "texture": "#food"},
+        "north": {"uv": [9, 3.75, 11.25, 4.75], "texture": "#food"},
+        "west": {"uv": [5.5, 4, 7, 5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Forked caudal fin",
+      "from": [11.922, 17.67, 4.532],
+      "to": [16.922, 17.67, 11.532],
+      "rotation": {"origin": [7.922, 14.8, 8.032], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [8.25, 0, 9.5, 1.75], "texture": "#food"},
+        "down": {"uv": [10, 0, 11.25, 1.75], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Striped dorsal fin",
+      "from": [3.642, 17.02, 2.492],
+      "to": [10.642, 17.02, 5.492],
+      "rotation": {"origin": [7.922, 14.8, 8.032], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [9.25, 5.25, 11, 6], "texture": "#food"},
+        "down": {"uv": [0, 5.5, 1.75, 6.25], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Ventral fin",
+      "from": [6.122, 16.44, 10.532],
+      "to": [11.122, 16.44, 13.532],
+      "rotation": {"origin": [7.922, 14.8, 8.032], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [2.25, 5.5, 3.5, 6.25], "texture": "#food"},
+        "down": {"uv": [4, 5.5, 5.25, 6.25], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pectoral fin",
+      "from": [2.892, 18.86, 7.742],
+      "to": [6.892, 18.86, 11.742],
+      "rotation": {"origin": [7.922, 14.8, 8.032], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [15, 4, 16, 5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Tofu",
+      "from": [-0.09, 14.68, 1.24],
+      "to": [4.91, 17.68, 5.24],
+      "rotation": {"origin": [2.41, 16.18, 3.24], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [11.75, 4, 13, 5], "texture": "#food"},
+        "south": {"uv": [5.75, 5.5, 7, 6.25], "texture": "#food"},
+        "east": {"uv": [7.5, 5.5, 8.5, 6.25], "texture": "#food"},
+        "north": {"uv": [5.75, 5.5, 7, 6.25], "texture": "#food"},
+        "west": {"uv": [7.5, 5.5, 8.5, 6.25], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Tofu",
+      "from": [9.715, 14.36, 11.192],
+      "to": [14.715, 17.36, 15.192],
+      "rotation": {"origin": [12.215, 15.86, 13.192], "axis": "y", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [11.75, 4, 13, 5], "texture": "#food"},
+        "south": {"uv": [5.75, 5.5, 7, 6.25], "texture": "#food"},
+        "east": {"uv": [7.5, 5.5, 8.5, 6.25], "texture": "#food"},
+        "north": {"uv": [5.75, 5.5, 7, 6.25], "texture": "#food"},
+        "west": {"uv": [7.5, 5.5, 8.5, 6.25], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Tofu",
+      "from": [13.213, 14.36, 8.246],
+      "to": [16.213, 16.36, 11.246],
+      "rotation": {"origin": [14.713, 15.36, 9.746], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [10.5, 6.5, 11.25, 7.25], "texture": "#food"},
+        "south": {"uv": [5.25, 6.75, 6, 7.25], "texture": "#food"},
+        "east": {"uv": [6.5, 6.75, 7.25, 7.25], "texture": "#food"},
+        "north": {"uv": [5.25, 6.75, 6, 7.25], "texture": "#food"},
+        "west": {"uv": [6.5, 6.75, 7.25, 7.25], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Two tone pork belly",
+      "from": [6.62, 14.27, -0.53],
+      "to": [10.62, 17.27, 2.47],
+      "rotation": {"origin": [8.62, 15.77, 0.97], "axis": "y", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [11.5, 5.5, 12.5, 6.25], "texture": "#food"},
+        "south": {"uv": [13, 5.5, 14, 6.25], "texture": "#food"},
+        "east": {"uv": [0, 6.75, 0.75, 7.5], "texture": "#food"},
+        "north": {"uv": [13, 5.5, 14, 6.25], "texture": "#food"},
+        "west": {"uv": [0, 6.75, 0.75, 7.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Hazel stem",
+      "from": [1.79, 14.11, 14.9],
+      "to": [2.79, 17.11, 15.9],
+      "rotation": {"origin": [2.29, 17.11, 15.4], "axis": "y", "angle": 22.5},
+      "faces": {
+        "south": {"uv": [3.75, 6.75, 4, 7.5], "texture": "#food"},
+        "east": {"uv": [4.5, 6.75, 4.75, 7.5], "texture": "#food"},
+        "north": {"uv": [3.75, 6.75, 4, 7.5], "texture": "#food"},
+        "west": {"uv": [4.5, 6.75, 4.75, 7.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Hazel cap",
+      "from": [0.79, 17.11, 13.9],
+      "to": [3.79, 18.11, 16.9],
+      "rotation": {"origin": [2.29, 17.11, 15.4], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [1.25, 6.75, 2, 7.5], "texture": "#food"},
+        "south": {"uv": [7.75, 6.75, 8.5, 7], "texture": "#food"},
+        "east": {"uv": [7.75, 6.75, 8.5, 7], "texture": "#food"},
+        "north": {"uv": [7.75, 6.75, 8.5, 7], "texture": "#food"},
+        "west": {"uv": [7.75, 6.75, 8.5, 7], "texture": "#food"},
+        "down": {"uv": [2.5, 6.75, 3.25, 7.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Hazel stem",
+      "from": [13.63, 14.03, 0.68],
+      "to": [14.63, 17.03, 1.68],
+      "rotation": {"origin": [14.13, 17.03, 1.18], "axis": "y", "angle": -22.5},
+      "faces": {
+        "south": {"uv": [3.75, 6.75, 4, 7.5], "texture": "#food"},
+        "east": {"uv": [4.5, 6.75, 4.75, 7.5], "texture": "#food"},
+        "north": {"uv": [3.75, 6.75, 4, 7.5], "texture": "#food"},
+        "west": {"uv": [4.5, 6.75, 4.75, 7.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Hazel cap",
+      "from": [12.63, 17.03, -0.32],
+      "to": [15.63, 18.03, 2.68],
+      "rotation": {"origin": [14.13, 17.03, 1.18], "axis": "y", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [1.25, 6.75, 2, 7.5], "texture": "#food"},
+        "south": {"uv": [7.75, 6.75, 8.5, 7], "texture": "#food"},
+        "east": {"uv": [7.75, 6.75, 8.5, 7], "texture": "#food"},
+        "north": {"uv": [7.75, 6.75, 8.5, 7], "texture": "#food"},
+        "west": {"uv": [7.75, 6.75, 8.5, 7], "texture": "#food"},
+        "down": {"uv": [2.5, 6.75, 3.25, 7.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Curled glass noodles",
+      "from": [-1.88, 15.22, 2.3],
+      "to": [7.12, 15.22, 9.3],
+      "faces": {
+        "up": {"uv": [5.5, 0, 7.75, 1.75], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Curled glass noodles",
+      "from": [3.35, 15.41, 11.52],
+      "to": [11.35, 15.41, 17.52],
+      "faces": {
+        "up": {"uv": [11.75, 2, 13.75, 3.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Curled glass noodles",
+      "from": [10.6, 15.11, 7.12],
+      "to": [16.6, 15.11, 12.12],
+      "rotation": {"origin": [13.6, 15.11, 9.62], "axis": "y", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [5.5, 2.25, 7, 3.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Napa cabbage",
+      "from": [4.382, 16.56, -0.938],
+      "to": [10.382, 16.56, 5.062],
+      "rotation": {"origin": [7.382, 16.56, 2.062], "axis": "x", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [14.5, 0, 16, 1.5], "texture": "#food"},
+        "down": {"uv": [14.25, 2, 15.75, 3.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Napa cabbage",
+      "from": [5.46, 16.12, 10.64],
+      "to": [11.46, 16.12, 16.64],
+      "rotation": {"origin": [8.46, 16.12, 13.64], "axis": "x", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [14.5, 0, 16, 1.5], "texture": "#food"},
+        "down": {"uv": [14.25, 2, 15.75, 3.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Spring onion",
+      "from": [7.382, 18.93, 6.222],
+      "to": [11.382, 18.93, 9.222],
+      "rotation": {"origin": [9.382, 18.93, 7.722], "axis": "y", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [14.5, 5.5, 15.5, 6.25], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Spring onion",
+      "from": [11.23, 17.45, 11.24],
+      "to": [15.23, 17.45, 14.24],
+      "rotation": {"origin": [13.23, 17.45, 12.74], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [14.5, 5.5, 15.5, 6.25], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Red chilli",
+      "from": [4.69, 18.99, 6.07],
+      "to": [8.69, 18.99, 9.07],
+      "rotation": {"origin": [6.69, 18.99, 7.57], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [9, 6.5, 10, 7.25], "texture": "#food"}
+      }
+    }
+  ]
+}

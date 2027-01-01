@@ -1,0 +1,95 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "northeast_china_delight:block/feast/steamed_rice",
+    "food": "northeast_china_delight:block/feast/steamed_rice"
+  },
+  "elements": [
+    {
+      "name": "Rice bed",
+      "from": [
+        3,
+        5.18,
+        3
+      ],
+      "to": [
+        13,
+        5.18,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Pearl rice",
+      "from": [
+        4.5,
+        5.18,
+        5
+      ],
+      "to": [
+        8.5,
+        6.18,
+        9
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            6,
+            4,
+            8,
+            6
+          ],
+          "texture": "#food"
+        },
+        "south": {
+          "uv": [
+            12,
+            13.5,
+            14,
+            14
+          ],
+          "texture": "#food"
+        },
+        "east": {
+          "uv": [
+            3,
+            14,
+            5,
+            14.5
+          ],
+          "texture": "#food"
+        },
+        "north": {
+          "uv": [
+            12,
+            13.5,
+            14,
+            14
+          ],
+          "texture": "#food"
+        },
+        "west": {
+          "uv": [
+            3,
+            14,
+            5,
+            14.5
+          ],
+          "texture": "#food"
+        }
+      }
+    }
+  ]
+}

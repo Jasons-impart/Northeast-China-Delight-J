@@ -1,0 +1,374 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "northeast_china_delight:block/feast/demoli_fish_stew",
+    "food": "northeast_china_delight:block/feast/demoli_fish_stew"
+  },
+  "elements": [
+    {
+      "name": "Broth",
+      "from": [
+        3,
+        7.58,
+        3
+      ],
+      "to": [
+        13,
+        7.58,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Tofu",
+      "from": [
+        3.948,
+        6.98,
+        3.651
+      ],
+      "to": [
+        6.948,
+        8.98,
+        6.651
+      ],
+      "rotation": {
+        "origin": [
+          5.448,
+          7.98,
+          5.151
+        ],
+        "axis": "y",
+        "angle": -22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            6,
+            3.5,
+            7.5,
+            5
+          ],
+          "texture": "#food"
+        },
+        "south": {
+          "uv": [
+            0,
+            8.5,
+            1.5,
+            9.5
+          ],
+          "texture": "#food"
+        },
+        "east": {
+          "uv": [
+            2.5,
+            8.5,
+            4,
+            9.5
+          ],
+          "texture": "#food"
+        },
+        "north": {
+          "uv": [
+            0,
+            8.5,
+            1.5,
+            9.5
+          ],
+          "texture": "#food"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            8.5,
+            4,
+            9.5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Curled glass noodles",
+      "from": [
+        6.42,
+        7.9,
+        8.34
+      ],
+      "to": [
+        11.42,
+        7.9,
+        12.34
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            8.5,
+            0,
+            11,
+            2
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Pork slice",
+      "from": [
+        8.91,
+        6.95,
+        9.26
+      ],
+      "to": [
+        11.91,
+        8.95,
+        12.26
+      ],
+      "rotation": {
+        "origin": [
+          10.41,
+          7.95,
+          10.76
+        ],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            6,
+            1.5,
+            7.5
+          ],
+          "texture": "#food"
+        },
+        "south": {
+          "uv": [
+            5,
+            8.5,
+            6.5,
+            9.5
+          ],
+          "texture": "#food"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            8.5,
+            9,
+            9.5
+          ],
+          "texture": "#food"
+        },
+        "north": {
+          "uv": [
+            5,
+            8.5,
+            6.5,
+            9.5
+          ],
+          "texture": "#food"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            8.5,
+            9,
+            9.5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Napa cabbage",
+      "from": [
+        7.42,
+        8.36,
+        3.83
+      ],
+      "to": [
+        11.42,
+        8.36,
+        7.83
+      ],
+      "rotation": {
+        "origin": [
+          9.42,
+          8.36,
+          5.83
+        ],
+        "axis": "z",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            12,
+            0,
+            14,
+            2
+          ],
+          "texture": "#food"
+        },
+        "down": {
+          "uv": [
+            8.5,
+            3,
+            10.5,
+            5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "River carp",
+      "from": [
+        3.381,
+        7.23,
+        6.612
+      ],
+      "to": [
+        9.381,
+        10.23,
+        9.612
+      ],
+      "rotation": {
+        "origin": [
+          7.811,
+          7.58,
+          8.112
+        ],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            11.5,
+            3,
+            14.5,
+            4.5
+          ],
+          "texture": "#food"
+        },
+        "south": {
+          "uv": [
+            11.5,
+            5.5,
+            14.5,
+            7
+          ],
+          "texture": "#food"
+        },
+        "east": {
+          "uv": [
+            2.5,
+            6,
+            4,
+            7.5
+          ],
+          "texture": "#food"
+        },
+        "north": {
+          "uv": [
+            11.5,
+            5.5,
+            14.5,
+            7
+          ],
+          "texture": "#food"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            6,
+            4,
+            7.5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Forked tail",
+      "from": [
+        9.121,
+        9.15,
+        5.612
+      ],
+      "to": [
+        12.121,
+        9.15,
+        10.612
+      ],
+      "rotation": {
+        "origin": [
+          7.811,
+          7.58,
+          8.112
+        ],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            6,
+            0,
+            7.5,
+            2.5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Dorsal fin",
+      "from": [
+        5.271,
+        9.03,
+        5.192
+      ],
+      "to": [
+        9.271,
+        9.03,
+        7.192
+      ],
+      "rotation": {
+        "origin": [
+          7.811,
+          7.58,
+          8.112
+        ],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            10,
+            8,
+            12,
+            9
+          ],
+          "texture": "#food"
+        }
+      }
+    }
+  ]
+}

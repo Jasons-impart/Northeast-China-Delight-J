@@ -1,0 +1,70 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "northeast_china_delight:block/feast/sauerkraut_seafood_stew",
+    "food": "northeast_china_delight:block/feast/sauerkraut_seafood_stew"
+  },
+  "elements": [
+    {
+      "name": "Broth",
+      "from": [3, 6.38, 3],
+      "to": [13, 6.38, 13],
+      "faces": {
+        "up": {"uv": [0, 0, 5, 5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Tofu",
+      "from": [9.532, 6.09, 3.468],
+      "to": [12.532, 8.09, 6.468],
+      "rotation": {"origin": [11.032, 7.09, 4.968], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [0, 6, 1.5, 7.5], "texture": "#food"},
+        "south": {"uv": [10.5, 8, 12, 9], "texture": "#food"},
+        "east": {"uv": [13, 8, 14.5, 9], "texture": "#food"},
+        "north": {"uv": [10.5, 8, 12, 9], "texture": "#food"},
+        "west": {"uv": [13, 8, 14.5, 9], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pickled cabbage ribbons",
+      "from": [4.75, 6.75, 7.94],
+      "to": [9.75, 6.75, 11.94],
+      "rotation": {"origin": [7.25, 6.75, 9.94], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [6, 0, 8.5, 2], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Oyster rim and meat",
+      "from": [3.045, 7.35, 3],
+      "to": [9.045, 7.35, 7],
+      "faces": {
+        "up": {"uv": [12.5, 0, 15.5, 2], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Oyster half shell",
+      "from": [4.045, 6.35, 4],
+      "to": [8.045, 7.35, 6],
+      "faces": {
+        "south": {"uv": [5.5, 2.5, 7.5, 3], "texture": "#food"},
+        "east": {"uv": [8, 2.5, 9, 3], "texture": "#food"},
+        "north": {"uv": [9.5, 2.5, 11.5, 3], "texture": "#food"},
+        "west": {"uv": [12, 2.5, 13, 3], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pickled cabbage ribbons",
+      "from": [7.97, 7.24, 9.07],
+      "to": [12.97, 7.24, 13.07],
+      "rotation": {"origin": [10.47, 7.24, 11.07], "axis": "x", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [6, 0, 8.5, 2], "texture": "#food"},
+        "down": {"uv": [9.5, 0, 12, 2], "texture": "#food"}
+      }
+    }
+  ]
+}

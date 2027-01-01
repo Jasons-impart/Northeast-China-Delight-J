@@ -1,0 +1,144 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "northeast_china_delight:quad_split",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "f0": "minecraft:block/fire_0",
+    "f1": "minecraft:block/fire_1",
+    "particle": "minecraft:block/fire_0"
+  },
+  "elements": [
+    {
+      "from": [
+        16,
+        3,
+        10
+      ],
+      "to": [
+        16,
+        9,
+        16
+      ],
+      "faces": {
+        "east": {
+          "texture": "#f1",
+          "uv": [
+            8,
+            8.0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#f1",
+          "uv": [
+            0,
+            8.0,
+            8,
+            16
+          ]
+        }
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        10,
+        3,
+        16
+      ],
+      "to": [
+        16,
+        9,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#f0",
+          "uv": [
+            8,
+            8.0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#f0",
+          "uv": [
+            0,
+            8.0,
+            8,
+            16
+          ]
+        }
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        16,
+        3,
+        16
+      ],
+      "to": [
+        22,
+        9,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#f0",
+          "uv": [
+            0,
+            8.0,
+            8,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#f0",
+          "uv": [
+            8,
+            8.0,
+            16,
+            16
+          ]
+        }
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        16,
+        3,
+        16
+      ],
+      "to": [
+        16,
+        9,
+        22
+      ],
+      "faces": {
+        "east": {
+          "texture": "#f1",
+          "uv": [
+            0,
+            8.0,
+            8,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#f1",
+          "uv": [
+            8,
+            8.0,
+            16,
+            16
+          ]
+        }
+      },
+      "shade": false
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "northeast_china_delight:block/feast/slaughter_feast",
+    "food": "northeast_china_delight:block/feast/slaughter_feast"
+  },
+  "elements": [
+    {
+      "name": "Broth",
+      "from": [
+        3,
+        7.58,
+        3
+      ],
+      "to": [
+        13,
+        7.58,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Blood sausage",
+      "from": [
+        4.046,
+        7.16,
+        8.22
+      ],
+      "to": [
+        7.046,
+        9.16,
+        11.22
+      ],
+      "rotation": {
+        "origin": [
+          5.546,
+          8.16,
+          9.72
+        ],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            12,
+            5.5,
+            13.5,
+            7
+          ],
+          "texture": "#food"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            6,
+            4,
+            7
+          ],
+          "texture": "#food"
+        },
+        "east": {
+          "uv": [
+            5,
+            6,
+            6.5,
+            7
+          ],
+          "texture": "#food"
+        },
+        "north": {
+          "uv": [
+            2.5,
+            6,
+            4,
+            7
+          ],
+          "texture": "#food"
+        },
+        "west": {
+          "uv": [
+            5,
+            6,
+            6.5,
+            7
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Pickled cabbage ribbons",
+      "from": [
+        6.67,
+        7.93,
+        5.76
+      ],
+      "to": [
+        11.67,
+        7.93,
+        9.76
+      ],
+      "rotation": {
+        "origin": [
+          9.17,
+          7.93,
+          7.76
+        ],
+        "axis": "y",
+        "angle": -22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            6,
+            0,
+            8.5,
+            2
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Tofu",
+      "from": [
+        9.22,
+        7.42,
+        4.61
+      ],
+      "to": [
+        12.22,
+        9.42,
+        7.61
+      ],
+      "rotation": {
+        "origin": [
+          10.72,
+          8.42,
+          6.11
+        ],
+        "axis": "y",
+        "angle": -22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            14.5,
+            5.5,
+            16,
+            7
+          ],
+          "texture": "#food"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            6,
+            9,
+            7
+          ],
+          "texture": "#food"
+        },
+        "east": {
+          "uv": [
+            2.5,
+            8,
+            4,
+            9
+          ],
+          "texture": "#food"
+        },
+        "north": {
+          "uv": [
+            7.5,
+            6,
+            9,
+            7
+          ],
+          "texture": "#food"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            8,
+            4,
+            9
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Folded chitterlings",
+      "from": [
+        7.98,
+        8.06,
+        8.34
+      ],
+      "to": [
+        11.98,
+        8.06,
+        12.34
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            9.5,
+            0,
+            11.5,
+            2
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Two tone pork belly",
+      "from": [
+        4.39,
+        7.36,
+        4.401
+      ],
+      "to": [
+        8.39,
+        10.36,
+        7.401
+      ],
+      "rotation": {
+        "origin": [
+          6.39,
+          8.86,
+          5.901
+        ],
+        "axis": "y",
+        "angle": -22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            9,
+            3,
+            11,
+            4.5
+          ],
+          "texture": "#food"
+        },
+        "south": {
+          "uv": [
+            12,
+            3,
+            14,
+            4.5
+          ],
+          "texture": "#food"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            1.5,
+            7.5
+          ],
+          "texture": "#food"
+        },
+        "north": {
+          "uv": [
+            12,
+            3,
+            14,
+            4.5
+          ],
+          "texture": "#food"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            1.5,
+            7.5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Napa cabbage",
+      "from": [
+        6.07,
+        9.47,
+        6.17
+      ],
+      "to": [
+        10.07,
+        9.47,
+        10.17
+      ],
+      "rotation": {
+        "origin": [
+          8.07,
+          9.47,
+          8.17
+        ],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            12.5,
+            0,
+            14.5,
+            2
+          ],
+          "texture": "#food"
+        },
+        "down": {
+          "uv": [
+            6,
+            3,
+            8,
+            5
+          ],
+          "texture": "#food"
+        }
+      }
+    }
+  ]
+}

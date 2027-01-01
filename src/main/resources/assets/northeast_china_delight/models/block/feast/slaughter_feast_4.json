@@ -1,0 +1,115 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "northeast_china_delight:block/feast/slaughter_feast",
+    "food": "northeast_china_delight:block/feast/slaughter_feast"
+  },
+  "elements": [
+    {
+      "name": "Broth",
+      "from": [3, 8.78, 3],
+      "to": [13, 8.78, 13],
+      "faces": {
+        "up": {"uv": [0, 0, 5, 5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Blood sausage",
+      "from": [4.046, 8.36, 8.22],
+      "to": [7.046, 10.36, 11.22],
+      "rotation": {"origin": [5.546, 9.36, 9.72], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [12, 5.5, 13.5, 7], "texture": "#food"},
+        "south": {"uv": [2.5, 6, 4, 7], "texture": "#food"},
+        "east": {"uv": [5, 6, 6.5, 7], "texture": "#food"},
+        "north": {"uv": [2.5, 6, 4, 7], "texture": "#food"},
+        "west": {"uv": [5, 6, 6.5, 7], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pickled cabbage ribbons",
+      "from": [6.67, 9.13, 5.76],
+      "to": [11.67, 9.13, 9.76],
+      "rotation": {"origin": [9.17, 9.13, 7.76], "axis": "y", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [6, 0, 8.5, 2], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Tofu",
+      "from": [9.22, 8.62, 4.61],
+      "to": [12.22, 10.62, 7.61],
+      "rotation": {"origin": [10.72, 9.62, 6.11], "axis": "y", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [14.5, 5.5, 16, 7], "texture": "#food"},
+        "south": {"uv": [7.5, 6, 9, 7], "texture": "#food"},
+        "east": {"uv": [2.5, 8, 4, 9], "texture": "#food"},
+        "north": {"uv": [7.5, 6, 9, 7], "texture": "#food"},
+        "west": {"uv": [2.5, 8, 4, 9], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Folded chitterlings",
+      "from": [7.98, 9.26, 8.34],
+      "to": [11.98, 9.26, 12.34],
+      "faces": {
+        "up": {"uv": [9.5, 0, 11.5, 2], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Two tone pork belly",
+      "from": [4.39, 8.56, 4.401],
+      "to": [8.39, 11.56, 7.401],
+      "rotation": {"origin": [6.39, 10.06, 5.901], "axis": "y", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [9, 3, 11, 4.5], "texture": "#food"},
+        "south": {"uv": [12, 3, 14, 4.5], "texture": "#food"},
+        "east": {"uv": [0, 6, 1.5, 7.5], "texture": "#food"},
+        "north": {"uv": [12, 3, 14, 4.5], "texture": "#food"},
+        "west": {"uv": [0, 6, 1.5, 7.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Napa cabbage",
+      "from": [6.07, 10.67, 6.17],
+      "to": [10.07, 10.67, 10.17],
+      "rotation": {"origin": [8.07, 10.67, 8.17], "axis": "z", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [12.5, 0, 14.5, 2], "texture": "#food"},
+        "down": {"uv": [6, 3, 8, 5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Blood sausage",
+      "from": [7.524, 8.82, 8.339],
+      "to": [10.524, 10.82, 11.339],
+      "rotation": {"origin": [9.024, 9.82, 9.839], "axis": "x", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [12, 5.5, 13.5, 7], "texture": "#food"},
+        "south": {"uv": [2.5, 6, 4, 7], "texture": "#food"},
+        "east": {"uv": [5, 6, 6.5, 7], "texture": "#food"},
+        "north": {"uv": [2.5, 6, 4, 7], "texture": "#food"},
+        "west": {"uv": [5, 6, 6.5, 7], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pickled cabbage ribbons",
+      "from": [7.91, 9.84, 7.2],
+      "to": [12.91, 9.84, 11.2],
+      "faces": {
+        "up": {"uv": [6, 0, 8.5, 2], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Spring onion",
+      "from": [4.52, 11.65, 4.101],
+      "to": [8.52, 11.65, 7.101],
+      "rotation": {"origin": [6.52, 11.65, 5.601], "axis": "y", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [9, 5.5, 11, 7], "texture": "#food"}
+      }
+    }
+  ]
+}

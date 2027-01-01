@@ -1,0 +1,119 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "northeast_china_delight:block/feast/pork_vermicelli_stew",
+    "food": "northeast_china_delight:block/feast/pork_vermicelli_stew"
+  },
+  "elements": [
+    {
+      "name": "Broth",
+      "from": [3, 8.78, 3],
+      "to": [13, 8.78, 13],
+      "faces": {
+        "up": {"uv": [0, 0, 5, 5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Two tone pork belly",
+      "from": [4.198, 7.4, 4.64],
+      "to": [8.198, 10.4, 7.64],
+      "rotation": {"origin": [6.198, 8.9, 6.14], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [3, 6, 5, 7.5], "texture": "#food"},
+        "south": {"uv": [6, 7.5, 8, 9], "texture": "#food"},
+        "east": {"uv": [6, 10, 7.5, 11.5], "texture": "#food"},
+        "north": {"uv": [6, 7.5, 8, 9], "texture": "#food"},
+        "west": {"uv": [6, 10, 7.5, 11.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Curled glass noodles",
+      "from": [7.38, 9.1, 7.69],
+      "to": [12.38, 9.1, 11.69],
+      "rotation": {"origin": [9.88, 9.1, 9.69], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [6, 4.5, 8.5, 6.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Tofu",
+      "from": [9.074, 8.3, 4.386],
+      "to": [12.074, 10.3, 7.386],
+      "rotation": {"origin": [10.574, 9.3, 5.886], "axis": "y", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [8.5, 10, 10, 11.5], "texture": "#food"},
+        "south": {"uv": [3, 11, 4.5, 12], "texture": "#food"},
+        "east": {"uv": [0, 11.5, 1.5, 12.5], "texture": "#food"},
+        "north": {"uv": [3, 11, 4.5, 12], "texture": "#food"},
+        "west": {"uv": [0, 11.5, 1.5, 12.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Napa cabbage",
+      "from": [3.36, 9.27, 7.35],
+      "to": [7.36, 9.27, 11.35],
+      "rotation": {"origin": [5.36, 9.27, 9.35], "axis": "x", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [13, 4.5, 15, 6.5], "texture": "#food"},
+        "down": {"uv": [0, 6, 2, 8], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Soy pork",
+      "from": [4.467, 8.5, 8.932],
+      "to": [8.467, 11.5, 11.932],
+      "rotation": {"origin": [6.467, 10, 10.432], "axis": "y", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [9, 7.5, 11, 9], "texture": "#food"},
+        "south": {"uv": [12, 7.5, 14, 9], "texture": "#food"},
+        "east": {"uv": [11, 10, 12.5, 11.5], "texture": "#food"},
+        "north": {"uv": [12, 7.5, 14, 9], "texture": "#food"},
+        "west": {"uv": [11, 10, 12.5, 11.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Potato starch noodles",
+      "from": [5.06, 10.21, 4.94],
+      "to": [12.06, 10.21, 11.94],
+      "rotation": {"origin": [8.56, 10.21, 8.44], "axis": "z", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [6, 0, 9.5, 3.5], "texture": "#food"},
+        "down": {"uv": [10.5, 0, 14, 3.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Soy pork",
+      "from": [4.761, 10.4, 4.732],
+      "to": [8.761, 12.4, 7.732],
+      "rotation": {"origin": [6.761, 11.4, 6.232], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [3, 8.5, 5, 10], "texture": "#food"},
+        "south": {"uv": [13.5, 10, 15.5, 11], "texture": "#food"},
+        "east": {"uv": [13.5, 12, 15, 13], "texture": "#food"},
+        "north": {"uv": [13.5, 10, 15.5, 11], "texture": "#food"},
+        "west": {"uv": [13.5, 12, 15, 13], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Spring onion",
+      "from": [5.041, 12.48, 4.972],
+      "to": [9.041, 12.48, 7.972],
+      "rotation": {"origin": [7.041, 12.48, 6.472], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [0, 9, 2, 10.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Curled glass noodles",
+      "from": [7.25, 10.14, 7.32],
+      "to": [12.25, 10.14, 11.32],
+      "rotation": {"origin": [9.75, 10.14, 9.32], "axis": "x", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [6, 4.5, 8.5, 6.5], "texture": "#food"},
+        "down": {"uv": [9.5, 4.5, 12, 6.5], "texture": "#food"}
+      }
+    }
+  ]
+}

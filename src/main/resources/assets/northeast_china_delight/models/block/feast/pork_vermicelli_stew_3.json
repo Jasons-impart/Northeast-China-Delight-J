@@ -1,0 +1,359 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "northeast_china_delight:block/feast/pork_vermicelli_stew",
+    "food": "northeast_china_delight:block/feast/pork_vermicelli_stew"
+  },
+  "elements": [
+    {
+      "name": "Broth",
+      "from": [
+        3,
+        7.58,
+        3
+      ],
+      "to": [
+        13,
+        7.58,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Two tone pork belly",
+      "from": [
+        4.198,
+        6.2,
+        4.64
+      ],
+      "to": [
+        8.198,
+        9.2,
+        7.64
+      ],
+      "rotation": {
+        "origin": [
+          6.198,
+          7.7,
+          6.14
+        ],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            3,
+            6,
+            5,
+            7.5
+          ],
+          "texture": "#food"
+        },
+        "south": {
+          "uv": [
+            6,
+            7.5,
+            8,
+            9
+          ],
+          "texture": "#food"
+        },
+        "east": {
+          "uv": [
+            6,
+            10,
+            7.5,
+            11.5
+          ],
+          "texture": "#food"
+        },
+        "north": {
+          "uv": [
+            6,
+            7.5,
+            8,
+            9
+          ],
+          "texture": "#food"
+        },
+        "west": {
+          "uv": [
+            6,
+            10,
+            7.5,
+            11.5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Curled glass noodles",
+      "from": [
+        7.38,
+        7.9,
+        7.69
+      ],
+      "to": [
+        12.38,
+        7.9,
+        11.69
+      ],
+      "rotation": {
+        "origin": [
+          9.88,
+          7.9,
+          9.69
+        ],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            6,
+            4.5,
+            8.5,
+            6.5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Tofu",
+      "from": [
+        9.074,
+        7.1,
+        4.386
+      ],
+      "to": [
+        12.074,
+        9.1,
+        7.386
+      ],
+      "rotation": {
+        "origin": [
+          10.574,
+          8.1,
+          5.886
+        ],
+        "axis": "y",
+        "angle": -22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            8.5,
+            10,
+            10,
+            11.5
+          ],
+          "texture": "#food"
+        },
+        "south": {
+          "uv": [
+            3,
+            11,
+            4.5,
+            12
+          ],
+          "texture": "#food"
+        },
+        "east": {
+          "uv": [
+            0,
+            11.5,
+            1.5,
+            12.5
+          ],
+          "texture": "#food"
+        },
+        "north": {
+          "uv": [
+            3,
+            11,
+            4.5,
+            12
+          ],
+          "texture": "#food"
+        },
+        "west": {
+          "uv": [
+            0,
+            11.5,
+            1.5,
+            12.5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Napa cabbage",
+      "from": [
+        3.36,
+        8.07,
+        7.35
+      ],
+      "to": [
+        7.36,
+        8.07,
+        11.35
+      ],
+      "rotation": {
+        "origin": [
+          5.36,
+          8.07,
+          9.35
+        ],
+        "axis": "x",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            13,
+            4.5,
+            15,
+            6.5
+          ],
+          "texture": "#food"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            2,
+            8
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Soy pork",
+      "from": [
+        4.467,
+        7.3,
+        8.932
+      ],
+      "to": [
+        8.467,
+        10.3,
+        11.932
+      ],
+      "rotation": {
+        "origin": [
+          6.467,
+          8.8,
+          10.432
+        ],
+        "axis": "y",
+        "angle": -22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            9,
+            7.5,
+            11,
+            9
+          ],
+          "texture": "#food"
+        },
+        "south": {
+          "uv": [
+            12,
+            7.5,
+            14,
+            9
+          ],
+          "texture": "#food"
+        },
+        "east": {
+          "uv": [
+            11,
+            10,
+            12.5,
+            11.5
+          ],
+          "texture": "#food"
+        },
+        "north": {
+          "uv": [
+            12,
+            7.5,
+            14,
+            9
+          ],
+          "texture": "#food"
+        },
+        "west": {
+          "uv": [
+            11,
+            10,
+            12.5,
+            11.5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Potato starch noodles",
+      "from": [
+        5.06,
+        9.01,
+        4.94
+      ],
+      "to": [
+        12.06,
+        9.01,
+        11.94
+      ],
+      "rotation": {
+        "origin": [
+          8.56,
+          9.01,
+          8.44
+        ],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            6,
+            0,
+            9.5,
+            3.5
+          ],
+          "texture": "#food"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            0,
+            14,
+            3.5
+          ],
+          "texture": "#food"
+        }
+      }
+    }
+  ]
+}

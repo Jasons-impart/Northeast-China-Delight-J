@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "northeast_china_delight:block/feast/sauerkraut_seafood_stew",
+    "food": "northeast_china_delight:block/feast/sauerkraut_seafood_stew"
+  },
+  "elements": [
+    {
+      "name": "Broth",
+      "from": [3, 5.18, 3],
+      "to": [13, 5.18, 13],
+      "faces": {
+        "up": {"uv": [0, 0, 5, 5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Tofu",
+      "from": [9.532, 4.89, 3.468],
+      "to": [12.532, 6.89, 6.468],
+      "rotation": {"origin": [11.032, 5.89, 4.968], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [0, 6, 1.5, 7.5], "texture": "#food"},
+        "south": {"uv": [10.5, 8, 12, 9], "texture": "#food"},
+        "east": {"uv": [13, 8, 14.5, 9], "texture": "#food"},
+        "north": {"uv": [10.5, 8, 12, 9], "texture": "#food"},
+        "west": {"uv": [13, 8, 14.5, 9], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pickled cabbage ribbons",
+      "from": [4.75, 5.55, 7.94],
+      "to": [9.75, 5.55, 11.94],
+      "rotation": {"origin": [7.25, 5.55, 9.94], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [6, 0, 8.5, 2], "texture": "#food"}
+      }
+    }
+  ]
+}
