@@ -1,0 +1,36 @@
+{
+  "type": "northeast_china_delight:big_pot_cooking",
+  "container": {
+    "item": "northeast_china_delight:large_basin"
+  },
+  "cook_time": 480,
+  "experience": 3.0,
+  "ingredients": [
+    {
+      "tag": "forge:foods/sauerkraut"
+    },
+    {
+      "tag": "forge:foods/vermicelli"
+    },
+    {
+      "item": "northeast_china_delight:pork_ribs"
+    },
+    {
+      "item": "northeast_china_delight:pork_ribs"
+    },
+    {
+      "item": "northeast_china_delight:frozen_tofu"
+    },
+    {
+      "tag": "forge:crops/napa_cabbage"
+    }
+  ],
+  "input_fluid": {
+    "amount": 1000,
+    "fluid": "minecraft:water"
+  },
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:sauerkraut_bone_stew"
+  }
+}

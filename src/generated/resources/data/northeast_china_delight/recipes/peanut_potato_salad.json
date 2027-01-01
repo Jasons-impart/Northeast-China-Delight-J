@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "forge:crops/cucumber"
+    },
+    {
+      "tag": "forge:crops/potato"
+    },
+    {
+      "tag": "forge:foods/dried_tofu"
+    },
+    {
+      "tag": "forge:sugar"
+    },
+    {
+      "tag": "forge:foods/seasonings/salt"
+    },
+    {
+      "tag": "forge:crops/chile_pepper"
+    },
+    {
+      "item": "northeast_china_delight:roasted_peanuts"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:peanut_potato_salad"
+  }
+}

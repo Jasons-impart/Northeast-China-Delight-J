@@ -1,0 +1,25 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "item": "northeast_china_delight:brass_bowl"
+  },
+  "cookingtime": 200,
+  "experience": 0.65,
+  "ingredients": [
+    {
+      "item": "northeast_china_delight:soy_paste"
+    },
+    {
+      "item": "minecraft:water_bucket"
+    },
+    {
+      "tag": "forge:foods/tofu"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:soy_paste_soup"
+  }
+}

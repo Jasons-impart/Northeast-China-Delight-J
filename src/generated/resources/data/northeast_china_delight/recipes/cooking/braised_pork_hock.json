@@ -1,0 +1,25 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "item": "minecraft:bowl"
+  },
+  "cookingtime": 320,
+  "experience": 1.5,
+  "ingredients": [
+    {
+      "tag": "forge:foods/seasonings/soy_sauce"
+    },
+    {
+      "item": "northeast_china_delight:pork_hock"
+    },
+    {
+      "tag": "forge:crops/cabbage"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:braised_pork_hock"
+  }
+}

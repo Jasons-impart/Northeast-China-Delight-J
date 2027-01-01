@@ -1,0 +1,15 @@
+{
+  "values": [
+    "#northeast_china_delight:dry_seasonings",
+    "#northeast_china_delight:fluid_bottles",
+    "#northeast_china_delight:fluid_jars",
+    {
+      "id": "#northeast_china_delight:grill_sauces",
+      "required": false
+    },
+    {
+      "id": "#forge:eggs",
+      "required": false
+    }
+  ]
+}

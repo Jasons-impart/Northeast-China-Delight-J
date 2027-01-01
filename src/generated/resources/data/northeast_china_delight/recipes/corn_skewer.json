@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "forge:crops/corn"
+    },
+    "O": {
+      "item": "minecraft:string"
+    }
+  },
+  "pattern": [
+    "AOA",
+    "AOA",
+    "AOA"
+  ],
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:corn_skewer"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "item": "minecraft:bowl"
+  },
+  "cookingtime": 260,
+  "experience": 1.1,
+  "ingredients": [
+    {
+      "tag": "forge:foods/shrimp"
+    },
+    {
+      "tag": "forge:foods/tofu"
+    },
+    {
+      "tag": "forge:crops/green_pepper"
+    },
+    {
+      "tag": "forge:foods/seasonings/fish_sauce"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:seafood_tofu_soup"
+  }
+}

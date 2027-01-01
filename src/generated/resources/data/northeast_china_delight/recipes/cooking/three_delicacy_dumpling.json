@@ -1,0 +1,27 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 280,
+  "experience": 1.35,
+  "ingredients": [
+    {
+      "tag": "forge:crops/cucumber"
+    },
+    {
+      "tag": "forge:eggs"
+    },
+    {
+      "tag": "forge:foods/shrimp"
+    },
+    {
+      "item": "northeast_china_delight:wood_ear"
+    },
+    {
+      "tag": "forge:dough/wheat"
+    }
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:three_delicacy_dumpling"
+  }
+}

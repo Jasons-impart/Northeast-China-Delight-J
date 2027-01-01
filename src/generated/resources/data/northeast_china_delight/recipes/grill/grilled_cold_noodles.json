@@ -1,0 +1,42 @@
+{
+  "type": "northeast_china_delight:grill",
+  "base": {
+    "item": "northeast_china_delight:cold_noodle_sheet"
+  },
+  "cook_time": 600,
+  "ordered": false,
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:grilled_cold_noodles"
+  },
+  "seasonings": [
+    [
+      {
+        "tag": "forge:foods/seasonings/chili_sauce"
+      },
+      {
+        "item": "farmersdelight:tomato_sauce"
+      },
+      {
+        "item": "northeast_china_delight:chili_sauce_jar"
+      },
+      {
+        "item": "northeast_china_delight:chili_sauce_bottle"
+      }
+    ],
+    {
+      "tag": "forge:eggs"
+    },
+    {
+      "tag": "forge:sugar"
+    },
+    [
+      {
+        "tag": "forge:foods/seasonings/vinegar"
+      },
+      {
+        "item": "northeast_china_delight:vinegar_jar"
+      }
+    ]
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "northeast_china_delight:soy_paste"
+    },
+    {
+      "tag": "forge:crops/cucumber"
+    },
+    {
+      "tag": "forge:crops/napa_cabbage"
+    },
+    {
+      "tag": "forge:foods/dried_tofu"
+    },
+    {
+      "tag": "forge:crops/green_pepper"
+    },
+    {
+      "tag": "forge:crops/tomato"
+    },
+    {
+      "tag": "forge:crops/green_onion"
+    },
+    {
+      "tag": "forge:crops/carrot"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:dip_veggie_platter"
+  }
+}

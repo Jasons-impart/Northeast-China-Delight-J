@@ -1,0 +1,27 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 240,
+  "experience": 0.95,
+  "ingredients": [
+    {
+      "tag": "forge:foods/kimchi"
+    },
+    {
+      "tag": "forge:crops/green_onion"
+    },
+    {
+      "tag": "forge:foods/starch"
+    },
+    {
+      "tag": "forge:foods/starch"
+    },
+    {
+      "tag": "forge:foods/seasonings/cooking_oil"
+    }
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:kimchi_pancake"
+  }
+}

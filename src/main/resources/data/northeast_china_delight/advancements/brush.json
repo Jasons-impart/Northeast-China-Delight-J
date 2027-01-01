@@ -2,7 +2,7 @@
     "parent": "northeast_china_delight:grill",
     "display": {
         "icon": {
-            "item": "minecraft:brush"
+            "item": "northeast_china_delight:cumin"
         },
         "title": {
             "translate": "advancements.northeast_china_delight.brush.title"

@@ -1,0 +1,10 @@
+{
+  "type": "northeast_china_delight:pounding",
+  "hits": 3,
+  "ingredient": {
+    "item": "northeast_china_delight:green_pepper"
+  },
+  "result_item": {
+    "item": "northeast_china_delight:pepper_powder"
+  }
+}

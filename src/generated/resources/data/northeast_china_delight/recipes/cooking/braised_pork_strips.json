@@ -1,0 +1,22 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "item": "minecraft:bowl"
+  },
+  "cookingtime": 280,
+  "experience": 1.1,
+  "ingredients": [
+    {
+      "tag": "forge:foods/seasonings/soy_sauce"
+    },
+    {
+      "tag": "forge:raw_pork"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:braised_pork_strips"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "northeast_china_delight:pounding",
+  "hits": 3,
+  "ingredient": {
+    "item": "northeast_china_delight:red_chili"
+  },
+  "result_item": {
+    "item": "northeast_china_delight:chili_powder"
+  }
+}

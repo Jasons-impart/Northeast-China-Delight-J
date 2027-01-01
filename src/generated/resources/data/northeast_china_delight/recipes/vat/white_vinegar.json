@@ -1,0 +1,39 @@
+{
+  "type": "northeast_china_delight:vat",
+  "ferment_time": 3600,
+  "ingredients": [
+    [
+      {
+        "tag": "forge:seeds/corn"
+      },
+      {
+        "tag": "forge:crops/buckwheat"
+      }
+    ],
+    [
+      {
+        "tag": "forge:seeds/corn"
+      },
+      {
+        "tag": "forge:crops/buckwheat"
+      }
+    ],
+    [
+      {
+        "tag": "forge:seeds/corn"
+      },
+      {
+        "tag": "forge:crops/buckwheat"
+      }
+    ]
+  ],
+  "input_fluid": {
+    "amount": 3000,
+    "fluid": "northeast_china_delight:sour_water"
+  },
+  "result_fluid": {
+    "amount": 2500,
+    "fluid": "northeast_china_delight:white_vinegar"
+  },
+  "seal": "cloth"
+}

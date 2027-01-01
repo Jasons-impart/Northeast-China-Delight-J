@@ -1,0 +1,21 @@
+{
+  "type": "northeast_china_delight:vat",
+  "ferment_time": 720,
+  "ingredients": [
+    {
+      "item": "northeast_china_delight:snow_mustard"
+    }
+  ],
+  "input_fluid": {
+    "amount": 1000,
+    "fluid": "northeast_china_delight:sour_water"
+  },
+  "result_fluid": {
+    "amount": 1000,
+    "fluid": "northeast_china_delight:sour_water"
+  },
+  "result_item": {
+    "item": "northeast_china_delight:pickled_snow_mustard"
+  },
+  "seal": "stone"
+}

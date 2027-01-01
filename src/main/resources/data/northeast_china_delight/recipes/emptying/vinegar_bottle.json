@@ -12,7 +12,6 @@
                 "type": "create:emptying",
                 "ingredients": [
                     {
-                        "type": "northeast_china_delight:full_bottle",
                         "item": "northeast_china_delight:vinegar"
                     }
                 ],

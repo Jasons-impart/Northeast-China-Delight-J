@@ -1,0 +1,19 @@
+{
+  "type": "northeast_china_delight:vat",
+  "ferment_time": 1200,
+  "ingredients": [
+    {
+      "item": "northeast_china_delight:napa_cabbage"
+    },
+    {
+      "tag": "forge:foods/seasonings/salt"
+    },
+    {
+      "item": "northeast_china_delight:chili_sauce"
+    }
+  ],
+  "result_item": {
+    "item": "northeast_china_delight:spicy_cabbage"
+  },
+  "seal": "stone"
+}

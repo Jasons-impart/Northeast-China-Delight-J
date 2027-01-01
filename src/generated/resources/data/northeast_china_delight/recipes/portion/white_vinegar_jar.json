@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "northeast_china_delight:white_vinegar"
+    },
+    {
+      "item": "northeast_china_delight:empty_jar"
+    },
+    {
+      "item": "northeast_china_delight:empty_jar"
+    },
+    {
+      "item": "northeast_china_delight:empty_jar"
+    },
+    {
+      "item": "northeast_china_delight:empty_jar"
+    },
+    {
+      "item": "northeast_china_delight:empty_jar"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "item": "northeast_china_delight:white_vinegar_jar"
+  }
+}

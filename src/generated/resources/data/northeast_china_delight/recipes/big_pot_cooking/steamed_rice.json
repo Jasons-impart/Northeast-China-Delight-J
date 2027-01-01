@@ -1,0 +1,30 @@
+{
+  "type": "northeast_china_delight:big_pot_cooking",
+  "container": {
+    "item": "northeast_china_delight:large_basin"
+  },
+  "cook_time": 300,
+  "experience": 1.5,
+  "ingredients": [
+    {
+      "tag": "forge:crops/rice"
+    },
+    {
+      "tag": "forge:crops/rice"
+    },
+    {
+      "tag": "forge:crops/rice"
+    },
+    {
+      "tag": "forge:crops/rice"
+    }
+  ],
+  "input_fluid": {
+    "amount": 1000,
+    "fluid": "minecraft:water"
+  },
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:steamed_rice"
+  }
+}

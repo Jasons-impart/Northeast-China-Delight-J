@@ -1,0 +1,16 @@
+{
+  "type": "northeast_china_delight:vat",
+  "ferment_time": 2400,
+  "ingredients": [
+    {
+      "tag": "forge:raw_pork"
+    },
+    {
+      "tag": "forge:foods/seasonings/salt"
+    }
+  ],
+  "result_item": {
+    "item": "northeast_china_delight:salted_pork"
+  },
+  "seal": "stone"
+}

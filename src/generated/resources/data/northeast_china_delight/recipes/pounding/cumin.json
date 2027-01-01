@@ -1,0 +1,10 @@
+{
+  "type": "northeast_china_delight:pounding",
+  "hits": 3,
+  "ingredient": {
+    "item": "minecraft:beetroot_seeds"
+  },
+  "result_item": {
+    "item": "northeast_china_delight:cumin"
+  }
+}

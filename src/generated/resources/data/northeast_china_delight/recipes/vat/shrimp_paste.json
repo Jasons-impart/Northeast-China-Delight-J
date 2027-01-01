@@ -1,0 +1,20 @@
+{
+  "type": "northeast_china_delight:vat",
+  "ferment_time": 4800,
+  "ingredients": [
+    {
+      "item": "northeast_china_delight:shrimp"
+    },
+    {
+      "item": "northeast_china_delight:shrimp"
+    },
+    {
+      "tag": "forge:foods/seasonings/salt"
+    }
+  ],
+  "result_fluid": {
+    "amount": 250,
+    "fluid": "northeast_china_delight:shrimp_paste"
+  },
+  "seal": "stone"
+}

@@ -1,0 +1,36 @@
+{
+  "type": "northeast_china_delight:big_pot_cooking",
+  "container": {
+    "item": "northeast_china_delight:large_basin"
+  },
+  "cook_time": 440,
+  "experience": 2.5,
+  "ingredients": [
+    {
+      "tag": "forge:raw_pork"
+    },
+    {
+      "tag": "forge:crops/napa_cabbage"
+    },
+    {
+      "tag": "forge:foods/vermicelli"
+    },
+    {
+      "tag": "forge:foods/tofu"
+    },
+    {
+      "tag": "forge:crops/potato"
+    },
+    {
+      "tag": "forge:crops/green_onion"
+    }
+  ],
+  "input_fluid": {
+    "amount": 1000,
+    "fluid": "minecraft:water"
+  },
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:pork_vermicelli_stew"
+  }
+}

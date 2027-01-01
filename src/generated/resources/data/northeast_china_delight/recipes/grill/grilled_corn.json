@@ -1,0 +1,17 @@
+{
+  "type": "northeast_china_delight:grill",
+  "base": {
+    "tag": "forge:crops/corn"
+  },
+  "cook_time": 400,
+  "ordered": false,
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:grilled_corn"
+  },
+  "seasonings": [
+    {
+      "tag": "forge:sugar"
+    }
+  ]
+}

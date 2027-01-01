@@ -1,0 +1,31 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "item": "northeast_china_delight:brass_bowl"
+  },
+  "cookingtime": 280,
+  "experience": 1.2,
+  "ingredients": [
+    {
+      "tag": "forge:foods/kimchi"
+    },
+    {
+      "tag": "forge:foods/tofu"
+    },
+    {
+      "tag": "forge:foods/bean_sprouts"
+    },
+    {
+      "tag": "forge:crops/green_pepper"
+    },
+    {
+      "item": "minecraft:water_bucket"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:kimchi_tofu_soup"
+  }
+}

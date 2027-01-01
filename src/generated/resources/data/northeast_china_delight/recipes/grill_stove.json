@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:brick"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "northeast_china_delight:grill_rack"
+    }
+  },
+  "pattern": [
+    " R ",
+    "I I",
+    "BBB"
+  ],
+  "result": {
+    "item": "northeast_china_delight:grill_stove"
+  },
+  "show_notification": true
+}

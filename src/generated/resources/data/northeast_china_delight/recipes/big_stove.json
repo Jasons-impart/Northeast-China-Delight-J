@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:bricks"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "III",
+    "B B",
+    "BBB"
+  ],
+  "result": {
+    "item": "northeast_china_delight:big_stove"
+  },
+  "show_notification": true
+}

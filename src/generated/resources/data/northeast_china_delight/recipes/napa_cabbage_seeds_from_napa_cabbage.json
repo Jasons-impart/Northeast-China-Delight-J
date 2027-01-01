@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "forge:crops/napa_cabbage"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "item": "northeast_china_delight:napa_cabbage_seeds"
+  }
+}

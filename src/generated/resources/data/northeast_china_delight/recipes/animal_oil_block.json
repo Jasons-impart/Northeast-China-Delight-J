@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "northeast_china_delight:animal_oil"
+    },
+    {
+      "item": "northeast_china_delight:animal_oil"
+    },
+    {
+      "item": "northeast_china_delight:animal_oil"
+    },
+    {
+      "item": "northeast_china_delight:animal_oil"
+    }
+  ],
+  "result": {
+    "item": "northeast_china_delight:animal_oil_block"
+  }
+}

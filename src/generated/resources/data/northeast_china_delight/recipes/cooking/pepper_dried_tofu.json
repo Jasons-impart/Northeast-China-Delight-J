@@ -1,0 +1,28 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "item": "minecraft:bowl"
+  },
+  "cookingtime": 220,
+  "experience": 0.75,
+  "ingredients": [
+    {
+      "tag": "forge:crops/green_pepper"
+    },
+    {
+      "tag": "forge:foods/dried_tofu"
+    },
+    {
+      "tag": "forge:foods/dried_tofu"
+    },
+    {
+      "tag": "forge:foods/starch"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:pepper_dried_tofu"
+  }
+}

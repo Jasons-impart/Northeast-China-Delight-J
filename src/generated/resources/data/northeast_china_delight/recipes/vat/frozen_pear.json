@@ -1,0 +1,13 @@
+{
+  "type": "northeast_china_delight:vat",
+  "ferment_time": 600,
+  "ingredients": [
+    {
+      "tag": "forge:fruits/pear"
+    }
+  ],
+  "result_item": {
+    "item": "northeast_china_delight:frozen_pear"
+  },
+  "seal": "stone"
+}

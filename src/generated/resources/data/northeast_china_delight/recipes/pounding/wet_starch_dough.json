@@ -1,0 +1,15 @@
+{
+  "type": "northeast_china_delight:pounding",
+  "hits": 3,
+  "ingredient": {
+    "tag": "forge:crops/sweet_potato"
+  },
+  "input_fluid": {
+    "amount": 1000,
+    "tag": "minecraft:water"
+  },
+  "result_item": {
+    "count": 2,
+    "item": "northeast_china_delight:wet_starch_dough"
+  }
+}

@@ -17,9 +17,13 @@
                     },
                     "C": {
                         "tag": "forge:plates/iron"
+                    },
+                    "L": {
+                        "item": "northeast_china_delight:big_pot_lid"
                     }
                 },
                 "pattern": [
+                    " L ",
                     "C C",
                     "CAC"
                 ],

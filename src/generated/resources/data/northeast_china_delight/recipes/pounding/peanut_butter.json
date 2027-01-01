@@ -1,0 +1,11 @@
+{
+  "type": "northeast_china_delight:pounding",
+  "hits": 3,
+  "ingredient": {
+    "item": "northeast_china_delight:roasted_peanuts"
+  },
+  "result_fluid": {
+    "amount": 50,
+    "fluid": "northeast_china_delight:peanut_butter"
+  }
+}

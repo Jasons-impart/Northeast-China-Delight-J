@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "northeast_china_delight:shrimp_paste_jar"
+    },
+    {
+      "item": "northeast_china_delight:shrimp_paste_jar"
+    },
+    {
+      "item": "northeast_china_delight:shrimp_paste_jar"
+    },
+    {
+      "item": "northeast_china_delight:shrimp_paste_jar"
+    },
+    {
+      "item": "northeast_china_delight:shrimp_paste_jar"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "item": "northeast_china_delight:shrimp_paste"
+  }
+}

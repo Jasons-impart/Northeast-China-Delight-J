@@ -1,5 +1,5 @@
 {
-    "parent": "northeast_china_delight:place_dish",
+    "parent": "northeast_china_delight:root",
     "display": {
         "icon": {
             "item": "northeast_china_delight:new_style_crispy_pork"

@@ -1,0 +1,25 @@
+{
+  "type": "northeast_china_delight:grill",
+  "base": {
+    "item": "northeast_china_delight:chicken_frame"
+  },
+  "cook_time": 400,
+  "ordered": false,
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:grilled_chicken_frame"
+  },
+  "seasonings": [
+    [
+      {
+        "tag": "forge:foods/seasonings/chili_oil"
+      },
+      {
+        "item": "northeast_china_delight:chili_oil_jar"
+      }
+    ],
+    {
+      "tag": "forge:sugar"
+    }
+  ]
+}

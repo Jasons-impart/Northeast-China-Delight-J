@@ -1,0 +1,34 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "item": "northeast_china_delight:brass_bowl"
+  },
+  "cookingtime": 260,
+  "experience": 1.2,
+  "ingredients": [
+    {
+      "item": "northeast_china_delight:buckwheat_noodles"
+    },
+    {
+      "tag": "forge:foods/seasonings/vinegar"
+    },
+    {
+      "tag": "forge:foods/kimchi"
+    },
+    {
+      "item": "farmersdelight:cooked_chicken_cuts"
+    },
+    {
+      "tag": "forge:sugar"
+    },
+    {
+      "tag": "forge:eggs"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:buckwheat_cold_noodles"
+  }
+}

@@ -2,7 +2,7 @@
     "parent": "northeast_china_delight:root",
     "display": {
         "icon": {
-            "item": "northeast_china_delight:grill_rack"
+            "item": "northeast_china_delight:grill_stove"
         },
         "title": {
             "translate": "advancements.northeast_china_delight.grill.title"
@@ -21,7 +21,7 @@
                 "items": [
                     {
                         "items": [
-                            "northeast_china_delight:grill_rack"
+                            "northeast_china_delight:grill_stove"
                         ]
                     }
                 ]

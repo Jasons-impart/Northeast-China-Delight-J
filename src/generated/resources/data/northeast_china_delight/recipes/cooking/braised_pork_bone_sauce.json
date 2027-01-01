@@ -1,0 +1,18 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 300,
+  "experience": 1.3,
+  "ingredients": [
+    {
+      "tag": "forge:foods/seasonings/soy_sauce"
+    },
+    {
+      "item": "northeast_china_delight:pork_ribs"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:braised_pork_bone_sauce"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "northeast_china_delight:vat",
+  "ferment_time": 1200,
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "minecraft:bread"
+    }
+  ],
+  "input_fluid": {
+    "amount": 3000,
+    "fluid": "minecraft:water"
+  },
+  "result_fluid": {
+    "amount": 1500,
+    "fluid": "northeast_china_delight:kvass"
+  },
+  "seal": "cloth"
+}

@@ -14,7 +14,8 @@
                     "count": 1,
                     "item": "minecraft:bowl"
                 },
-                "experience": 1.0,
+                "cookingtime": 300,
+                "experience": 1.5,
                 "ingredients": [
                     {
                         "item": "fruitsdelight:orange_juice"
