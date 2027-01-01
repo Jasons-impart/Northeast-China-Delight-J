@@ -97,17 +97,7 @@ public final class StationRecipeGameTests {
 
     private static void craft(GameTestHelper h, Item single, Item five,
             Item result, int count, Item remainder, int returned) {
-        var menu = new AbstractContainerMenu(null, 0) {
-            @Override
-            public ItemStack quickMoveStack(Player player, int slot) {
-                return ItemStack.EMPTY;
-            }
-
-            @Override
-            public boolean stillValid(Player player) {
-                return true;
-            }
-        };
+        var menu = new DummyMenu();
         var grid = new TransientCraftingContainer(menu, 3, 3);
         grid.setItem(0, new ItemStack(single));
         for (int i = 1; i <= 5; i++) {
@@ -150,6 +140,22 @@ public final class StationRecipeGameTests {
                 buf.release();
                 copy.release();
             }
+        }
+    }
+
+    private static final class DummyMenu extends AbstractContainerMenu {
+        private DummyMenu() {
+            super(null, 0);
+        }
+
+        @Override
+        public ItemStack quickMoveStack(Player player, int slot) {
+            return ItemStack.EMPTY;
+        }
+
+        @Override
+        public boolean stillValid(Player player) {
+            return true;
         }
     }
 }
