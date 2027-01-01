@@ -1,246 +1,362 @@
 package com.gunmu.northeast_china_delight.client;
 
-import com.gunmu.northeast_china_delight.block.BigPotBlockEntity;
-import com.gunmu.northeast_china_delight.block.BigStoveBlock;
+import com.gunmu.northeast_china_delight.NortheastChinaDelight;
+import com.gunmu.northeast_china_delight.common.block.base.AbstractQuadBlock;
+import com.gunmu.northeast_china_delight.common.block.station.BigStoveBlock;
+import com.gunmu.northeast_china_delight.common.blockentity.BigPotBlockEntity;
+import com.gunmu.northeast_china_delight.common.registry.ModItems;
+import com.gunmu.northeast_china_delight.common.util.DdIds;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.client.resources.model.ModelManager;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluid;
+import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.minecraftforge.client.model.data.ModelData;
+import net.minecraftforge.fluids.FluidStack;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
- * 绘制大铁锅内容物。盖着锅盖时仍继续绘制，避免揭盖瞬间内容物闪烁；所有内容物都不超过锅盖底面。
- *
- * <ul>
- *   <li>没煮好：液面（流体颜色，倒进去的调料按份数往调料的颜色染）+ 放进去的食材，按 {@link BigPotVisuals} 的六个格子摆；</li>
- *   <li>煮好了：成品在锅里的模型（{@code block/big_pot/dish/<成品>}，一锅汤铺满锅，菜泡在汤里）；没有就把成品物品平放在锅里。</li>
- * </ul>
- *
- * <p>方块实体在灶西北那一格（朝北时）上，画的时候先挪到整口灶的西北角，再按朝向绕锅心转（和方块状态里模型的 y 转法一样）。
- * 画得出这一格，渲染范围见 {@link BigPotBlockEntity#renderBounds}。</p>
+ * 大铁锅内容物渲染器：
+ * - 10 种盛宴在展示槽时独占整锅渲染 3D 内馅模型；
+ * - 非盛宴按「展示槽成品 → 输入槽原料 → 输出槽成品」互斥渲染，原料松散分布于锅底并在有流体时半沉浮于水面上下。
  */
-public class BigPotRenderer implements BlockEntityRenderer<BigPotBlockEntity> {
+final class BigPotRenderer implements BlockEntityRenderer<BigPotBlockEntity> {
+    private static final float INNER_BOTTOM_Y = 10.1F / 16.0F;
+    private static final float MAX_FLUID_Y = 16.0F / 16.0F;
+    private static final float FLUID_HALF_SIZE = 0.625F;
 
-    public BigPotRenderer(BlockEntityRendererProvider.Context context) {
+    private static final float FEAST_SURFACE_Y = 14.8F / 16.0F;
+    private static final float FEAST_MODEL_SURFACE_Y = 8.78F / 16.0F;
+    private static final float FEAST_SCALE_XZ = 1.99F;
+    private static final float FEAST_SCALE_Y = 1.15F;
+
+    private static final float INPUT_SCALE = 0.31F;
+    private static final float PRODUCT_SCALE = 0.40F;
+    private static final float POT_SAFE_RADIUS = 0.44F;
+
+    private static final ResourceLocation MODEL_SAUERKRAUT_BONE_STEW = feastModel("sauerkraut_bone_stew_4");
+    private static final ResourceLocation MODEL_GROUND_POT_CHICKEN = feastModel("ground_pot_chicken_4");
+    private static final ResourceLocation MODEL_GROUND_POT_RIBS = feastModel("ground_pot_ribs_4");
+    private static final ResourceLocation MODEL_SLAUGHTER_FEAST = feastModel("slaughter_feast_4");
+    private static final ResourceLocation MODEL_PORK_VERMICELLI_STEW = feastModel("pork_vermicelli_stew_4");
+    private static final ResourceLocation MODEL_HARVEST_STEW = feastModel("harvest_stew_4");
+    private static final ResourceLocation MODEL_DEMOLI_FISH_STEW = feastModel("demoli_fish_stew_4");
+    private static final ResourceLocation MODEL_SAUERKRAUT_SEAFOOD_STEW = feastModel("sauerkraut_seafood_stew_4");
+    private static final ResourceLocation MODEL_CHICKEN_MUSHROOM_STEW = feastModel("chicken_mushroom_stew_4");
+    private static final ResourceLocation MODEL_STEAMED_RICE = feastModel("steamed_rice_4");
+
+    private static final ResourceLocation BIG_POT_SAUERKRAUT_BONE_STEW = bigPotFeastModel("sauerkraut_bone_stew");
+    private static final ResourceLocation BIG_POT_GROUND_POT_CHICKEN = bigPotFeastModel("ground_pot_chicken");
+    private static final ResourceLocation BIG_POT_GROUND_POT_RIBS = bigPotFeastModel("ground_pot_ribs");
+    private static final ResourceLocation BIG_POT_SLAUGHTER_FEAST = bigPotFeastModel("slaughter_feast");
+    private static final ResourceLocation BIG_POT_PORK_VERMICELLI_STEW = bigPotFeastModel("pork_vermicelli_stew");
+    private static final ResourceLocation BIG_POT_HARVEST_STEW = bigPotFeastModel("harvest_stew");
+    private static final ResourceLocation BIG_POT_DEMOLI_FISH_STEW = bigPotFeastModel("demoli_fish_stew");
+    private static final ResourceLocation BIG_POT_SAUERKRAUT_SEAFOOD_STEW = bigPotFeastModel("sauerkraut_seafood_stew");
+    private static final ResourceLocation BIG_POT_CHICKEN_MUSHROOM_STEW = bigPotFeastModel("chicken_mushroom_stew");
+    private static final ResourceLocation BIG_POT_STEAMED_RICE = bigPotFeastModel("steamed_rice");
+
+    private static final List<ResourceLocation> FEAST_MODELS = List.of(
+            MODEL_SAUERKRAUT_BONE_STEW,
+            MODEL_GROUND_POT_CHICKEN,
+            MODEL_GROUND_POT_RIBS,
+            MODEL_SLAUGHTER_FEAST,
+            MODEL_PORK_VERMICELLI_STEW,
+            MODEL_HARVEST_STEW,
+            MODEL_DEMOLI_FISH_STEW,
+            MODEL_SAUERKRAUT_SEAFOOD_STEW,
+            MODEL_CHICKEN_MUSHROOM_STEW,
+            MODEL_STEAMED_RICE,
+            BIG_POT_SAUERKRAUT_BONE_STEW,
+            BIG_POT_GROUND_POT_CHICKEN,
+            BIG_POT_GROUND_POT_RIBS,
+            BIG_POT_SLAUGHTER_FEAST,
+            BIG_POT_PORK_VERMICELLI_STEW,
+            BIG_POT_HARVEST_STEW,
+            BIG_POT_DEMOLI_FISH_STEW,
+            BIG_POT_SAUERKRAUT_SEAFOOD_STEW,
+            BIG_POT_CHICKEN_MUSHROOM_STEW,
+            BIG_POT_STEAMED_RICE
+    );
+
+    // 锅底松散非对称 6 槽分布（半径 0.16..0.46，打破花环感）：(x, z, yaw, pitch, phase)
+    private static final float[][] INPUT_LAYOUT = {
+            {-0.16F, -0.09F,  28.0F, 86.0F, 0.0F },
+            { 0.34F, -0.26F, 141.0F, 84.5F, 1.3F },
+            {-0.39F,  0.19F, 249.0F, 87.5F, 2.4F },
+            { 0.15F,  0.29F,  77.0F, 83.5F, 3.7F },
+            {-0.06F, -0.43F, 198.0F, 85.0F, 4.6F },
+            { 0.41F,  0.08F, 319.0F, 86.5F, 5.8F }
+    };
+
+    // 非盛宴成品居中微错落分布（最多 3 份）：(x, z, yaw, pitch, phase)
+    private static final float[][] PRODUCT_LAYOUT = {
+            {  0.00F,  0.00F,  22.0F, 85.0F, 0.4F },
+            {  0.14F, -0.08F, 143.0F, 83.5F, 2.1F },
+            { -0.12F,  0.10F, 267.0F, 86.5F, 3.8F }
+    };
+
+    private record FeastModelPair(ResourceLocation bigPotModel, ResourceLocation basinFallback) {
+    }
+
+    @Nullable
+    private static Map<Item, FeastModelPair> feastModelMap;
+
+    private final ItemRenderer itemRenderer;
+    private final BlockRenderDispatcher blockRenderer;
+
+    BigPotRenderer(BlockEntityRendererProvider.Context context) {
+        this.itemRenderer = context.getItemRenderer();
+        this.blockRenderer = context.getBlockRenderDispatcher();
+    }
+
+    static List<ResourceLocation> feastModels() {
+        return FEAST_MODELS;
     }
 
     @Override
-    public void render(BigPotBlockEntity pot, float partialTick, PoseStack pose, MultiBufferSource buffer,
-                       int packedLight, int packedOverlay) {
-        Level level = pot.getLevel();
+    public void render(@NotNull BigPotBlockEntity pot, float partialTick, @NotNull PoseStack pose,
+            @NotNull MultiBufferSource buffers, int light, int overlay) {
+        if (pot.getLevel() == null) {
+            return;
+        }
         BlockState state = pot.getBlockState();
-        if (level == null || !(state.getBlock() instanceof BigStoveBlock)
-                || state.getValue(BigStoveBlock.POT) == BigStoveBlock.Pot.NONE || pot.isEmpty()) {
+        if (state.getValue(BigStoveBlock.POT) != BigStoveBlock.Pot.POT) {
             return;
         }
-        BlockPos pos = pot.getBlockPos();
-        BlockPos origin = BigStoveBlock.origin(pos, state);
-        int light = LevelRenderer.getLightColor(level, origin.offset(1, 1, 1));
-
+        var se = AbstractQuadBlock.Part.SE.getOffset(state.getValue(AbstractQuadBlock.FACING));
         pose.pushPose();
-        pose.translate(origin.getX() - pos.getX(), origin.getY() - pos.getY(), origin.getZ() - pos.getZ());
-        // 朝向：和方块状态一样（north 0、east 90、south 180、west 270，顺时针），绕锅心转
-        pose.translate(1.0F, 0.0F, 1.0F);
-        pose.mulPose(Axis.YP.rotationDegrees(-modelYRot(state)));
-        pose.translate(-1.0F, 0.0F, -1.0F);
+        pose.translate(0.5 + se.getX() * 0.5, 0.0, 0.5 + se.getZ() * 0.5);
 
-        if (pot.hasResult()) {
-            renderDish(pose, buffer, state, pot.result(), light, packedOverlay, level);
-        } else {
-            List<ItemStack> ingredients = new ArrayList<>();
-            int spread = 0;
-            for (ItemStack stack : pot.contents()) {
-                if (BigPotVisuals.isSpread(stack)) {
-                    spread += stack.getCount();
-                } else if (!BigPotVisuals.isSeasoning(stack)) {
-                    ingredients.add(stack);
-                }
-            }
-            if (spread > 0) {
-                renderSpread(pose, buffer, BigPotVisuals.spreadY(spread), light, packedOverlay);
-            }
-            renderIngredients(pose, buffer, state, ingredients, pot.liquidMb() <= 0, light, packedOverlay, level);
-            if (pot.liquidMb() > 0) {
-                renderLiquid(pose, buffer, pot.liquid(), BigPotVisuals.liquidY(pot.liquidMb()),
-                        BigPotVisuals.liquidColor(pot.liquid(), pot.contents()), light, packedOverlay);
+        ItemStack meal = pot.getDisplayItem(BigPotBlockEntity.MEAL_DISPLAY_SLOT);
+        if (!meal.isEmpty()) {
+            FeastModelPair pair = getFeastModel(meal.getItem());
+            if (pair != null && renderFeastModel(pair, state, pose, buffers, light, overlay)) {
+                pose.popPose();
+                return;
             }
         }
-        pose.popPose();
-    }
 
-    private static float modelYRot(BlockState state) {
-        return switch (state.getValue(BigStoveBlock.FACING)) {
-            case EAST -> 90.0F;
-            case SOUTH -> 180.0F;
-            case WEST -> 270.0F;
-            default -> 0.0F;
-        };
-    }
-
-    private static void renderDish(PoseStack pose, MultiBufferSource buffer, BlockState state, ItemStack result,
-                                   int light, int overlay, Level level) {
-        BakedModel model = BigPotVisuals.dishModel(result);
-        if (model != null) {
-            renderModel(pose, buffer, state, model, light, overlay);
-            return;
+        FluidStack fluid = pot.getFluid();
+        float fluidY = INNER_BOTTOM_Y;
+        boolean floating = !fluid.isEmpty();
+        if (floating) {
+            float ratio = Mth.clamp(fluid.getAmount() / (float) BigPotBlockEntity.TANK_CAPACITY, 0.0F, 1.0F);
+            fluidY = Mth.lerp(ratio, INNER_BOTTOM_Y, MAX_FLUID_Y);
         }
-        // 数据包加的菜没有锅里的模型：把成品平放在水面那么高
-        pose.pushPose();
-        pose.translate(1.0F, BigPotVisuals.liquidY(1000) / 16.0F + 0.02F, 1.0F);
-        pose.mulPose(Axis.XP.rotationDegrees(90.0F));
-        pose.scale(0.9F, 0.9F, 0.9F);
-        Minecraft.getInstance().getItemRenderer().renderStatic(result, ItemDisplayContext.FIXED, light, overlay,
-                pose, buffer, level, 0);
-        pose.popPose();
-    }
 
-    /** dry = 锅里没水：食材沉到锅底（{@link BigPotVisuals#slot}），有水时浮在水里 */
-    private static void renderIngredients(PoseStack pose, MultiBufferSource buffer, BlockState state,
-                                          List<ItemStack> ingredients, boolean dry, int light, int overlay, Level level) {
-        List<ItemStack> pieces = BigPotVisuals.pieces(ingredients);
-        for (int i = 0; i < pieces.size(); i++) {
-            ItemStack stack = pieces.get(i);
-            BakedModel model = BigPotVisuals.ingredientModel(stack);
-            float[] at = BigPotVisuals.slot(i, dry);
-            pose.pushPose();
-            pose.translate(at[0] / 16.0F, at[1] / 16.0F, at[2] / 16.0F);
-            pose.mulPose(Axis.YP.rotationDegrees(at[3]));
-            if (model != null) {
-                pose.translate(-0.5F, 0.0F, -0.5F);
-                renderModel(pose, buffer, state, model, light, overlay);
-            } else {
-                // 没有专门模型的食材（别的模组的）：平躺的物品，0.375 格宽，和圆柱差不多大
-                pose.translate(0.0F, 0.03F, 0.0F);
-                pose.mulPose(Axis.XP.rotationDegrees(90.0F));
-                pose.scale(0.375F, 0.375F, 0.375F);
-                Minecraft.getInstance().getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED, light,
-                        overlay, pose, noCullItemBuffer(buffer), level, i);
-            }
-            pose.popPose();
-        }
-        flushNoCullItems(buffer);
-    }
+        // 先渲染不透明/半沉入水中的物品，再渲染半透明水面，确保半浸入水下的部分有正确水色遮罩
+        float baseY = floating
+                ? Math.max(INNER_BOTTOM_Y + 0.010F, fluidY - 0.008F)
+                : INNER_BOTTOM_Y + 0.008F;
+        float animTime = floating ? (pot.getLevel().getGameTime() + partialTick) : 0.0F;
 
-    /**
-     * 物品模型是单面的；只把普通物品面片换成不剔除背面，几何仍由原版 ItemRenderer 生成。
-     * 附魔光效等其它通道必须保留原缓冲：ItemRenderer 会把两个不同的 RenderType 合到一个缓冲，
-     * 若这里把它们映射成同一个类型，会触发 Duplicate delegates。
-     */
-    private static MultiBufferSource noCullItemBuffer(MultiBufferSource buffer) {
-        RenderType cutout = RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS);
-        RenderType translucent = RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS);
-        return renderType -> {
-            if (renderType == Sheets.cutoutBlockSheet()) {
-                return buffer.getBuffer(cutout);
-            }
-            if (renderType == Sheets.translucentItemSheet()
-                    || renderType == Sheets.translucentCullBlockSheet()) {
-                return buffer.getBuffer(translucent);
-            }
-            return buffer.getBuffer(renderType);
-        };
-    }
-
-    // 1.20.1 的方块实体阶段只结算固定的几种 RenderType；无剔除物品缓冲是新类型，
-    // 不主动结算就会整批留在 BufferSource 里，表现为无模型食材完全不显示。
-    private static void flushNoCullItems(MultiBufferSource buffer) {
-        if (buffer instanceof MultiBufferSource.BufferSource buffers) {
-            buffers.endBatch(RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS));
-            buffers.endBatch(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS));
-        }
-    }
-
-    /** 用实体式的方块图集缓冲画（按面的法线分明暗，同大缸里的展示模型） */
-    private static void renderModel(PoseStack pose, MultiBufferSource buffer, BlockState state, BakedModel model,
-                                    int light, int overlay) {
-        Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(
-                pose.last(), buffer.getBuffer(Sheets.cutoutBlockSheet()), state, model, 1.0F, 1.0F, 1.0F,
-                light, overlay);
-    }
-
-    /**
-     * 生米在锅底均匀铺一层：只画顶面（侧面贴着锅壁、看不见），按那个高度锅的内半径一行行铺满，
-     * 贴图每 16 像素一块（跨两格的行在 x 16 那里断开，各取各那格里的 uv）
-     */
-    private static void renderSpread(PoseStack pose, MultiBufferSource buffer, float yPx, int light, int overlay) {
-        TextureAtlasSprite sprite = Minecraft.getInstance()
-                .getTextureAtlas(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS).apply(BigPotVisuals.RAW_RICE);
-        VertexConsumer consumer = buffer.getBuffer(Sheets.cutoutBlockSheet());
-        float y = yPx / 16.0F;
-        for (int[] row : BigPotVisuals.surfaceRows(yPx - 0.01F)) {
-            int z = row[0];
-            float v0 = sprite.getV0() + (sprite.getV1() - sprite.getV0()) * (z % 16) / 16.0F;
-            float v1 = sprite.getV0() + (sprite.getV1() - sprite.getV0()) * (z % 16 + 1) / 16.0F;
-            for (int[] seg : new int[][]{{row[1], Math.min(row[2], 16)}, {Math.max(row[1], 16), row[2]}}) {
-                if (seg[1] <= seg[0]) {
+        if (!meal.isEmpty()) {
+            renderLooseProduct(pot, meal, pose, buffers, light, overlay, baseY, floating, animTime);
+        } else if (hasAnyInput(pot)) {
+            for (int i = 0; i < BigPotBlockEntity.INPUT_COUNT; i++) {
+                ItemStack input = pot.getDisplayItem(i);
+                if (input.isEmpty()) {
                     continue;
                 }
-                float u0 = sprite.getU0() + (sprite.getU1() - sprite.getU0()) * (seg[0] % 16) / 16.0F;
-                float u1 = sprite.getU0() + (sprite.getU1() - sprite.getU0()) * ((seg[1] - 1) % 16 + 1) / 16.0F;
-                float x0 = seg[0] / 16.0F;
-                float x1 = seg[1] / 16.0F;
-                VatRenderer.quad(consumer, pose.last(), light, overlay, 1.0F, 1.0F, 1.0F, 1.0F,
-                        x0, y, z / 16.0F, u0, v0,
-                        x0, y, (z + 1) / 16.0F, u0, v1,
-                        x1, y, (z + 1) / 16.0F, u1, v1,
-                        x1, y, z / 16.0F, u1, v0,
-                        0, 1, 0);
+                float[] slot = INPUT_LAYOUT[i];
+                float p = slot[4];
+                float driftX = floating ? (Mth.sin(animTime * 0.023F + p * 1.7F) * 0.055F
+                        + Mth.cos(animTime * 0.037F + p * 0.9F) * 0.030F) : 0.0F;
+                float driftZ = floating ? (Mth.cos(animTime * 0.029F + p * 1.3F) * 0.055F
+                        + Mth.sin(animTime * 0.019F + p * 2.1F) * 0.030F) : 0.0F;
+                float x = Mth.clamp(slot[0] + driftX, -POT_SAFE_RADIUS, POT_SAFE_RADIUS);
+                float z = Mth.clamp(slot[1] + driftZ, -POT_SAFE_RADIUS, POT_SAFE_RADIUS);
+                float dir = (i % 2 == 0) ? 1.0F : -1.0F;
+                float yaw = slot[2] + (floating ? (Mth.sin(animTime * 0.021F + p) * 20.0F
+                        + animTime * 0.18F * dir) : 0.0F);
+                float bob = floating ? Mth.sin(animTime * 0.075F + p) * 0.022F : 0.0F;
+                float sway = floating ? Mth.cos(animTime * 0.055F + p * 1.2F) * 3.5F : 0.0F;
+                float y = Math.max(INNER_BOTTOM_Y + 0.008F, baseY + i * 0.006F + bob);
+                renderNaturalItem(pot, input, pose, buffers, light, overlay,
+                        x, y, z, yaw, slot[3] + sway, INPUT_SCALE);
+            }
+        } else {
+            ItemStack output = pot.getDisplayItem(BigPotBlockEntity.OUTPUT_SLOT);
+            if (!output.isEmpty() && getFeastModel(output.getItem()) == null) {
+                renderLooseProduct(pot, output, pose, buffers, light, overlay, baseY, floating, animTime);
             }
         }
+
+        if (floating) {
+            renderFluidSurface(fluid, fluidY, pose.last(), buffers, light);
+        }
+
+        pose.popPose();
     }
 
-    /** 液面：按锅里这一圈的内半径一行一行铺满（{@link BigPotVisuals#surfaceRows}），半透明 */
-    public static void renderLiquid(PoseStack pose, MultiBufferSource buffer, Fluid fluid, float yPx, int argb,
-                             int light, int overlay) {
-        TextureAtlasSprite sprite = VatRenderer.fluidSprite(fluid);
-        if (sprite == null) {
+    private boolean hasAnyInput(BigPotBlockEntity pot) {
+        for (int i = 0; i < BigPotBlockEntity.INPUT_COUNT; i++) {
+            if (!pot.getDisplayItem(i).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void renderLooseProduct(BigPotBlockEntity pot, ItemStack product, PoseStack pose,
+            MultiBufferSource buffers, int light, int overlay,
+            float baseY, boolean floating, float animTime) {
+        int visualCount = Math.min(3, product.getCount());
+        for (int i = 0; i < visualCount; i++) {
+            float[] lay = PRODUCT_LAYOUT[i];
+            float p = lay[4];
+            float driftX = floating ? (Mth.sin(animTime * 0.021F + p * 1.5F) * 0.032F
+                    + Mth.cos(animTime * 0.033F + p * 0.8F) * 0.018F) : 0.0F;
+            float driftZ = floating ? (Mth.cos(animTime * 0.027F + p * 1.2F) * 0.032F
+                    + Mth.sin(animTime * 0.017F + p * 1.9F) * 0.018F) : 0.0F;
+            float x = Mth.clamp((visualCount == 1 ? 0.0F : lay[0]) + driftX, -POT_SAFE_RADIUS, POT_SAFE_RADIUS);
+            float z = Mth.clamp((visualCount == 1 ? 0.0F : lay[1]) + driftZ, -POT_SAFE_RADIUS, POT_SAFE_RADIUS);
+            float dir = (i % 2 == 0) ? 1.0F : -1.0F;
+            float yaw = lay[2] + (floating ? (Mth.sin(animTime * 0.019F + p) * 18.0F
+                    + animTime * 0.14F * dir) : 0.0F);
+            float bob = floating ? Mth.sin(animTime * 0.075F + p) * 0.022F : 0.0F;
+            float sway = floating ? Mth.cos(animTime * 0.055F + p * 1.2F) * 3.5F : 0.0F;
+            float y = Math.max(INNER_BOTTOM_Y + 0.008F, baseY + i * 0.014F + bob);
+            renderNaturalItem(pot, product, pose, buffers, light, overlay,
+                    x, y, z, yaw, lay[3] + sway, PRODUCT_SCALE);
+        }
+    }
+
+    private boolean renderFeastModel(FeastModelPair pair, BlockState state, PoseStack pose,
+            MultiBufferSource buffers, int light, int overlay) {
+        ModelManager modelManager = Minecraft.getInstance().getModelManager();
+        BakedModel dedicated = modelManager.getModel(pair.bigPotModel());
+        boolean useDedicated = dedicated != modelManager.getMissingModel();
+        BakedModel model = useDedicated ? dedicated : modelManager.getModel(pair.basinFallback());
+        if (model == modelManager.getMissingModel()) {
+            return false;
+        }
+        pose.pushPose();
+        pose.mulPose(Axis.YP.rotationDegrees(-state.getValue(AbstractQuadBlock.FACING).toYRot()));
+        if (useDedicated) {
+            // 大铁锅专属模型为 20×20 内腔 1:1 像素密度，中心在 (8, 0, 8)
+            pose.translate(-0.5F, 0.0F, -0.5F);
+        } else {
+            pose.translate(0.0F, FEAST_SURFACE_Y, 0.0F);
+            pose.scale(FEAST_SCALE_XZ, FEAST_SCALE_Y, FEAST_SCALE_XZ);
+            pose.translate(-0.5F, -FEAST_MODEL_SURFACE_Y, -0.5F);
+        }
+        this.blockRenderer.getModelRenderer().renderModel(
+                pose.last(),
+                buffers.getBuffer(RenderType.cutout()),
+                null,
+                model,
+                1.0F, 1.0F, 1.0F,
+                light,
+                overlay,
+                ModelData.EMPTY,
+                RenderType.cutout());
+        pose.popPose();
+        return true;
+    }
+
+    private void renderFluidSurface(FluidStack fluid, float y, PoseStack.Pose pose,
+            MultiBufferSource buffers, int light) {
+        var ext = IClientFluidTypeExtensions.of(fluid.getFluid());
+        var texture = ext.getStillTexture(fluid);
+        if (texture == null) {
             return;
         }
-        float red = ((argb >> 16) & 0xFF) / 255.0F;
-        float green = ((argb >> 8) & 0xFF) / 255.0F;
-        float blue = (argb & 0xFF) / 255.0F;
-        float alpha = ((argb >>> 24) & 0xFF) / 255.0F;
-        // 使用实体半透明的固定缓冲，保证水面在食材之后绘制，水下内容不会被深度测试遮掉。
-        VertexConsumer consumer = buffer.getBuffer(Sheets.translucentCullBlockSheet());
-        float y = yPx / 16.0F;
-        for (int[] row : BigPotVisuals.surfaceRows(yPx)) {
-            float z0 = row[0] / 16.0F;
-            float z1 = (row[0] + 1) / 16.0F;
-            float x0 = row[1] / 16.0F;
-            float x1 = row[2] / 16.0F;
-            VatRenderer.quad(consumer, pose.last(), light, overlay, red, green, blue, alpha,
-                    x0, y, z0, u(sprite, x0), v(sprite, z0),
-                    x0, y, z1, u(sprite, x0), v(sprite, z1),
-                    x1, y, z1, u(sprite, x1), v(sprite, z1),
-                    x1, y, z0, u(sprite, x1), v(sprite, z0),
-                    0, 1, 0);
+        var atlas = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS);
+        var sprite = atlas.apply(texture);
+        int color = ext.getTintColor(fluid);
+        if (sprite.contents().name().equals(MissingTextureAtlasSprite.getLocation())) {
+            sprite = atlas.apply(new ResourceLocation("minecraft", "block/water_still"));
+            color = 0xFF86A4CD;
         }
+        int r = (color >>> 16) & 255;
+        int g = (color >>> 8) & 255;
+        int b = color & 255;
+        int a = ((color >>> 24) & 255) == 0 ? 225 : (color >>> 24) & 255;
+        VertexConsumer vertices = buffers.getBuffer(RenderType.translucent());
+        vertex(vertices, pose, -FLUID_HALF_SIZE, y, -FLUID_HALF_SIZE, sprite.getU0(), sprite.getV0(), light, r, g, b, a);
+        vertex(vertices, pose, -FLUID_HALF_SIZE, y, FLUID_HALF_SIZE, sprite.getU0(), sprite.getV1(), light, r, g, b, a);
+        vertex(vertices, pose, FLUID_HALF_SIZE, y, FLUID_HALF_SIZE, sprite.getU1(), sprite.getV1(), light, r, g, b, a);
+        vertex(vertices, pose, FLUID_HALF_SIZE, y, -FLUID_HALF_SIZE, sprite.getU1(), sprite.getV0(), light, r, g, b, a);
     }
 
-    /** 贴图铺满两格宽的灶面（不用 getU：1.20.1 和 1.21.1 的参数单位不一样） */
-    private static float u(TextureAtlasSprite sprite, float blocks) {
-        return sprite.getU0() + (sprite.getU1() - sprite.getU0()) * blocks / 2.0F;
+    private static void vertex(VertexConsumer consumer, PoseStack.Pose pose, float x, float y, float z,
+            float u, float v, int light, int r, int g, int b, int a) {
+        consumer.vertex(pose.pose(), x, y, z)
+                .color(r, g, b, a)
+                .uv(u, v)
+                .uv2(light)
+                .normal(pose.normal(), 0, 1, 0)
+                .endVertex();
     }
 
-    private static float v(TextureAtlasSprite sprite, float blocks) {
-        return sprite.getV0() + (sprite.getV1() - sprite.getV0()) * blocks / 2.0F;
+    private void renderNaturalItem(BigPotBlockEntity pot, ItemStack stack, PoseStack pose, MultiBufferSource buffers,
+            int light, int overlay, float x, float y, float z, float yaw, float pitch, float scale) {
+        pose.pushPose();
+        pose.translate(x, y, z);
+        pose.mulPose(Axis.YP.rotationDegrees(yaw));
+        pose.mulPose(Axis.XP.rotationDegrees(pitch));
+        pose.scale(scale, scale, scale);
+        this.itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, light, overlay, pose, buffers, pot.getLevel(), 0);
+        pose.popPose();
     }
 
+    private static ResourceLocation feastModel(String name) {
+        return DdIds.of(NortheastChinaDelight.MODID, "block/feast/" + name);
+    }
+
+    private static ResourceLocation bigPotFeastModel(String name) {
+        return DdIds.of(NortheastChinaDelight.MODID, "block/big_pot_feast/" + name);
+    }
+
+    @Nullable
+    private static FeastModelPair getFeastModel(Item item) {
+        if (feastModelMap == null) {
+            Map<Item, FeastModelPair> map = new HashMap<>();
+            map.put(ModItems.SUAN_CAI_DUN_GU_TOU.get(),
+                    new FeastModelPair(BIG_POT_SAUERKRAUT_BONE_STEW, MODEL_SAUERKRAUT_BONE_STEW));
+            map.put(ModItems.DI_GUO_JI.get(),
+                    new FeastModelPair(BIG_POT_GROUND_POT_CHICKEN, MODEL_GROUND_POT_CHICKEN));
+            map.put(ModItems.DI_GUO_PAI_GU.get(),
+                    new FeastModelPair(BIG_POT_GROUND_POT_RIBS, MODEL_GROUND_POT_RIBS));
+            map.put(ModItems.SHA_ZHU_CAI.get(),
+                    new FeastModelPair(BIG_POT_SLAUGHTER_FEAST, MODEL_SLAUGHTER_FEAST));
+            map.put(ModItems.ZHU_ROU_DUN_FEN_TIAO.get(),
+                    new FeastModelPair(BIG_POT_PORK_VERMICELLI_STEW, MODEL_PORK_VERMICELLI_STEW));
+            map.put(ModItems.DA_FENG_SHOU.get(),
+                    new FeastModelPair(BIG_POT_HARVEST_STEW, MODEL_HARVEST_STEW));
+            map.put(ModItems.DE_MO_LI_DUN_YU.get(),
+                    new FeastModelPair(BIG_POT_DEMOLI_FISH_STEW, MODEL_DEMOLI_FISH_STEW));
+            map.put(ModItems.SUAN_CAI_HAI_XIAN_GUO.get(),
+                    new FeastModelPair(BIG_POT_SAUERKRAUT_SEAFOOD_STEW, MODEL_SAUERKRAUT_SEAFOOD_STEW));
+            map.put(ModItems.XIAO_JI_DUN_MO_GU.get(),
+                    new FeastModelPair(BIG_POT_CHICKEN_MUSHROOM_STEW, MODEL_CHICKEN_MUSHROOM_STEW));
+            map.put(ModItems.PEN_MI_FAN.get(),
+                    new FeastModelPair(BIG_POT_STEAMED_RICE, MODEL_STEAMED_RICE));
+            feastModelMap = map;
+        }
+        return feastModelMap.get(item);
+    }
 }
