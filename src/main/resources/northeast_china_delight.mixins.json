@@ -4,29 +4,10 @@
   "package": "com.gunmu.northeast_china_delight.mixin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "northeast_china_delight.refmap.json",
-  "mixins": [
-    "LoomBannerSlotMixin",
-    "LoomMenuMixin",
-    "CookingPotBlockEntityInvoker",
-    "CookingPotBlockEntityMixin",
-    "PowderSnowBlockMixin",
-    "RepairItemRecipeMixin",
-    "SideDishMerchantTradeMixin",
-    "VillagerOutfitDiscountMixin",
-    "LivingEntityLidSoundMixin",
-    "LivingEntityPillowSleepMixin",
-    "LivingEntityUseDurationMixin",
-    "PlayerQuiltSleepMixin",
-    "ServerPlayerPillowSleepMixin",
-    "ServerLevelPrecipitationMixin",
-    "MapItemSavedDataMixin"
-  ],
+  "mixins": [],
   "client": [
-    "HumanoidArmorLayerQuiltMixin",
-    "ItemInHandRendererEatMixin",
-    "LoomScreenMixin",
-    "SoundEngineMixin",
-    "MapRendererMixin"
+    "client.RecipeCollectionAccessor",
+    "client.RecipeBookComponentMixin"
   ],
   "injectors": {
     "defaultRequire": 1

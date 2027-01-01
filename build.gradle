@@ -14,6 +14,21 @@ repositories {
     maven { name = 'BlameJared'; url = 'https://maven.blamejared.com' }
     maven { name = 'CreateMod'; url = 'https://maven.createmod.net' }
     maven { name = 'Ithundxr'; url = 'https://maven.ithundxr.dev/mirror' }
+    maven {
+        name = 'Latvian'
+        url = 'https://maven.latvian.dev/releases'
+        content {
+            includeGroup 'dev.latvian.mods'
+            includeGroup 'dev.latvian.apps'
+        }
+    }
+    maven {
+        name = 'Architectury'
+        url = 'https://maven.architectury.dev/'
+        content {
+            includeGroup 'dev.architectury'
+        }
+    }
 }
 
 // 排除 neoforged 仓库中的 maven.modrinth 组，避免解析 Modrinth 依赖时超时
@@ -44,6 +59,7 @@ mixin {
 }
 
 legacyForge {
+    accessTransformers.from(file("src/main/resources/META-INF/accesstransformer.cfg"))
     version = "${project.minecraft_version}-${project.forge_version}"
 
     parchment {
@@ -70,6 +86,7 @@ legacyForge {
 
         data {
             data()
+            systemProperty 'ncd.datagenDir', file('src/main/datagen').absolutePath
             programArguments.addAll '--mod', project.mod_id, '--all',
                     '--output', file("${rootDir}/src/generated/resources/").getAbsolutePath(),
                     '--existing', file("${rootDir}/src/main/resources/").getAbsolutePath()
@@ -93,36 +110,42 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
+// Forge 发布包使用 SRG 名，开发运行时由 LegacyForge 统一重映射。
+obfuscation {
+    createRemappingConfiguration(configurations.localRuntime)
+}
+
 dependencies {
-    compileOnly "maven.modrinth:farmers-delight:${farmersdelight_version}"
-    localRuntime "maven.modrinth:farmers-delight:${farmersdelight_version}"
+    modCompileOnly "maven.modrinth:farmers-delight:${farmersdelight_version}"
+    modLocalRuntime "maven.modrinth:farmers-delight:${farmersdelight_version}"
 
-    compileOnly "maven.modrinth:create:${create_version}"
-    localRuntime "maven.modrinth:create:${create_version}"
-    compileOnly "net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}"
-    compileOnly "dev.engine-room.flywheel:flywheel-forge-api-${minecraft_version}:${flywheel_version}"
-    compileOnly "com.tterrag.registrate:Registrate:${registrate_version}"
+    modCompileOnly "maven.modrinth:create:${create_version}"
+    modLocalRuntime "maven.modrinth:create:${create_version}"
+    modCompileOnly "net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}"
+    modCompileOnly "dev.engine-room.flywheel:flywheel-forge-api-${minecraft_version}:${flywheel_version}"
+    modCompileOnly "com.tterrag.registrate:Registrate:${registrate_version}"
 
-    compileOnly "maven.modrinth:jade:${jade_version}"
-    localRuntime "maven.modrinth:jade:${jade_version}"
+    modCompileOnly "maven.modrinth:jade:${jade_version}"
+    modLocalRuntime "maven.modrinth:jade:${jade_version}"
 
-    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-    compileOnly "mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}"
+    modCompileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    modCompileOnly "mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}"
 
     // 高级战利品显示（ALI）兼容：只用它的插件 API 做展示，没装 ALI 时本模组的类不会被加载
-    compileOnly "maven.modrinth:advanced-loot-info:${ali_version}"
-    compileOnly "maven.modrinth:advanced-core-info:${aci_version}"
-    localRuntime "mezz.jei:jei-${minecraft_version}-forge:${jei_version}"
+    modCompileOnly "maven.modrinth:advanced-loot-info:${ali_version}"
+    modCompileOnly "maven.modrinth:advanced-core-info:${aci_version}"
+    modLocalRuntime("mezz.jei:jei-${minecraft_version}-forge:${jei_version}") { transitive = false }
+
+    // KubeJS 及其 API 依赖仅参与编译，不传递至运行时。
+    modCompileOnly("dev.latvian.mods:kubejs-forge:${kubejs_version}") { transitive = false }
+    modCompileOnly("dev.latvian.mods:rhino-forge:${rhino_version}") { transitive = false }
+    modCompileOnly("dev.architectury:architectury-forge:${architectury_version}") { transitive = false }
 
     annotationProcessor "org.spongepowered:mixin:0.8.5:processor"
-
-    compileOnly "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
-    annotationProcessor "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
-    localRuntime "io.github.llamalad7:mixinextras-forge:${mixinextras_version}"
-    jarJar "io.github.llamalad7:mixinextras-forge:${mixinextras_version}"
 }
 
 sourceSets.main.resources.srcDir "${rootDir}/src/generated/resources"
+sourceSets.main.resources.exclude '.cache/**'
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
     var replaceProperties = [
@@ -148,7 +171,14 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
 }
 sourceSets.main.resources.srcDir generateModMetadata
 
+// KubeJS 2001 discovers plugins at the resource root.
+tasks.named('processResources', ProcessResources).configure {
+    from('src/main/resources/META-INF/kubejs.plugins.txt')
+}
+
 tasks.named('jar', Jar).configure {
+    // GameTest 在开发运行时使用主源码集，发布时排除测试类及内部类。
+    exclude '**/gametest/**'
     manifest {
         attributes 'MixinConfigs': "${mod_id}.mixins.json"
     }
