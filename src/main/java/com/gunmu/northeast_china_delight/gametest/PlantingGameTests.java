@@ -1,11 +1,12 @@
 package com.gunmu.northeast_china_delight.gametest;
 
 import com.gunmu.northeast_china_delight.NortheastChinaDelight;
-import com.gunmu.northeast_china_delight.block.HazelnutBushBlock;
-import com.gunmu.northeast_china_delight.block.GinsengCropBlock;
-import com.gunmu.northeast_china_delight.block.ModBlockTags;
-import com.gunmu.northeast_china_delight.block.ModBlocks;
-import com.gunmu.northeast_china_delight.item.ModItems;
+import com.gunmu.northeast_china_delight.common.block.crop.GinsengCropBlock;
+import com.gunmu.northeast_china_delight.common.block.crop.HazelnutBushBlock;
+import com.gunmu.northeast_china_delight.common.event.ModGameplayEvents;
+import com.gunmu.northeast_china_delight.common.registry.ModBlockTags;
+import com.gunmu.northeast_china_delight.common.registry.ModBlocks;
+import com.gunmu.northeast_china_delight.common.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -24,27 +25,17 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 import java.util.List;
 import java.util.function.Supplier;
 
-/**
- * 雪地种植的回归测试。
- *
- * <p>要的行为是「榛子丛**长在雪里**」：底下那格仍然是草方块，榛子丛和薄雪片**占同一格**
- * （把雪片顶掉但自带雪面），所以放下之后应当看到：</p>
- * <ul>
- *   <li>雪片那一格变成榛子丛（雪片本体没了，由模型里的雪面代替）；</li>
- *   <li>榛子丛的 {@code snowy=true}；</li>
- *   <li>它下面那格还是草方块。</li>
- * </ul>
- */
+/** 榛子丛替换雪层并以自身模型显示积雪，脚下的草方块应保留。 */
 @GameTestHolder(NortheastChinaDelight.MODID)
 @PrefixGameTestTemplate(false)
-public final class PlantingGameTests
-{
+public final class PlantingGameTests {
     private static final List<Supplier<Block>> FARMLAND_CROPS = List.of(
             ModBlocks.SOYBEAN_CROP,
             ModBlocks.EGGPLANT_CROP,
@@ -65,15 +56,12 @@ public final class PlantingGameTests
             ModBlocks.GINSENG_CROP
     );
 
-    private PlantingGameTests()
-    {
+    private PlantingGameTests() {
     }
 
     @GameTest(template = "empty")
-    public static void modCropsMaintainFarmlandByVanillaTag(GameTestHelper helper)
-    {
-        for (Supplier<Block> crop : FARMLAND_CROPS)
-        {
+    public static void modCropsMaintainFarmlandByVanillaTag(GameTestHelper helper) {
+        for (Supplier<Block> crop : FARMLAND_CROPS) {
             BlockState state = crop.get().defaultBlockState();
             helper.assertTrue(state.is(BlockTags.MAINTAINS_FARMLAND),
                     state.getBlock().getName().getString() + " 应加入 #minecraft:maintains_farmland");
@@ -81,14 +69,8 @@ public final class PlantingGameTests
         helper.succeed();
     }
 
-    private static Player mockPlayer(GameTestHelper helper, GameType gameType)
-    {
-        return gameType == GameType.CREATIVE ? helper.makeMockPlayer() : helper.makeMockSurvivalPlayer();
-    }
-
     @GameTest(template = "empty")
-    public static void hazelnutGrowsInsideTheSnowLayer(GameTestHelper helper)
-    {
+    public static void hazelnutGrowsInsideTheSnowLayer(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos ground = helper.absolutePos(new BlockPos(1, 1, 1));
         BlockPos snowPos = ground.above();
@@ -109,8 +91,7 @@ public final class PlantingGameTests
     }
 
     @GameTest(template = "empty")
-    public static void hazelnutOnBareSoilIsNotSnowy(GameTestHelper helper)
-    {
+    public static void hazelnutOnBareSoilIsNotSnowy(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos ground = helper.absolutePos(new BlockPos(1, 1, 1));
         BlockPos plant = ground.above();
@@ -125,8 +106,7 @@ public final class PlantingGameTests
     }
 
     @GameTest(template = "empty")
-    public static void ginsengOnBareSoilIsNotSnowy(GameTestHelper helper)
-    {
+    public static void ginsengOnBareSoilIsNotSnowy(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         setBiome(helper, "minecraft:snowy_taiga");
         BlockPos ground = helper.absolutePos(new BlockPos(1, 1, 1));
@@ -162,8 +142,7 @@ public final class PlantingGameTests
     }
 
     @GameTest(template = "empty")
-    public static void ginsengInSnowLayerSurvives(GameTestHelper helper)
-    {
+    public static void ginsengInSnowLayerSurvives(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         setBiome(helper, "minecraft:snowy_taiga");
         BlockPos ground = helper.absolutePos(new BlockPos(1, 1, 1));
@@ -184,8 +163,7 @@ public final class PlantingGameTests
     }
 
     @GameTest(template = "empty")
-    public static void ginsengOnSnowBlockSurvives(GameTestHelper helper)
-    {
+    public static void ginsengOnSnowBlockSurvives(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         setBiome(helper, "minecraft:snowy_taiga");
         BlockPos ground = helper.absolutePos(new BlockPos(1, 1, 1));
@@ -207,8 +185,7 @@ public final class PlantingGameTests
     }
 
     @GameTest(template = "empty")
-    public static void ginsengWithoutSnowDoesNotPlant(GameTestHelper helper)
-    {
+    public static void ginsengWithoutSnowDoesNotPlant(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         setBiome(helper, "minecraft:snowy_taiga");
         BlockPos ground = helper.absolutePos(new BlockPos(1, 1, 1));
@@ -223,8 +200,7 @@ public final class PlantingGameTests
     }
 
     @GameTest(template = "empty")
-    public static void bellflowerSeedsPlantOnFarmland(GameTestHelper helper)
-    {
+    public static void bellflowerSeedsPlantOnFarmland(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos ground = helper.absolutePos(new BlockPos(1, 1, 1));
         BlockPos plant = ground.above();
@@ -237,8 +213,7 @@ public final class PlantingGameTests
     }
 
     @GameTest(template = "empty")
-    public static void bellflowerSeedsRejectPlainDirt(GameTestHelper helper)
-    {
+    public static void bellflowerSeedsRejectPlainDirt(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos ground = helper.absolutePos(new BlockPos(1, 1, 1));
         BlockPos plant = ground.above();
@@ -250,21 +225,8 @@ public final class PlantingGameTests
         helper.succeed();
     }
 
-    private static void placeOn(ServerLevel level, Player player, Item item, BlockPos clickedPos)
-    {
-        ItemStack stack = new ItemStack(item);
-        BlockHitResult hit = new BlockHitResult(
-                Vec3.atCenterOf(clickedPos).add(0.0, 0.5, 0.0), Direction.UP, clickedPos, false);
-        BlockPlaceContext context = new BlockPlaceContext(level, player, InteractionHand.MAIN_HAND, stack, hit);
-        if (item instanceof BlockItem blockItem)
-        {
-            blockItem.place(context);
-        }
-    }
-
     @GameTest(template = "empty")
-    public static void ginsengPlantsWithoutShade(GameTestHelper helper)
-    {
+    public static void ginsengPlantsWithoutShade(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         setBiome(helper, "minecraft:snowy_taiga");
         BlockPos ground = helper.absolutePos(new BlockPos(1, 1, 1));
@@ -283,37 +245,57 @@ public final class PlantingGameTests
     }
 
     @GameTest(template = "empty")
-    public static void ginsengShadeDoublesGrowthStep(GameTestHelper helper)
-    {
+    public static void ginsengHarvestRequiresSuccessfulBreak(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         setBiome(helper, "minecraft:snowy_taiga");
+        Player player = helper.makeMockSurvivalPlayer();
         BlockPos ground = helper.absolutePos(new BlockPos(1, 1, 1));
-        BlockPos plant = ground.above();
-        level.setBlockAndUpdate(ground, Blocks.GRASS_BLOCK.defaultBlockState());
-        level.setBlockAndUpdate(plant, ModBlocks.GINSENG_CROP.get().defaultBlockState());
-        helper.assertTrue(GinsengCropBlock.growthStep(level, plant) == 1, "头顶没有树叶时一次长 1 个阶段");
-        BlockPos high = plant.above(GinsengCropBlock.SHADE_HEIGHT);
-        BlockPos tooHigh = high.above();
-        level.setBlockAndUpdate(high, Blocks.OAK_LEAVES.defaultBlockState());
-        boolean shadedAtLimit = GinsengCropBlock.growthStep(level, plant) == 2;
-        level.setBlockAndUpdate(high, Blocks.AIR.defaultBlockState());
-        level.setBlockAndUpdate(tooHigh, Blocks.OAK_LEAVES.defaultBlockState());
-        boolean shadedTooHigh = GinsengCropBlock.growthStep(level, plant) == 2;
-        level.setBlockAndUpdate(tooHigh, Blocks.AIR.defaultBlockState());
-        helper.assertTrue(shadedAtLimit, "头顶第 " + GinsengCropBlock.SHADE_HEIGHT + " 格的树叶也算树荫，一次长 2 个阶段");
-        helper.assertFalse(shadedTooHigh, "超过 " + GinsengCropBlock.SHADE_HEIGHT + " 格的树叶不算树荫");
-        helper.succeed();
+        BlockPos protectedGround = ground.east();
+        BlockState soil = Blocks.GRASS_BLOCK.defaultBlockState();
+        BlockState mature = ModBlocks.GINSENG_CROP.get().defaultBlockState()
+                .setValue(GinsengCropBlock.AGE, GinsengCropBlock.MAX_AGE);
+        for (BlockPos pos : List.of(ground, protectedGround)) {
+            level.setBlockAndUpdate(pos, soil);
+            level.setBlockAndUpdate(pos.above(), mature);
+            var event = new BlockEvent.BreakEvent(level, pos, soil, player);
+            ModGameplayEvents.onGinsengSoilBreak(event);
+            helper.assertTrue(level.getBlockState(pos.above()).is(mature.getBlock()), "破坏生效前不能提前收获");
+            if (pos.equals(protectedGround)) {
+                event.setCanceled(true);
+            } else {
+                level.removeBlock(pos, false);
+            }
+        }
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(level.getBlockState(protectedGround.above()).is(mature.getBlock()),
+                    "取消刨土后应保留人参");
+            helper.assertTrue(level.isEmptyBlock(ground.above()), "刨掉土后应收获成熟人参");
+            helper.assertItemEntityCountIs(ModItems.GINSENG.get(), new BlockPos(1, 2, 1), 2.0, 1);
+            helper.succeed();
+        });
     }
 
-    private static void addGinsengShade(ServerLevel level, BlockPos plant)
-    {
+    private static Player mockPlayer(GameTestHelper helper, GameType gameType) {
+        return gameType == GameType.CREATIVE ? helper.makeMockPlayer() : helper.makeMockSurvivalPlayer();
+    }
+
+    private static void placeOn(ServerLevel level, Player player, Item item, BlockPos clickedPos) {
+        ItemStack stack = new ItemStack(item);
+        BlockHitResult hit = new BlockHitResult(
+                Vec3.atCenterOf(clickedPos).add(0.0, 0.5, 0.0), Direction.UP, clickedPos, false);
+        BlockPlaceContext context = new BlockPlaceContext(level, player, InteractionHand.MAIN_HAND, stack, hit);
+        if (item instanceof BlockItem blockItem) {
+            blockItem.place(context);
+        }
+    }
+
+    private static void addGinsengShade(ServerLevel level, BlockPos plant) {
         for (int y = 2; y <= 6; y++) {
             level.setBlockAndUpdate(plant.above(y), Blocks.OAK_LEAVES.defaultBlockState());
         }
     }
 
-    private static void setBiome(GameTestHelper helper, String biome)
-    {
+    private static void setBiome(GameTestHelper helper, String biome) {
         BlockPos center = helper.absolutePos(new BlockPos(1, 1, 1));
         // fillbiome 会把坐标量化到 4 格；边界必须跨过至少一个 quart，才能覆盖中心。
         BlockPos min = center.offset(-4, -4, -4);

@@ -1,16 +1,17 @@
 package com.gunmu.northeast_china_delight.gametest;
 
+import com.electronwill.nightconfig.core.CommentedConfig;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.gunmu.northeast_china_delight.NortheastChinaConfig;
 import com.gunmu.northeast_china_delight.NortheastChinaDelight;
-import com.gunmu.northeast_china_delight.item.ModItems;
-import com.gunmu.northeast_china_delight.loot.ButcherLootModifier;
-import com.gunmu.northeast_china_delight.loot.ChestLootConfigModifier;
-import com.gunmu.northeast_china_delight.loot.FishermanLootModifier;
-import com.gunmu.northeast_china_delight.loot.StructureSeedsLootModifier;
-import com.gunmu.northeast_china_delight.loot.VillageSeedsLootModifier;
-import com.gunmu.northeast_china_delight.util.DdIds;
+import com.gunmu.northeast_china_delight.common.config.NortheastChinaConfig;
+import com.gunmu.northeast_china_delight.common.loot.ButcherLootModifier;
+import com.gunmu.northeast_china_delight.common.loot.ChestLootConfigModifier;
+import com.gunmu.northeast_china_delight.common.loot.FishermanLootModifier;
+import com.gunmu.northeast_china_delight.common.loot.StructureSeedsLootModifier;
+import com.gunmu.northeast_china_delight.common.loot.VillageSeedsLootModifier;
+import com.gunmu.northeast_china_delight.common.registry.ModItems;
+import com.gunmu.northeast_china_delight.common.util.DdIds;
 import com.mojang.serialization.JsonOps;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
@@ -18,7 +19,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -41,6 +41,8 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.loot.LootModifier;
+import net.minecraftforge.fml.config.ConfigTracker;
+import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -51,7 +53,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
 import java.util.Set;
 
 @GameTestHolder(NortheastChinaDelight.MODID)
@@ -74,104 +75,44 @@ public final class GenerationConfigGameTests {
     private GenerationConfigGameTests() {
     }
 
-    private static JsonObject resource(String path) {
-        try (var reader = new InputStreamReader(Objects.requireNonNull(
-                GenerationConfigGameTests.class.getResourceAsStream("/data/" + path)), StandardCharsets.UTF_8)) {
-            return JsonParser.parseReader(reader).getAsJsonObject();
-        } catch (IOException exception) {
-            throw new IllegalStateException("无法读取测试资源：" + path, exception);
+    // 真正的 Forge 配置会自动保存并异步重载。测试临时切换到内存，避免覆盖用户配置。
+    static void withTestConfig(Runnable checks) {
+        var original = ConfigTracker.INSTANCE.configSets().get(ModConfig.Type.COMMON).stream()
+                .filter(config -> config.getSpec() == NortheastChinaConfig.SPEC)
+                .findFirst().orElseThrow().getConfigData();
+        CommentedConfig memory = CommentedConfig.inMemory();
+        NortheastChinaConfig.SPEC.correct(memory);
+        try {
+            NortheastChinaConfig.SPEC.setConfig(memory);
+            NortheastChinaConfig.refresh();
+            checks.run();
+        } finally {
+            NortheastChinaConfig.SPEC.setConfig(original);
+            NortheastChinaConfig.refresh();
         }
     }
 
-    private static List<JsonObject> farmRules() {
-        List<JsonObject> rules = new ArrayList<>();
-        for (String listId : FARM_LISTS) {
-            var id = DdIds.parse(listId);
-            var json = resource(id.getNamespace() + "/worldgen/processor_list/" + id.getPath() + ".json");
-            for (var processor : json.getAsJsonArray("processors")) {
-                for (var rule : processor.getAsJsonObject().getAsJsonArray("rules")) {
-                    var value = rule.getAsJsonObject();
-                    if (value.getAsJsonObject("output_state").get("Name").getAsString()
-                            .startsWith(NortheastChinaDelight.MODID + ":")) {
-                        rules.add(value);
-                    }
-                }
+    @GameTest(template = "empty")
+    public static void villagePoolsAndProcessorsAreMerged(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        var pools = registries.registryOrThrow(Registries.TEMPLATE_POOL);
+        var processors = registries.registryOrThrow(Registries.PROCESSOR_LIST);
+        for (String climate : List.of("plains", "desert", "savanna", "snowy", "taiga")) {
+            String farm = "farm_" + climate;
+            var target = processors.get(DdIds.of("minecraft", farm));
+            var extra = processors.get(DdIds.of(NortheastChinaDelight.MODID, farm));
+            helper.assertTrue(target.list().containsAll(extra.list()) && target.list().size() > extra.list().size(),
+                    "农田要同时保留原有处理器并加入作物规则 " + farm);
+            for (String suffix : List.of("houses", "zombie/houses")) {
+                String path = "village/" + climate + "/" + suffix;
+                var pool = pools.get(DdIds.of("minecraft", path));
+                var shops = pools.get(DdIds.of(NortheastChinaDelight.MODID, path));
+                helper.assertTrue(pool.rawTemplates.containsAll(shops.rawTemplates)
+                                && pool.templates.containsAll(shops.templates) && pool.size() > shops.size(),
+                        "村庄应同时有原有房屋和副食店 " + path);
             }
         }
-        return rules;
-    }
-
-    private static RuleTest predicate(JsonObject rule, boolean certain) {
-        var input = rule.getAsJsonObject("input_predicate").deepCopy();
-        if (certain) {
-            input.addProperty("probability", 1.0F);
-        }
-        return RuleTest.CODEC.parse(JsonOps.INSTANCE, input).result()
-                .orElseThrow(() -> new IllegalStateException("农田规则无法解码：" + input));
-    }
-
-    private static Block inputBlock(JsonObject rule) {
-        return BuiltInRegistries.BLOCK.get(DdIds.parse(
-                rule.getAsJsonObject("input_predicate").get("block").getAsString()));
-    }
-
-    private static void withFarmConfig(boolean enabled, List<String> crops, Runnable checks) {
-        boolean previousEnabled = NortheastChinaConfig.VILLAGE_FARM_CROPS_ENABLED.get();
-        var previousCrops = NortheastChinaConfig.VILLAGE_FARM_ALLOWED_CROPS.get();
-        NortheastChinaConfig.VILLAGE_FARM_CROPS_ENABLED.set(enabled);
-        NortheastChinaConfig.VILLAGE_FARM_ALLOWED_CROPS.set(crops);
-        try {
-            checks.run();
-        } finally {
-            NortheastChinaConfig.VILLAGE_FARM_CROPS_ENABLED.set(previousEnabled);
-            NortheastChinaConfig.VILLAGE_FARM_ALLOWED_CROPS.set(previousCrops);
-        }
-    }
-
-    private static void withChestConfig(boolean enabled, List<String> items, Runnable checks) {
-        boolean previousEnabled = NortheastChinaConfig.CHEST_LOOT_ENABLED.get();
-        var previousItems = NortheastChinaConfig.CHEST_LOOT_ALLOWED_ITEMS.get();
-        NortheastChinaConfig.CHEST_LOOT_ENABLED.set(enabled);
-        NortheastChinaConfig.CHEST_LOOT_ALLOWED_ITEMS.set(items);
-        try {
-            checks.run();
-        } finally {
-            NortheastChinaConfig.CHEST_LOOT_ENABLED.set(previousEnabled);
-            NortheastChinaConfig.CHEST_LOOT_ALLOWED_ITEMS.set(previousItems);
-        }
-    }
-
-    private static LootParams chestParams(GameTestHelper helper) {
-        return new LootParams.Builder(helper.getLevel())
-                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(helper.absolutePos(BlockPos.ZERO)))
-                .create(LootContextParamSets.CHEST);
-    }
-
-    private static LootContext context(GameTestHelper helper, String tableId, long seed) {
-        var builder = new LootContext.Builder(chestParams(helper))
-                .withQueriedLootTableId(DdIds.parse(tableId)).withOptionalRandomSeed(seed);
-        return builder.create(null);
-    }
-
-    private static LootTable table(GameTestHelper helper, String tableId) {
-        return helper.getLevel().getServer().getLootData().getLootTable(DdIds.parse(tableId));
-    }
-
-    private static boolean ownItem(ItemStack stack) {
-        return BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals(NortheastChinaDelight.MODID);
-    }
-
-    private static ObjectArrayList<ItemStack> sampleLoot() {
-        return new ObjectArrayList<>(List.of(new ItemStack(ModItems.SOYBEAN.get()),
-                new ItemStack(ModItems.SALT.get()), new ItemStack(Items.WHEAT),
-                new ItemStack(BuiltInRegistries.ITEM.get(DdIds.parse("farmersdelight:cabbage")))));
-    }
-
-    private static List<LootModifier> injectors() {
-        return List.of(new StructureSeedsLootModifier(new LootItemCondition[0]),
-                new VillageSeedsLootModifier(new LootItemCondition[0]),
-                new ButcherLootModifier(new LootItemCondition[0]),
-                new FishermanLootModifier(new LootItemCondition[0]));
+        helper.succeed();
     }
 
     @GameTest(template = "empty")
@@ -184,7 +125,8 @@ public final class GenerationConfigGameTests {
                 var configuredRandom = RandomSource.create(731);
                 var originalRandom = RandomSource.create(731);
                 for (int sample = 0; sample < 128; sample++) {
-                    var state = sample % 3 == 0 ? Blocks.STONE.defaultBlockState() : inputBlock(rule).defaultBlockState();
+                    var state = sample % 3 == 0
+                            ? Blocks.STONE.defaultBlockState() : inputBlock(rule).defaultBlockState();
                     helper.assertTrue(configured.test(state, configuredRandom) == original.test(state, originalRandom),
                             "默认配置不得改变农田原有概率或随机数消耗");
                 }
@@ -223,7 +165,8 @@ public final class GenerationConfigGameTests {
                 Block source = listId.endsWith("farm_taiga_small") ? Blocks.PUMPKIN_STEM : Blocks.WHEAT;
                 for (int sample = 0; sample < 128; sample++) {
                     var pos = helper.absolutePos(new BlockPos(sample % 16, 2, sample / 16));
-                    var original = new StructureTemplate.StructureBlockInfo(BlockPos.ZERO, source.defaultBlockState(), null);
+                    var original = new StructureTemplate.StructureBlockInfo(BlockPos.ZERO,
+                            source.defaultBlockState(), null);
                     var result = new StructureTemplate.StructureBlockInfo(pos, source.defaultBlockState(), null);
                     for (var processor : processors.list()) {
                         result = processor.processBlock(helper.getLevel(), BlockPos.ZERO, pos, original, result,
@@ -243,9 +186,12 @@ public final class GenerationConfigGameTests {
             var configured = predicate(farmRules().get(0), true);
             var pipeline = new RuleProcessor(List.of(
                     new ProcessorRule(configured, AlwaysTrueTest.INSTANCE, Blocks.STONE.defaultBlockState()),
-                    new ProcessorRule(new BlockMatchTest(Blocks.WHEAT), AlwaysTrueTest.INSTANCE, foreignCrop.defaultBlockState())));
-            var info = new StructureTemplate.StructureBlockInfo(helper.absolutePos(BlockPos.ZERO), Blocks.WHEAT.defaultBlockState(), null);
-            var result = pipeline.processBlock(helper.getLevel(), BlockPos.ZERO, info.pos(), info, info, new StructurePlaceSettings());
+                    new ProcessorRule(new BlockMatchTest(Blocks.WHEAT),
+                            AlwaysTrueTest.INSTANCE, foreignCrop.defaultBlockState())));
+            var info = new StructureTemplate.StructureBlockInfo(helper.absolutePos(BlockPos.ZERO),
+                    Blocks.WHEAT.defaultBlockState(), null);
+            var result = pipeline.processBlock(helper.getLevel(), BlockPos.ZERO,
+                    info.pos(), info, info, new StructurePlaceSettings());
             helper.assertTrue(result != null && result.state().is(foreignCrop), "关闭时必须让后续其他模组规则继续匹配");
         });
         helper.succeed();
@@ -270,8 +216,10 @@ public final class GenerationConfigGameTests {
         String allowed = "northeast_china_delight:green_radish_seeds";
         withFarmConfig(true, List.of(allowed, "northeast_china_delight:not_registered"), () -> {
             for (var rule : farmRules()) {
-                boolean expected = rule.getAsJsonObject("input_predicate").get("crop_item").getAsString().equals(allowed);
-                helper.assertTrue(predicate(rule, true).test(inputBlock(rule).defaultBlockState(), RandomSource.create(11)) == expected,
+                boolean expected = rule.getAsJsonObject("input_predicate").get("crop_item").getAsString()
+                        .equals(allowed);
+                helper.assertTrue(predicate(rule, true).test(inputBlock(rule).defaultBlockState(),
+                        RandomSource.create(11)) == expected,
                         "所有气候应只保留允许列表中的作物，未知 ID 安全无效");
             }
         });
@@ -293,8 +241,10 @@ public final class GenerationConfigGameTests {
                 for (var entry : pool.getAsJsonObject().getAsJsonArray("entries")) {
                     var value = entry.getAsJsonObject();
                     // 引用子表的条目（minecraft:loot_table）写的 name 是表名，不是物品，子表自己在 COURTYARD_TABLES 里查
-                    boolean nested = value.has("type") && value.get("type").getAsString().equals("minecraft:loot_table");
-                    if (!nested && value.has("name") && value.get("name").getAsString().startsWith(NortheastChinaDelight.MODID + ":")) {
+                    boolean nested = value.has("type")
+                            && value.get("type").getAsString().equals("minecraft:loot_table");
+                    if (!nested && value.has("name")
+                            && value.get("name").getAsString().startsWith(NortheastChinaDelight.MODID + ":")) {
                         helper.assertTrue(allowed.contains(value.get("name").getAsString()), "小院箱子候选不得遗漏");
                     }
                 }
@@ -308,7 +258,8 @@ public final class GenerationConfigGameTests {
         withChestConfig(false, NortheastChinaConfig.DEFAULT_CHEST_LOOT_ITEMS, () -> {
             var loot = sampleLoot();
             helper.assertTrue(!loot.get(3).isEmpty(), "测试必须包含农夫乐事物品");
-            new ChestLootConfigModifier(new LootItemCondition[0]).apply(loot, context(helper, "minecraft:chests/simple_dungeon", 1));
+            new ChestLootConfigModifier(new LootItemCondition[0])
+                    .apply(loot, context(helper, "minecraft:chests/simple_dungeon", 1));
             helper.assertTrue(loot.size() == 2 && loot.get(0).is(Items.WHEAT)
                     && BuiltInRegistries.ITEM.getKey(loot.get(1).getItem()).getNamespace().equals("farmersdelight"),
                     "关闭箱子生成时只移除本模组物品");
@@ -320,7 +271,8 @@ public final class GenerationConfigGameTests {
     public static void chestEmptyListBlocksOwnItems(GameTestHelper helper) {
         withChestConfig(true, List.of(), () -> {
             var loot = sampleLoot();
-            new ChestLootConfigModifier(new LootItemCondition[0]).apply(loot, context(helper, "minecraft:chests/simple_dungeon", 2));
+            new ChestLootConfigModifier(new LootItemCondition[0])
+                    .apply(loot, context(helper, "minecraft:chests/simple_dungeon", 2));
             helper.assertTrue(loot.size() == 2 && loot.stream().noneMatch(GenerationConfigGameTests::ownItem),
                     "开关开启但列表为空时也不得生成本模组箱子物品");
         });
@@ -331,7 +283,8 @@ public final class GenerationConfigGameTests {
     public static void chestWhitelistSelectsOnlyNamedItems(GameTestHelper helper) {
         withChestConfig(true, List.of("northeast_china_delight:soybean"), () -> {
             var loot = sampleLoot();
-            new ChestLootConfigModifier(new LootItemCondition[0]).apply(loot, context(helper, "minecraft:chests/simple_dungeon", 3));
+            new ChestLootConfigModifier(new LootItemCondition[0])
+                    .apply(loot, context(helper, "minecraft:chests/simple_dungeon", 3));
             helper.assertTrue(loot.size() == 3 && loot.get(0).is(ModItems.SOYBEAN.get())
                     && loot.stream().noneMatch(stack -> stack.is(ModItems.SALT.get())), "箱子必须按物品 ID 筛选");
         });
@@ -349,7 +302,8 @@ public final class GenerationConfigGameTests {
                 int kept = 0;
                 var seeds = RandomSource.create(591);
                 for (int sample = 0; sample < 512; sample++) {
-                    var loot = modifier.apply(new ObjectArrayList<>(), context(helper, "minecraft:chests/simple_dungeon", seeds.nextLong()));
+                    var loot = modifier.apply(new ObjectArrayList<>(),
+                            context(helper, "minecraft:chests/simple_dungeon", seeds.nextLong()));
                     for (var stack : loot) {
                         helper.assertTrue(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals(allowed),
                                 "四类箱子注入器都必须遵守允许列表");
@@ -397,7 +351,8 @@ public final class GenerationConfigGameTests {
                     var loot = table.getRandomItems(params, randomSeed);
                     helper.assertTrue(loot.stream().noneMatch(GenerationConfigGameTests::ownItem),
                             "最终全局过滤必须覆盖自有小院箱子：" + tableId);
-                    var retained = loot.stream().map(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem()) + "=" + stack.getCount())
+                    var retained = loot.stream()
+                            .map(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem()) + "=" + stack.getCount())
                             .sorted().toList();
                     helper.assertTrue(retained.equals(vanilla), "关闭后原版箱子物品及其数量不得改变");
                 });
@@ -411,7 +366,8 @@ public final class GenerationConfigGameTests {
     public static void chestConfigDoesNotAffectOtherLootTypes(GameTestHelper helper) {
         withChestConfig(false, List.of(), () -> {
             var modifier = new ChestLootConfigModifier(new LootItemCondition[0]);
-            for (String tableId : List.of("minecraft:entities/pig", "minecraft:blocks/wheat", "minecraft:gameplay/fishing")) {
+            for (String tableId : List.of(
+                    "minecraft:entities/pig", "minecraft:blocks/wheat", "minecraft:gameplay/fishing")) {
                 helper.assertTrue(table(helper, tableId) != LootTable.EMPTY
                         && table(helper, tableId).getParamSet() != LootContextParamSets.CHEST, "测试应使用真实的非箱子表");
                 var loot = sampleLoot();
@@ -425,16 +381,110 @@ public final class GenerationConfigGameTests {
     @GameTest(template = "empty")
     public static void generationSwitchesAreIndependent(GameTestHelper helper) {
         var soybean = DdIds.parse("northeast_china_delight:soybean");
-        withFarmConfig(false, NortheastChinaConfig.DEFAULT_VILLAGE_FARM_CROPS, () ->
-                withChestConfig(true, NortheastChinaConfig.DEFAULT_CHEST_LOOT_ITEMS, () -> {
-                    helper.assertTrue(!NortheastChinaConfig.isVillageFarmCropAllowed(soybean)
-                            && NortheastChinaConfig.isChestLootItemAllowed(soybean), "关闭农田不应关闭箱子");
-                }));
-        withFarmConfig(true, NortheastChinaConfig.DEFAULT_VILLAGE_FARM_CROPS, () ->
-                withChestConfig(false, NortheastChinaConfig.DEFAULT_CHEST_LOOT_ITEMS, () -> {
-                    helper.assertTrue(NortheastChinaConfig.isVillageFarmCropAllowed(soybean)
-                            && !NortheastChinaConfig.isChestLootItemAllowed(soybean), "关闭箱子不应关闭农田");
-                }));
+        withTestConfig(() -> {
+            NortheastChinaConfig.VILLAGE_FARM_CROPS_ENABLED.set(false);
+            NortheastChinaConfig.CHEST_LOOT_ENABLED.set(true);
+            NortheastChinaConfig.refresh();
+            helper.assertTrue(!NortheastChinaConfig.isVillageFarmCropAllowed(soybean)
+                    && NortheastChinaConfig.isChestLootItemAllowed(soybean), "关闭农田不应关闭箱子");
+            NortheastChinaConfig.VILLAGE_FARM_CROPS_ENABLED.set(true);
+            NortheastChinaConfig.CHEST_LOOT_ENABLED.set(false);
+            NortheastChinaConfig.refresh();
+            helper.assertTrue(NortheastChinaConfig.isVillageFarmCropAllowed(soybean)
+                    && !NortheastChinaConfig.isChestLootItemAllowed(soybean), "关闭箱子不应关闭农田");
+        });
         helper.succeed();
+    }
+
+    private static JsonObject resource(String path) {
+        try (var reader = new InputStreamReader(Objects.requireNonNull(
+                GenerationConfigGameTests.class.getResourceAsStream("/data/" + path)), StandardCharsets.UTF_8)) {
+            return JsonParser.parseReader(reader).getAsJsonObject();
+        } catch (IOException exception) {
+            throw new IllegalStateException("无法读取测试资源：" + path, exception);
+        }
+    }
+
+    private static List<JsonObject> farmRules() {
+        List<JsonObject> rules = new ArrayList<>();
+        for (String listId : FARM_LISTS) {
+            var id = DdIds.parse(listId);
+            var json = resource(NortheastChinaDelight.MODID + "/worldgen/processor_list/" + id.getPath() + ".json");
+            for (var processor : json.getAsJsonArray("processors")) {
+                for (var rule : processor.getAsJsonObject().getAsJsonArray("rules")) {
+                    var value = rule.getAsJsonObject();
+                    if (value.getAsJsonObject("output_state").get("Name").getAsString()
+                            .startsWith(NortheastChinaDelight.MODID + ":")) {
+                        rules.add(value);
+                    }
+                }
+            }
+        }
+        return rules;
+    }
+
+    private static RuleTest predicate(JsonObject rule, boolean certain) {
+        var input = rule.getAsJsonObject("input_predicate").deepCopy();
+        if (certain) {
+            input.addProperty("probability", 1.0F);
+        }
+        return RuleTest.CODEC.parse(JsonOps.INSTANCE, input).result()
+                .orElseThrow(() -> new IllegalStateException("农田规则无法解码：" + input));
+    }
+
+    private static Block inputBlock(JsonObject rule) {
+        return BuiltInRegistries.BLOCK.get(DdIds.parse(
+                rule.getAsJsonObject("input_predicate").get("block").getAsString()));
+    }
+
+    private static void withFarmConfig(boolean enabled, List<String> crops, Runnable checks) {
+        withTestConfig(() -> {
+            NortheastChinaConfig.VILLAGE_FARM_CROPS_ENABLED.set(enabled);
+            NortheastChinaConfig.VILLAGE_FARM_ALLOWED_CROPS.set(crops);
+            NortheastChinaConfig.refresh();
+            checks.run();
+        });
+    }
+
+    private static void withChestConfig(boolean enabled, List<String> items, Runnable checks) {
+        withTestConfig(() -> {
+            NortheastChinaConfig.CHEST_LOOT_ENABLED.set(enabled);
+            NortheastChinaConfig.CHEST_LOOT_ALLOWED_ITEMS.set(items);
+            NortheastChinaConfig.refresh();
+            checks.run();
+        });
+    }
+
+    private static LootParams chestParams(GameTestHelper helper) {
+        return new LootParams.Builder(helper.getLevel())
+                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(helper.absolutePos(BlockPos.ZERO)))
+                .create(LootContextParamSets.CHEST);
+    }
+
+    private static LootContext context(GameTestHelper helper, String tableId, long seed) {
+        var builder = new LootContext.Builder(chestParams(helper))
+                .withQueriedLootTableId(DdIds.parse(tableId)).withOptionalRandomSeed(seed);
+        return builder.create(null);
+    }
+
+    private static LootTable table(GameTestHelper helper, String tableId) {
+        return helper.getLevel().getServer().getLootData().getLootTable(DdIds.parse(tableId));
+    }
+
+    private static boolean ownItem(ItemStack stack) {
+        return BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals(NortheastChinaDelight.MODID);
+    }
+
+    private static ObjectArrayList<ItemStack> sampleLoot() {
+        return new ObjectArrayList<>(List.of(new ItemStack(ModItems.SOYBEAN.get()),
+                new ItemStack(ModItems.SALT.get()), new ItemStack(Items.WHEAT),
+                new ItemStack(BuiltInRegistries.ITEM.get(DdIds.parse("farmersdelight:cabbage")))));
+    }
+
+    private static List<LootModifier> injectors() {
+        return List.of(new StructureSeedsLootModifier(new LootItemCondition[0]),
+                new VillageSeedsLootModifier(new LootItemCondition[0]),
+                new ButcherLootModifier(new LootItemCondition[0]),
+                new FishermanLootModifier(new LootItemCondition[0]));
     }
 }
