@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "northeast_china_delight:ground_pot_chicken_pot",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "servings": "4"
+                  }
+                }
+              ],
+              "name": "northeast_china_delight:ground_pot_chicken"
+            },
+            {
+              "type": "minecraft:item",
+              "name": "northeast_china_delight:large_basin"
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "northeast_china_delight:blocks/ground_pot_chicken_pot"
+}

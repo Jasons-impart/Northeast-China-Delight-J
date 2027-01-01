@@ -1,0 +1,117 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/basin_stand"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/basin_stand",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/basin_stand",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/basin_stand",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/basin_stand_basin"
+      },
+      "when": {
+        "basin": "basin|water",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/basin_stand_basin",
+        "y": 90
+      },
+      "when": {
+        "basin": "basin|water",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/basin_stand_basin",
+        "y": 180
+      },
+      "when": {
+        "basin": "basin|water",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/basin_stand_basin",
+        "y": 270
+      },
+      "when": {
+        "basin": "basin|water",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/basin_stand_water"
+      },
+      "when": {
+        "basin": "water",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/basin_stand_water",
+        "y": 90
+      },
+      "when": {
+        "basin": "water",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/basin_stand_water",
+        "y": 180
+      },
+      "when": {
+        "basin": "water",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/basin_stand_water",
+        "y": 270
+      },
+      "when": {
+        "basin": "water",
+        "facing": "west"
+      }
+    }
+  ]
+}

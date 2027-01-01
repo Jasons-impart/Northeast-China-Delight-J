@@ -1,0 +1,28 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "item": "northeast_china_delight:brass_bowl"
+  },
+  "cookingtime": 260,
+  "experience": 1.25,
+  "ingredients": [
+    {
+      "tag": "forge:foods/kimchi"
+    },
+    {
+      "tag": "forge:raw_pork"
+    },
+    {
+      "tag": "forge:cooked_rice"
+    },
+    {
+      "tag": "forge:eggs"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:kimchi_fried_rice"
+  }
+}

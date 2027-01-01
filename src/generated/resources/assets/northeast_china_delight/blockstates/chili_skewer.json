@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0,part=bottom": {
+      "model": "northeast_china_delight:block/chili_skewer_bottom_stage1"
+    },
+    "age=0,part=top": {
+      "model": "northeast_china_delight:block/chili_skewer_top_stage1"
+    },
+    "age=1,part=bottom": {
+      "model": "northeast_china_delight:block/chili_skewer_bottom_stage2"
+    },
+    "age=1,part=top": {
+      "model": "northeast_china_delight:block/chili_skewer_top_stage2"
+    },
+    "age=2,part=bottom": {
+      "model": "northeast_china_delight:block/chili_skewer_bottom_stage3"
+    },
+    "age=2,part=top": {
+      "model": "northeast_china_delight:block/chili_skewer_top_stage3"
+    },
+    "age=3,part=bottom": {
+      "model": "northeast_china_delight:block/chili_skewer_bottom_stage4"
+    },
+    "age=3,part=top": {
+      "model": "northeast_china_delight:block/chili_skewer_top_stage4"
+    }
+  }
+}

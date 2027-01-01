@@ -1,0 +1,41 @@
+{
+  "type": "northeast_china_delight:big_pot_cooking",
+  "container": {
+    "item": "northeast_china_delight:large_basin"
+  },
+  "cook_time": 460,
+  "experience": 3.0,
+  "ingredients": [
+    {
+      "item": "minecraft:chicken"
+    },
+    {
+      "tag": "forge:crops/potato"
+    },
+    {
+      "tag": "forge:dough/wheat"
+    },
+    {
+      "tag": "forge:dough/wheat"
+    },
+    {
+      "tag": "forge:crops/green_bean"
+    },
+    [
+      {
+        "item": "northeast_china_delight:soy_sauce_jar"
+      },
+      {
+        "item": "northeast_china_delight:soy_sauce"
+      }
+    ]
+  ],
+  "input_fluid": {
+    "amount": 1000,
+    "fluid": "minecraft:water"
+  },
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:ground_pot_chicken"
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/feast/enamel_basin"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/feast/sauerkraut_seafood_stew_1"
+      },
+      "when": {
+        "facing": "north",
+        "servings": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/feast/sauerkraut_seafood_stew_2"
+      },
+      "when": {
+        "facing": "north",
+        "servings": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/feast/sauerkraut_seafood_stew_3"
+      },
+      "when": {
+        "facing": "north",
+        "servings": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/feast/sauerkraut_seafood_stew_4"
+      },
+      "when": {
+        "facing": "north",
+        "servings": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/feast/enamel_basin",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/feast/sauerkraut_seafood_stew_1",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "servings": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/feast/sauerkraut_seafood_stew_2",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "servings": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/feast/sauerkraut_seafood_stew_3",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "servings": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/feast/sauerkraut_seafood_stew_4",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "servings": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/feast/enamel_basin",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/feast/sauerkraut_seafood_stew_1",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "servings": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/feast/sauerkraut_seafood_stew_2",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "servings": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/feast/sauerkraut_seafood_stew_3",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "servings": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/feast/sauerkraut_seafood_stew_4",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "servings": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/feast/enamel_basin",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/feast/sauerkraut_seafood_stew_1",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "servings": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/feast/sauerkraut_seafood_stew_2",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "servings": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/feast/sauerkraut_seafood_stew_3",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "servings": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/feast/sauerkraut_seafood_stew_4",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "servings": "4"
+      }
+    }
+  ]
+}

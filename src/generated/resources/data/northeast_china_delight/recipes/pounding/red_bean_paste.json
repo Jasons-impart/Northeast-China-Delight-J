@@ -1,0 +1,11 @@
+{
+  "type": "northeast_china_delight:pounding",
+  "hits": 4,
+  "ingredient": {
+    "tag": "forge:crops/red_bean"
+  },
+  "result_item": {
+    "count": 2,
+    "item": "northeast_china_delight:red_bean_paste"
+  }
+}

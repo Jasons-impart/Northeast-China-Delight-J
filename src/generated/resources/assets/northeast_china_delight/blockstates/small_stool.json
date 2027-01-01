@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "northeast_china_delight:block/small_stool",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "northeast_china_delight:block/small_stool"
+    },
+    "facing=south": {
+      "model": "northeast_china_delight:block/small_stool",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "northeast_china_delight:block/small_stool",
+      "y": 270
+    }
+  }
+}

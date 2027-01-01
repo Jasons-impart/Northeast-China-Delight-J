@@ -1,0 +1,11 @@
+{
+  "type": "northeast_china_delight:pounding",
+  "hits": 4,
+  "ingredient": {
+    "item": "northeast_china_delight:steamed_rice"
+  },
+  "result_item": {
+    "count": 4,
+    "item": "northeast_china_delight:pounded_rice_cake"
+  }
+}

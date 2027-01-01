@@ -1,0 +1,31 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "item": "minecraft:bowl"
+  },
+  "cookingtime": 260,
+  "experience": 1.1,
+  "ingredients": [
+    {
+      "tag": "forge:foods/seasonings/cooking_oil"
+    },
+    {
+      "item": "northeast_china_delight:hairtail"
+    },
+    {
+      "item": "northeast_china_delight:hairtail"
+    },
+    {
+      "tag": "forge:foods/starch"
+    },
+    {
+      "tag": "forge:foods/seasonings/salt"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:dry_fried_hairtail"
+  }
+}

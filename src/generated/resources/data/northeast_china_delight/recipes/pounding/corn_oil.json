@@ -1,0 +1,11 @@
+{
+  "type": "northeast_china_delight:pounding",
+  "hits": 3,
+  "ingredient": {
+    "tag": "forge:seeds/corn"
+  },
+  "result_fluid": {
+    "amount": 50,
+    "fluid": "northeast_china_delight:vegetable_oil"
+  }
+}

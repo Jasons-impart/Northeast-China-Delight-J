@@ -1,0 +1,25 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "item": "minecraft:bowl"
+  },
+  "cookingtime": 220,
+  "experience": 0.85,
+  "ingredients": [
+    {
+      "tag": "northeast_china_delight:pickled_cucumbers"
+    },
+    {
+      "tag": "forge:raw_pork"
+    },
+    {
+      "tag": "forge:foods/seasonings/cooking_oil"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:pickled_cucumber_pork_stirfry"
+  }
+}

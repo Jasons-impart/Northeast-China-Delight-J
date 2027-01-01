@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "northeast_china_delight:peanut_butter_jar"
+    },
+    {
+      "item": "northeast_china_delight:peanut_butter_jar"
+    },
+    {
+      "item": "northeast_china_delight:peanut_butter_jar"
+    },
+    {
+      "item": "northeast_china_delight:peanut_butter_jar"
+    },
+    {
+      "item": "northeast_china_delight:peanut_butter_jar"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "item": "northeast_china_delight:peanut_butter"
+  }
+}

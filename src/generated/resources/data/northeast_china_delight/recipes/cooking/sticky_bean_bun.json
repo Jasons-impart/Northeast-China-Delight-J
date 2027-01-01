@@ -1,0 +1,21 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 240,
+  "experience": 0.8,
+  "ingredients": [
+    {
+      "tag": "forge:flours/corn"
+    },
+    {
+      "tag": "forge:flours/corn"
+    },
+    {
+      "tag": "forge:foods/red_bean_paste"
+    }
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:sticky_bean_bun"
+  }
+}

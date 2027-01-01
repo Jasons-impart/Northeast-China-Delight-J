@@ -1,0 +1,25 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "item": "minecraft:bowl"
+  },
+  "cookingtime": 260,
+  "experience": 0.9,
+  "ingredients": [
+    {
+      "tag": "forge:crops/napa_cabbage"
+    },
+    {
+      "tag": "forge:foods/tofu"
+    },
+    {
+      "tag": "forge:foods/vermicelli"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:cabbage_tofu_vermicelli_stew"
+  }
+}

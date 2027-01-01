@@ -1,0 +1,27 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 240,
+  "experience": 0.9,
+  "ingredients": [
+    {
+      "tag": "forge:foods/red_bean_paste"
+    },
+    {
+      "tag": "forge:sugar"
+    },
+    {
+      "tag": "forge:eggs"
+    },
+    {
+      "tag": "forge:foods/starch"
+    },
+    {
+      "tag": "forge:foods/seasonings/animal_oil"
+    }
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:snowy_bean_paste"
+  }
+}

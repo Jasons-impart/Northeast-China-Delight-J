@@ -1,0 +1,27 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 220,
+  "experience": 0.75,
+  "ingredients": [
+    {
+      "item": "northeast_china_delight:hazelnut"
+    },
+    {
+      "item": "northeast_china_delight:hazelnut"
+    },
+    {
+      "tag": "forge:sugar"
+    },
+    {
+      "tag": "forge:dough/wheat"
+    },
+    {
+      "tag": "forge:foods/seasonings/cooking_oil"
+    }
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:hazelnut_sugar_fire_bun"
+  }
+}

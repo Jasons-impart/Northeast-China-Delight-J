@@ -1,0 +1,77 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/gingham_tablecloth/purple_top"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/gingham_tablecloth/purple_skirt_north"
+      },
+      "when": {
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/gingham_tablecloth/purple_skirt_east"
+      },
+      "when": {
+        "east": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/gingham_tablecloth/purple_skirt_south"
+      },
+      "when": {
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/gingham_tablecloth/purple_skirt_west"
+      },
+      "when": {
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/gingham_tablecloth/purple_corner_ne"
+      },
+      "when": {
+        "east": "false",
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/gingham_tablecloth/purple_corner_nw"
+      },
+      "when": {
+        "north": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/gingham_tablecloth/purple_corner_se"
+      },
+      "when": {
+        "east": "false",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "northeast_china_delight:block/gingham_tablecloth/purple_corner_sw"
+      },
+      "when": {
+        "south": "false",
+        "west": "false"
+      }
+    }
+  ]
+}

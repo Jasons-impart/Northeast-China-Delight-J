@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "northeast_china_delight:big_stove",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "part": "nw"
+              }
+            }
+          ],
+          "name": "northeast_china_delight:big_stove"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "northeast_china_delight:blocks/big_stove"
+}

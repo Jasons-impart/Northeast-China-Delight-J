@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "forge:crops/chile_pepper"
+    },
+    "O": {
+      "item": "minecraft:string"
+    }
+  },
+  "pattern": [
+    "AOA",
+    "AOA",
+    "AOA"
+  ],
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:chili_skewer"
+  }
+}

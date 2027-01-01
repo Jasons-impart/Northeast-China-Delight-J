@@ -1,0 +1,28 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "item": "minecraft:bowl"
+  },
+  "cookingtime": 320,
+  "experience": 1.6,
+  "ingredients": [
+    {
+      "tag": "forge:crops/green_onion"
+    },
+    {
+      "tag": "forge:foods/sea_cucumber"
+    },
+    {
+      "tag": "forge:foods/sea_cucumber"
+    },
+    {
+      "tag": "forge:foods/seasonings/soy_sauce"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:braised_sea_cucumber_scallion"
+  }
+}

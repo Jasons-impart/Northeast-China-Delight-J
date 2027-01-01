@@ -1,0 +1,25 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "item": "minecraft:bowl"
+  },
+  "cookingtime": 240,
+  "experience": 0.85,
+  "ingredients": [
+    {
+      "tag": "forge:foods/seasonings/shrimp_paste"
+    },
+    {
+      "tag": "forge:foods/tofu"
+    },
+    {
+      "tag": "forge:crops/napa_cabbage"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:shrimp_paste_tofu_stew"
+  }
+}

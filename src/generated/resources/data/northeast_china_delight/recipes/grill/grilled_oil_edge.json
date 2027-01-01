@@ -1,0 +1,25 @@
+{
+  "type": "northeast_china_delight:grill",
+  "base": {
+    "item": "northeast_china_delight:oil_edge"
+  },
+  "cook_time": 500,
+  "ordered": true,
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:grilled_oil_edge"
+  },
+  "seasonings": [
+    {
+      "tag": "forge:foods/seasonings/salt"
+    },
+    [
+      {
+        "tag": "forge:foods/seasonings/chili_oil"
+      },
+      {
+        "item": "northeast_china_delight:chili_oil_jar"
+      }
+    ]
+  ]
+}

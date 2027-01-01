@@ -1,0 +1,36 @@
+{
+  "type": "northeast_china_delight:big_pot_cooking",
+  "container": {
+    "item": "northeast_china_delight:large_basin"
+  },
+  "cook_time": 480,
+  "experience": 3.0,
+  "ingredients": [
+    {
+      "item": "northeast_china_delight:pork_ribs"
+    },
+    {
+      "tag": "forge:crops/green_bean"
+    },
+    {
+      "tag": "forge:crops/potato"
+    },
+    {
+      "tag": "forge:dough/wheat"
+    },
+    {
+      "tag": "forge:dough/wheat"
+    },
+    {
+      "tag": "forge:crops/green_onion"
+    }
+  ],
+  "input_fluid": {
+    "amount": 1000,
+    "fluid": "minecraft:water"
+  },
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:ground_pot_ribs"
+  }
+}

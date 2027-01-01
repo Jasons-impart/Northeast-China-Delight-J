@@ -14,7 +14,8 @@
                     "count": 1,
                     "item": "minecraft:glass_bottle"
                 },
-                "experience": 0.35,
+                "cookingtime": 240,
+                "experience": 1.0,
                 "ingredients": [
                     {
                         "item": "fruitsdelight:peach"

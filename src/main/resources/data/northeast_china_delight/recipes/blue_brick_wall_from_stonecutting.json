@@ -1,8 +1,0 @@
-{
-    "type": "minecraft:stonecutting",
-    "ingredient": {
-        "item": "northeast_china_delight:blue_bricks"
-    },
-    "result": "northeast_china_delight:blue_brick_wall",
-    "count": 1
-}

@@ -1,0 +1,25 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "item": "minecraft:glass_bottle"
+  },
+  "cookingtime": 180,
+  "experience": 0.45,
+  "ingredients": [
+    {
+      "tag": "forge:foods/seasonings/cooking_oil"
+    },
+    {
+      "tag": "forge:crops/chile_pepper"
+    },
+    {
+      "tag": "forge:crops/chile_pepper"
+    }
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:chili_oil"
+  }
+}

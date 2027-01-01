@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "northeast_china_delight:pillow"
+    },
+    "Q": {
+      "item": "northeast_china_delight:folded_quilt"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "PP",
+    "QQ",
+    "WW"
+  ],
+  "result": {
+    "item": "northeast_china_delight:floral_double_bed"
+  },
+  "show_notification": true
+}

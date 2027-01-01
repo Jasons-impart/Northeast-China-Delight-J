@@ -1,0 +1,19 @@
+{
+  "type": "northeast_china_delight:grill",
+  "base": {
+    "item": "minecraft:beef"
+  },
+  "cook_time": 400,
+  "ordered": false,
+  "result": {
+    "item": "minecraft:cooked_beef"
+  },
+  "seasonings": [
+    {
+      "tag": "northeast_china_delight:dry_seasonings"
+    },
+    {
+      "tag": "northeast_china_delight:dry_seasonings"
+    }
+  ]
+}

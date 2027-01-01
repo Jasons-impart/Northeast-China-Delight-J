@@ -1,0 +1,25 @@
+{
+  "type": "northeast_china_delight:vat",
+  "ferment_time": 4800,
+  "ingredients": [
+    [
+      {
+        "tag": "forge:raw_fishes"
+      },
+      {
+        "item": "northeast_china_delight:hairtail"
+      }
+    ],
+    {
+      "tag": "forge:foods/seasonings/salt"
+    },
+    {
+      "tag": "forge:foods/seasonings/salt"
+    }
+  ],
+  "result_fluid": {
+    "amount": 250,
+    "fluid": "northeast_china_delight:fish_sauce"
+  },
+  "seal": "stone"
+}
