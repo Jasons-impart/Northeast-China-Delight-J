@@ -1,0 +1,132 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "northeast_china_delight:block/feast/sauerkraut_bone_stew",
+    "food": "northeast_china_delight:block/feast/sauerkraut_bone_stew"
+  },
+  "elements": [
+    {
+      "name": "Broth",
+      "from": [3, 8.78, 3],
+      "to": [13, 8.78, 13],
+      "faces": {
+        "up": {"uv": [0, 0, 5, 5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Tofu",
+      "from": [3.96, 8.26, 4.17],
+      "to": [6.96, 10.26, 7.17],
+      "rotation": {"origin": [5.46, 9.26, 5.67], "axis": "y", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [9, 7, 10.5, 8.5], "texture": "#food"},
+        "south": {"uv": [8.5, 9.5, 10, 10.5], "texture": "#food"},
+        "east": {"uv": [11, 9.5, 12.5, 10.5], "texture": "#food"},
+        "north": {"uv": [8.5, 9.5, 10, 10.5], "texture": "#food"},
+        "west": {"uv": [11, 9.5, 12.5, 10.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pickled cabbage ribbons",
+      "from": [6.5, 9.04, 6.23],
+      "to": [11.5, 9.04, 10.23],
+      "rotation": {"origin": [9, 9.04, 8.23], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [6, 4, 8.5, 6], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Braised short rib",
+      "from": [4.548, 7.64, 8.973],
+      "to": [8.548, 10.64, 11.973],
+      "rotation": {"origin": [6.548, 9.14, 10.473], "axis": "y", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [3, 6, 5, 7.5], "texture": "#food"},
+        "south": {"uv": [13, 6, 15, 7.5], "texture": "#food"},
+        "east": {"uv": [11.5, 7, 13, 8.5], "texture": "#food"},
+        "north": {"uv": [13, 6, 15, 7.5], "texture": "#food"},
+        "west": {"uv": [11.5, 7, 13, 8.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Napa cabbage",
+      "from": [3.93, 9.83, 6.45],
+      "to": [7.93, 9.83, 10.45],
+      "rotation": {"origin": [5.93, 9.83, 8.45], "axis": "x", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [14, 0, 16, 2], "texture": "#food"},
+        "down": {"uv": [14, 3, 16, 5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Meaty joint",
+      "from": [7.802, 8.6, 5.117],
+      "to": [11.802, 10.6, 9.117],
+      "rotation": {"origin": [9.802, 9.6, 7.117], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [0, 6, 2, 8], "texture": "#food"},
+        "south": {"uv": [5.5, 9.5, 7.5, 10.5], "texture": "#food"},
+        "east": {"uv": [5.5, 9.5, 7.5, 10.5], "texture": "#food"},
+        "north": {"uv": [5.5, 9.5, 7.5, 10.5], "texture": "#food"},
+        "west": {"uv": [5.5, 9.5, 7.5, 10.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Marrow cross section",
+      "from": [8.522, 9.98, 5.477],
+      "to": [11.522, 12.98, 8.477],
+      "rotation": {"origin": [10.022, 11.48, 6.977], "axis": "z", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [3, 8.5, 4.5, 10], "texture": "#food"},
+        "south": {"uv": [14, 8.5, 15.5, 10], "texture": "#food"},
+        "east": {"uv": [0, 9, 1.5, 10.5], "texture": "#food"},
+        "north": {"uv": [14, 8.5, 15.5, 10], "texture": "#food"},
+        "west": {"uv": [0, 9, 1.5, 10.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pickled cabbage ribbons",
+      "from": [7.34, 10.27, 8.41],
+      "to": [12.34, 10.27, 12.41],
+      "rotation": {"origin": [9.84, 10.27, 10.41], "axis": "x", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [6, 4, 8.5, 6], "texture": "#food"},
+        "down": {"uv": [9.5, 4, 12, 6], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Marrow cross section",
+      "from": [4.628, 9.21, 8.523],
+      "to": [7.628, 12.21, 11.523],
+      "rotation": {"origin": [6.128, 10.71, 10.023], "axis": "x", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [3, 8.5, 4.5, 10], "texture": "#food"},
+        "south": {"uv": [14, 8.5, 15.5, 10], "texture": "#food"},
+        "east": {"uv": [0, 9, 1.5, 10.5], "texture": "#food"},
+        "north": {"uv": [14, 8.5, 15.5, 10], "texture": "#food"},
+        "west": {"uv": [0, 9, 1.5, 10.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Spring onion",
+      "from": [5.32, 10.7, 4.87],
+      "to": [9.32, 10.7, 7.87],
+      "rotation": {"origin": [7.32, 10.7, 6.37], "axis": "y", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [6, 7, 8, 8.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pickled cabbage ribbons",
+      "from": [3.36, 10.73, 5.1],
+      "to": [9.36, 10.73, 11.1],
+      "rotation": {"origin": [6.36, 10.73, 8.1], "axis": "x", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [6, 0, 9, 3], "texture": "#food"},
+        "down": {"uv": [10, 0, 13, 3], "texture": "#food"}
+      }
+    }
+  ]
+}

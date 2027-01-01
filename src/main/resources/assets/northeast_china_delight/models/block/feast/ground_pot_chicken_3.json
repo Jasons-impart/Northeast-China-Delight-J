@@ -1,0 +1,494 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "northeast_china_delight:block/feast/ground_pot_chicken",
+    "food": "northeast_china_delight:block/feast/ground_pot_chicken"
+  },
+  "elements": [
+    {
+      "name": "Broth",
+      "from": [
+        3,
+        7.58,
+        3
+      ],
+      "to": [
+        13,
+        7.58,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Braised meat",
+      "from": [
+        4.048,
+        7.25,
+        5.406
+      ],
+      "to": [
+        7.048,
+        9.25,
+        8.406
+      ],
+      "rotation": {
+        "origin": [
+          5.548,
+          8.25,
+          6.906
+        ],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            14.5,
+            3,
+            16,
+            4.5
+          ],
+          "texture": "#food"
+        },
+        "south": {
+          "uv": [
+            2,
+            8.5,
+            3.5,
+            9.5
+          ],
+          "texture": "#food"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            8.5,
+            6,
+            9.5
+          ],
+          "texture": "#food"
+        },
+        "north": {
+          "uv": [
+            2,
+            8.5,
+            3.5,
+            9.5
+          ],
+          "texture": "#food"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            8.5,
+            6,
+            9.5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Pot side flatbread",
+      "from": [
+        3.54,
+        8.79,
+        2.94
+      ],
+      "to": [
+        7.54,
+        8.79,
+        5.94
+      ],
+      "rotation": {
+        "origin": [
+          5.54,
+          8.79,
+          4.44
+        ],
+        "axis": "x",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            8.5,
+            3,
+            10.5,
+            4.5
+          ],
+          "texture": "#food"
+        },
+        "down": {
+          "uv": [
+            11.5,
+            3,
+            13.5,
+            4.5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Potato",
+      "from": [
+        10.256,
+        7.3,
+        5.256
+      ],
+      "to": [
+        12.256,
+        9.3,
+        8.256
+      ],
+      "rotation": {
+        "origin": [
+          11.256,
+          8.3,
+          6.756
+        ],
+        "axis": "y",
+        "angle": -22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            14.5,
+            8,
+            15.5,
+            9.5
+          ],
+          "texture": "#food"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            10.5,
+            5.5,
+            11.5
+          ],
+          "texture": "#food"
+        },
+        "east": {
+          "uv": [
+            7,
+            8.5,
+            8.5,
+            9.5
+          ],
+          "texture": "#food"
+        },
+        "north": {
+          "uv": [
+            4.5,
+            10.5,
+            5.5,
+            11.5
+          ],
+          "texture": "#food"
+        },
+        "west": {
+          "uv": [
+            7,
+            8.5,
+            8.5,
+            9.5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Pot side flatbread",
+      "from": [
+        8.53,
+        8.79,
+        2.94
+      ],
+      "to": [
+        12.53,
+        8.79,
+        5.94
+      ],
+      "rotation": {
+        "origin": [
+          10.53,
+          8.79,
+          4.44
+        ],
+        "axis": "x",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            8.5,
+            5.5,
+            10.5,
+            7
+          ],
+          "texture": "#food"
+        },
+        "down": {
+          "uv": [
+            11.5,
+            5.5,
+            13.5,
+            7
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Snapped green beans",
+      "from": [
+        6.35,
+        9.42,
+        4.7
+      ],
+      "to": [
+        10.35,
+        9.42,
+        8.7
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            6,
+            0,
+            8,
+            2
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Chicken drumstick",
+      "from": [
+        5.65,
+        7.5,
+        8.33
+      ],
+      "to": [
+        9.65,
+        10.5,
+        11.33
+      ],
+      "rotation": {
+        "origin": [
+          7.65,
+          10.5,
+          9.83
+        ],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            6,
+            2,
+            7.5
+          ],
+          "texture": "#food"
+        },
+        "south": {
+          "uv": [
+            3,
+            6,
+            5,
+            7.5
+          ],
+          "texture": "#food"
+        },
+        "east": {
+          "uv": [
+            14.5,
+            5.5,
+            16,
+            7
+          ],
+          "texture": "#food"
+        },
+        "north": {
+          "uv": [
+            3,
+            6,
+            5,
+            7.5
+          ],
+          "texture": "#food"
+        },
+        "west": {
+          "uv": [
+            14.5,
+            5.5,
+            16,
+            7
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Bone",
+      "from": [
+        3.65,
+        8.16,
+        8.83
+      ],
+      "to": [
+        5.65,
+        10.16,
+        10.83
+      ],
+      "rotation": {
+        "origin": [
+          7.65,
+          10.5,
+          9.83
+        ],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            6.5,
+            10.5,
+            7.5,
+            11.5
+          ],
+          "texture": "#food"
+        },
+        "south": {
+          "uv": [
+            8.5,
+            10.5,
+            9.5,
+            11.5
+          ],
+          "texture": "#food"
+        },
+        "north": {
+          "uv": [
+            8.5,
+            10.5,
+            9.5,
+            11.5
+          ],
+          "texture": "#food"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            10.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#food"
+        },
+        "down": {
+          "uv": [
+            12.5,
+            10.5,
+            13.5,
+            11.5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Pot side flatbread",
+      "from": [
+        10.06,
+        8.79,
+        7.8
+      ],
+      "to": [
+        13.06,
+        8.79,
+        11.8
+      ],
+      "rotation": {
+        "origin": [
+          11.56,
+          8.79,
+          9.8
+        ],
+        "axis": "z",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            9,
+            0,
+            10.5,
+            2
+          ],
+          "texture": "#food"
+        },
+        "down": {
+          "uv": [
+            11.5,
+            0,
+            13,
+            2
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Spring onion",
+      "from": [
+        6.28,
+        10.58,
+        8.21
+      ],
+      "to": [
+        10.28,
+        10.58,
+        11.21
+      ],
+      "rotation": {
+        "origin": [
+          8.28,
+          10.58,
+          9.71
+        ],
+        "axis": "y",
+        "angle": -22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            6,
+            6,
+            8,
+            7.5
+          ],
+          "texture": "#food"
+        }
+      }
+    }
+  ]
+}

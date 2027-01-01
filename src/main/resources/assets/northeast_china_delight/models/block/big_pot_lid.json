@@ -1,0 +1,51 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "northeast_china_delight:quad_split",
+  "textures": {
+    "particle": "northeast_china_delight:block/big_pot_lid",
+    "lid": "northeast_china_delight:block/big_pot_lid",
+    "handle": "northeast_china_delight:block/big_pot_lid_handle"
+  },
+  "elements": [
+    {
+      "from": [4, 17, 4], "to": [28, 19, 28],
+      "faces": {
+        "north": {"uv": [0, 12.5, 12, 13.5], "texture": "#lid"},
+        "south": {"uv": [0, 12.5, 12, 13.5], "texture": "#lid"},
+        "west": {"uv": [0, 12.5, 12, 13.5], "texture": "#lid"},
+        "east": {"uv": [0, 12.5, 12, 13.5], "texture": "#lid"},
+        "up": {"uv": [0, 0, 12, 12], "texture": "#lid"},
+        "down": {"uv": [0, 0, 12, 12], "texture": "#lid"}
+      }
+    },
+    {
+      "from": [11, 19, 15], "to": [13, 20, 17],
+      "faces": {
+        "north": {"uv": [4, 2, 6, 3], "texture": "#handle"},
+        "south": {"uv": [4, 2, 6, 3], "texture": "#handle"},
+        "west": {"uv": [4, 2, 6, 3], "texture": "#handle"},
+        "east": {"uv": [4, 2, 6, 3], "texture": "#handle"}
+      }
+    },
+    {
+      "from": [19, 19, 15], "to": [21, 20, 17],
+      "faces": {
+        "north": {"uv": [4, 2, 6, 3], "texture": "#handle"},
+        "south": {"uv": [4, 2, 6, 3], "texture": "#handle"},
+        "west": {"uv": [4, 2, 6, 3], "texture": "#handle"},
+        "east": {"uv": [4, 2, 6, 3], "texture": "#handle"}
+      }
+    },
+    {
+      "from": [11, 20, 15], "to": [21, 21, 17],
+      "faces": {
+        "north": {"uv": [0, 4, 10, 5], "texture": "#handle"},
+        "south": {"uv": [0, 4, 10, 5], "texture": "#handle"},
+        "west": {"uv": [0, 4, 2, 5], "texture": "#handle"},
+        "east": {"uv": [0, 4, 2, 5], "texture": "#handle"},
+        "up": {"uv": [0, 0, 10, 2], "texture": "#handle"},
+        "down": {"uv": [0, 2, 10, 4], "texture": "#handle"}
+      }
+    }
+  ]
+}

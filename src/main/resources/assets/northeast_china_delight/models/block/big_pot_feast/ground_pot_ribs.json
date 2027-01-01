@@ -1,0 +1,307 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "northeast_china_delight:block/big_pot_feast/ground_pot_ribs",
+    "food": "northeast_china_delight:block/big_pot_feast/ground_pot_ribs"
+  },
+  "elements": [
+    {
+      "name": "Broth",
+      "from": [-1.95, 14.8, -1.95],
+      "to": [17.95, 14.8, 17.95],
+      "faces": {
+        "up": {"uv": [0, 0, 5, 5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pan baked flatbread",
+      "from": [-1.38, 15.32, -1.84],
+      "to": [4.62, 16.32, 1.16],
+      "rotation": {"origin": [1.62, 15.82, -0.34], "axis": "x", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [10.5, 1.75, 12, 2.5], "texture": "#food"},
+        "south": {"uv": [8, 4.25, 9.5, 4.5], "texture": "#food"},
+        "east": {"uv": [5.5, 4.5, 6.25, 4.75], "texture": "#food"},
+        "north": {"uv": [10, 4.25, 11.5, 4.5], "texture": "#food"},
+        "west": {"uv": [5.5, 4.5, 6.25, 4.75], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pan baked flatbread",
+      "from": [5.02, 15.32, -1.84],
+      "to": [11.02, 16.32, 1.16],
+      "rotation": {"origin": [8.02, 15.82, -0.34], "axis": "x", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [12.5, 1.75, 14, 2.5], "texture": "#food"},
+        "south": {"uv": [8, 4.25, 9.5, 4.5], "texture": "#food"},
+        "east": {"uv": [5.5, 4.5, 6.25, 4.75], "texture": "#food"},
+        "north": {"uv": [10, 4.25, 11.5, 4.5], "texture": "#food"},
+        "west": {"uv": [5.5, 4.5, 6.25, 4.75], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pan baked flatbread",
+      "from": [11.43, 15.32, -1.84],
+      "to": [17.43, 16.32, 1.16],
+      "rotation": {"origin": [14.43, 15.82, -0.34], "axis": "x", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [5.5, 2, 7, 2.75], "texture": "#food"},
+        "south": {"uv": [8, 4.25, 9.5, 4.5], "texture": "#food"},
+        "east": {"uv": [5.5, 4.5, 6.25, 4.75], "texture": "#food"},
+        "north": {"uv": [10, 4.25, 11.5, 4.5], "texture": "#food"},
+        "west": {"uv": [5.5, 4.5, 6.25, 4.75], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pan baked flatbread",
+      "from": [14.84, 15.32, 2.58],
+      "to": [17.84, 16.32, 7.58],
+      "rotation": {"origin": [16.34, 15.82, 5.08], "axis": "z", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [9, 0, 9.75, 1.25], "texture": "#food"},
+        "south": {"uv": [5.5, 4.5, 6.25, 4.75], "texture": "#food"},
+        "east": {"uv": [12, 4.25, 13.25, 4.5], "texture": "#food"},
+        "north": {"uv": [5.5, 4.5, 6.25, 4.75], "texture": "#food"},
+        "west": {"uv": [13.75, 4.25, 15, 4.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pan baked flatbread",
+      "from": [14.84, 15.32, 8.41],
+      "to": [17.84, 16.32, 13.41],
+      "rotation": {"origin": [16.34, 15.82, 10.91], "axis": "z", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [10.25, 0, 11, 1.25], "texture": "#food"},
+        "south": {"uv": [5.5, 4.5, 6.25, 4.75], "texture": "#food"},
+        "east": {"uv": [12, 4.25, 13.25, 4.5], "texture": "#food"},
+        "north": {"uv": [5.5, 4.5, 6.25, 4.75], "texture": "#food"},
+        "west": {"uv": [13.75, 4.25, 15, 4.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pan baked flatbread",
+      "from": [-1.38, 15.32, 14.84],
+      "to": [4.62, 16.32, 17.84],
+      "rotation": {"origin": [1.62, 15.82, 16.34], "axis": "x", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [7.5, 2, 9, 2.75], "texture": "#food"},
+        "south": {"uv": [10, 4.25, 11.5, 4.5], "texture": "#food"},
+        "east": {"uv": [5.5, 4.5, 6.25, 4.75], "texture": "#food"},
+        "north": {"uv": [8, 4.25, 9.5, 4.5], "texture": "#food"},
+        "west": {"uv": [5.5, 4.5, 6.25, 4.75], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pan baked flatbread",
+      "from": [5.02, 15.32, 14.84],
+      "to": [11.02, 16.32, 17.84],
+      "rotation": {"origin": [8.02, 15.82, 16.34], "axis": "x", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [10.5, 3, 12, 3.75], "texture": "#food"},
+        "south": {"uv": [10, 4.25, 11.5, 4.5], "texture": "#food"},
+        "east": {"uv": [5.5, 4.5, 6.25, 4.75], "texture": "#food"},
+        "north": {"uv": [8, 4.25, 9.5, 4.5], "texture": "#food"},
+        "west": {"uv": [5.5, 4.5, 6.25, 4.75], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pan baked flatbread",
+      "from": [11.43, 15.32, 14.84],
+      "to": [17.43, 16.32, 17.84],
+      "rotation": {"origin": [14.43, 15.82, 16.34], "axis": "x", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [12.5, 3, 14, 3.75], "texture": "#food"},
+        "south": {"uv": [10, 4.25, 11.5, 4.5], "texture": "#food"},
+        "east": {"uv": [5.5, 4.5, 6.25, 4.75], "texture": "#food"},
+        "north": {"uv": [8, 4.25, 9.5, 4.5], "texture": "#food"},
+        "west": {"uv": [5.5, 4.5, 6.25, 4.75], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pan baked flatbread",
+      "from": [-1.84, 15.32, 2.58],
+      "to": [1.16, 16.32, 7.58],
+      "rotation": {"origin": [-0.34, 15.82, 5.08], "axis": "z", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [11.5, 0, 12.25, 1.25], "texture": "#food"},
+        "south": {"uv": [5.5, 4.5, 6.25, 4.75], "texture": "#food"},
+        "east": {"uv": [13.75, 4.25, 15, 4.5], "texture": "#food"},
+        "north": {"uv": [5.5, 4.5, 6.25, 4.75], "texture": "#food"},
+        "west": {"uv": [12, 4.25, 13.25, 4.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pan baked flatbread",
+      "from": [-1.84, 15.32, 8.41],
+      "to": [1.16, 16.32, 13.41],
+      "rotation": {"origin": [-0.34, 15.82, 10.91], "axis": "z", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [12.75, 0, 13.5, 1.25], "texture": "#food"},
+        "south": {"uv": [5.5, 4.5, 6.25, 4.75], "texture": "#food"},
+        "east": {"uv": [13.75, 4.25, 15, 4.5], "texture": "#food"},
+        "north": {"uv": [5.5, 4.5, 6.25, 4.75], "texture": "#food"},
+        "west": {"uv": [12, 4.25, 13.25, 4.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Roasted rib",
+      "from": [3.82, 14.11, 2.12],
+      "to": [8.82, 18.11, 6.12],
+      "rotation": {"origin": [6.32, 18.11, 4.12], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [14, 0, 15.25, 1], "texture": "#food"},
+        "south": {"uv": [14, 1.5, 15.25, 2.5], "texture": "#food"},
+        "east": {"uv": [9, 1.75, 10, 2.75], "texture": "#food"},
+        "north": {"uv": [14, 1.5, 15.25, 2.5], "texture": "#food"},
+        "west": {"uv": [9, 1.75, 10, 2.75], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Exposed rib",
+      "from": [2.82, 15.25, 3.12],
+      "to": [3.82, 17.25, 5.12],
+      "rotation": {"origin": [6.32, 18.11, 4.12], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [9.75, 3.25, 10, 3.75], "texture": "#food"},
+        "south": {"uv": [6.5, 4.25, 6.75, 4.75], "texture": "#food"},
+        "north": {"uv": [6.5, 4.25, 6.75, 4.75], "texture": "#food"},
+        "west": {"uv": [7.75, 3.25, 8.25, 3.75], "texture": "#food"},
+        "down": {"uv": [7.25, 4.25, 7.5, 4.75], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Exposed rib",
+      "from": [8.82, 15.25, 3.12],
+      "to": [9.82, 17.25, 5.12],
+      "rotation": {"origin": [6.32, 18.11, 4.12], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [9.75, 3.25, 10, 3.75], "texture": "#food"},
+        "south": {"uv": [6.5, 4.25, 6.75, 4.75], "texture": "#food"},
+        "east": {"uv": [7.75, 3.25, 8.25, 3.75], "texture": "#food"},
+        "north": {"uv": [6.5, 4.25, 6.75, 4.75], "texture": "#food"},
+        "down": {"uv": [7.25, 4.25, 7.5, 4.75], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Roasted rib",
+      "from": [7.432, 14.73, 5.278],
+      "to": [12.432, 18.73, 9.278],
+      "rotation": {"origin": [9.932, 18.73, 7.278], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [14, 0, 15.25, 1], "texture": "#food"},
+        "south": {"uv": [14, 1.5, 15.25, 2.5], "texture": "#food"},
+        "east": {"uv": [9, 1.75, 10, 2.75], "texture": "#food"},
+        "north": {"uv": [14, 1.5, 15.25, 2.5], "texture": "#food"},
+        "west": {"uv": [9, 1.75, 10, 2.75], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Exposed rib",
+      "from": [6.432, 15.87, 6.278],
+      "to": [7.432, 17.87, 8.278],
+      "rotation": {"origin": [9.932, 18.73, 7.278], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [9.75, 3.25, 10, 3.75], "texture": "#food"},
+        "south": {"uv": [6.5, 4.25, 6.75, 4.75], "texture": "#food"},
+        "north": {"uv": [6.5, 4.25, 6.75, 4.75], "texture": "#food"},
+        "west": {"uv": [7.75, 3.25, 8.25, 3.75], "texture": "#food"},
+        "down": {"uv": [7.25, 4.25, 7.5, 4.75], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Exposed rib",
+      "from": [12.432, 15.87, 6.278],
+      "to": [13.432, 17.87, 8.278],
+      "rotation": {"origin": [9.932, 18.73, 7.278], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [9.75, 3.25, 10, 3.75], "texture": "#food"},
+        "south": {"uv": [6.5, 4.25, 6.75, 4.75], "texture": "#food"},
+        "east": {"uv": [7.75, 3.25, 8.25, 3.75], "texture": "#food"},
+        "north": {"uv": [6.5, 4.25, 6.75, 4.75], "texture": "#food"},
+        "down": {"uv": [7.25, 4.25, 7.5, 4.75], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Roasted rib",
+      "from": [3.951, 13.91, 9.987],
+      "to": [8.951, 17.91, 13.987],
+      "rotation": {"origin": [6.451, 17.91, 11.987], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [14, 0, 15.25, 1], "texture": "#food"},
+        "south": {"uv": [14, 1.5, 15.25, 2.5], "texture": "#food"},
+        "east": {"uv": [9, 1.75, 10, 2.75], "texture": "#food"},
+        "north": {"uv": [14, 1.5, 15.25, 2.5], "texture": "#food"},
+        "west": {"uv": [9, 1.75, 10, 2.75], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Exposed rib",
+      "from": [2.951, 15.05, 10.987],
+      "to": [3.951, 17.05, 12.987],
+      "rotation": {"origin": [6.451, 17.91, 11.987], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [9.75, 3.25, 10, 3.75], "texture": "#food"},
+        "south": {"uv": [6.5, 4.25, 6.75, 4.75], "texture": "#food"},
+        "north": {"uv": [6.5, 4.25, 6.75, 4.75], "texture": "#food"},
+        "west": {"uv": [7.75, 3.25, 8.25, 3.75], "texture": "#food"},
+        "down": {"uv": [7.25, 4.25, 7.5, 4.75], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Exposed rib",
+      "from": [8.951, 15.05, 10.987],
+      "to": [9.951, 17.05, 12.987],
+      "rotation": {"origin": [6.451, 17.91, 11.987], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [9.75, 3.25, 10, 3.75], "texture": "#food"},
+        "south": {"uv": [6.5, 4.25, 6.75, 4.75], "texture": "#food"},
+        "east": {"uv": [7.75, 3.25, 8.25, 3.75], "texture": "#food"},
+        "north": {"uv": [6.5, 4.25, 6.75, 4.75], "texture": "#food"},
+        "down": {"uv": [7.25, 4.25, 7.5, 4.75], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Potato",
+      "from": [2.38, 14.47, 7.39],
+      "to": [4.38, 16.47, 10.39],
+      "rotation": {"origin": [3.38, 15.47, 8.89], "axis": "y", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [5.5, 3.25, 6, 4], "texture": "#food"},
+        "south": {"uv": [8.75, 3.25, 9.25, 3.75], "texture": "#food"},
+        "east": {"uv": [6.5, 3.25, 7.25, 3.75], "texture": "#food"},
+        "north": {"uv": [8.75, 3.25, 9.25, 3.75], "texture": "#food"},
+        "west": {"uv": [6.5, 3.25, 7.25, 3.75], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Snapped green beans",
+      "from": [2.78, 17.52, 3.88],
+      "to": [7.78, 17.52, 9.88],
+      "rotation": {"origin": [5.28, 17.52, 6.88], "axis": "x", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [5.5, 0, 6.75, 1.5], "texture": "#food"},
+        "down": {"uv": [7.25, 0, 8.5, 1.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Spring onion",
+      "from": [8.382, 18.81, 5.688],
+      "to": [12.382, 18.81, 8.688],
+      "rotation": {"origin": [10.382, 18.81, 7.188], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [14.5, 3, 15.5, 3.75], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Spring onion",
+      "from": [4.231, 17.99, 11.407],
+      "to": [8.231, 17.99, 14.407],
+      "rotation": {"origin": [6.231, 17.99, 12.907], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [14.5, 3, 15.5, 3.75], "texture": "#food"}
+      }
+    }
+  ]
+}

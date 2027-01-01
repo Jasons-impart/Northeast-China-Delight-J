@@ -1,0 +1,146 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "northeast_china_delight:block/feast/ground_pot_chicken",
+    "food": "northeast_china_delight:block/feast/ground_pot_chicken"
+  },
+  "elements": [
+    {
+      "name": "Broth",
+      "from": [
+        3,
+        5.18,
+        3
+      ],
+      "to": [
+        13,
+        5.18,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Braised meat",
+      "from": [
+        4.048,
+        4.85,
+        5.406
+      ],
+      "to": [
+        7.048,
+        6.85,
+        8.406
+      ],
+      "rotation": {
+        "origin": [
+          5.548,
+          5.85,
+          6.906
+        ],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            14.5,
+            3,
+            16,
+            4.5
+          ],
+          "texture": "#food"
+        },
+        "south": {
+          "uv": [
+            2,
+            8.5,
+            3.5,
+            9.5
+          ],
+          "texture": "#food"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            8.5,
+            6,
+            9.5
+          ],
+          "texture": "#food"
+        },
+        "north": {
+          "uv": [
+            2,
+            8.5,
+            3.5,
+            9.5
+          ],
+          "texture": "#food"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            8.5,
+            6,
+            9.5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Pot side flatbread",
+      "from": [
+        3.54,
+        6.39,
+        2.94
+      ],
+      "to": [
+        7.54,
+        6.39,
+        5.94
+      ],
+      "rotation": {
+        "origin": [
+          5.54,
+          6.39,
+          4.44
+        ],
+        "axis": "x",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            8.5,
+            3,
+            10.5,
+            4.5
+          ],
+          "texture": "#food"
+        },
+        "down": {
+          "uv": [
+            11.5,
+            3,
+            13.5,
+            4.5
+          ],
+          "texture": "#food"
+        }
+      }
+    }
+  ]
+}

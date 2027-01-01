@@ -1,0 +1,141 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "northeast_china_delight:block/big_pot_feast/steamed_rice",
+    "food": "northeast_china_delight:block/big_pot_feast/steamed_rice"
+  },
+  "elements": [
+    {
+      "name": "Rice bed",
+      "from": [-1.95, 14.8, -1.95],
+      "to": [17.95, 14.8, 17.95],
+      "faces": {
+        "up": {"uv": [0, 0, 5, 5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pearl rice",
+      "from": [2, 14.23, 3],
+      "to": [14, 18.23, 13],
+      "faces": {
+        "up": {"uv": [5.5, 4, 8.5, 6.5], "texture": "#food"},
+        "south": {"uv": [0, 8, 3, 9], "texture": "#food"},
+        "east": {"uv": [13.5, 7.75, 16, 8.75], "texture": "#food"},
+        "north": {"uv": [0, 8, 3, 9], "texture": "#food"},
+        "west": {"uv": [13.5, 7.75, 16, 8.75], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pearl rice",
+      "from": [4, 18.23, 5],
+      "to": [12, 20.23, 11],
+      "faces": {
+        "up": {"uv": [13.5, 4, 15.5, 5.5], "texture": "#food"},
+        "south": {"uv": [8, 10.5, 10, 11], "texture": "#food"},
+        "east": {"uv": [10.5, 10.5, 12, 11], "texture": "#food"},
+        "north": {"uv": [8, 10.5, 10, 11], "texture": "#food"},
+        "west": {"uv": [10.5, 10.5, 12, 11], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Loose grains",
+      "from": [0, 17.47, 9.84],
+      "to": [16, 17.47, 17.84],
+      "rotation": {"origin": [8, 17.47, 13.84], "axis": "x", "angle": 45},
+      "faces": {
+        "up": {"uv": [9, 4, 13, 6], "texture": "#food"},
+        "down": {"uv": [0, 5.5, 4, 7.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Loose grains",
+      "from": [0, 17.47, -1.84],
+      "to": [16, 17.47, 6.16],
+      "rotation": {"origin": [8, 17.47, 2.16], "axis": "x", "angle": -45},
+      "faces": {
+        "up": {"uv": [9, 6.5, 13, 8.5], "texture": "#food"},
+        "down": {"uv": [4.5, 7, 8.5, 9], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Loose grains",
+      "from": [10.84, 17.47, 1],
+      "to": [18.84, 17.47, 15],
+      "rotation": {"origin": [14.84, 17.47, 8], "axis": "z", "angle": -45},
+      "faces": {
+        "up": {"uv": [5.5, 0, 7.5, 3.5], "texture": "#food"},
+        "down": {"uv": [8, 0, 10, 3.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Loose grains",
+      "from": [-2.84, 17.47, 1],
+      "to": [5.16, 17.47, 15],
+      "rotation": {"origin": [1.16, 17.47, 8], "axis": "z", "angle": 45},
+      "faces": {
+        "up": {"uv": [10.5, 0, 12.5, 3.5], "texture": "#food"},
+        "down": {"uv": [13, 0, 15, 3.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Loose grains",
+      "from": [4.47, 20.35, 6.66],
+      "to": [11.47, 20.35, 9.66],
+      "rotation": {"origin": [7.97, 20.35, 8.16], "axis": "x", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [0, 9.5, 1.75, 10.25], "texture": "#food"},
+        "down": {"uv": [2.25, 9.5, 4, 10.25], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Loose grains",
+      "from": [0.52, 18.68, 10.78],
+      "to": [5.52, 18.68, 14.78],
+      "rotation": {"origin": [3.02, 18.68, 12.78], "axis": "x", "angle": 45},
+      "faces": {
+        "up": {"uv": [9, 9, 10.25, 10], "texture": "#food"},
+        "down": {"uv": [10.75, 9, 12, 10], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Loose grains",
+      "from": [11.92, 18.62, 5.56],
+      "to": [15.92, 18.62, 10.56],
+      "rotation": {"origin": [13.92, 18.62, 8.06], "axis": "z", "angle": -45},
+      "faces": {
+        "up": {"uv": [13.5, 6, 14.5, 7.25], "texture": "#food"},
+        "down": {"uv": [15, 6, 16, 7.25], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Loose grains",
+      "from": [4.67, 19.08, 2.19],
+      "to": [9.67, 19.08, 5.19],
+      "rotation": {"origin": [7.17, 19.08, 3.69], "axis": "x", "angle": -45},
+      "faces": {
+        "up": {"uv": [4.5, 9.5, 5.75, 10.25], "texture": "#food"},
+        "down": {"uv": [6.25, 9.5, 7.5, 10.25], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Loose grains",
+      "from": [-1.16, 15.18, 12.16],
+      "to": [3.84, 15.18, 16.16],
+      "rotation": {"origin": [1.34, 15.18, 14.16], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [12.5, 9.25, 13.75, 10.25], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Loose grains",
+      "from": [12.1, 15.15, 0.32],
+      "to": [17.1, 15.15, 4.32],
+      "rotation": {"origin": [14.6, 15.15, 2.32], "axis": "y", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [14.25, 9.25, 15.5, 10.25], "texture": "#food"}
+      }
+    }
+  ]
+}

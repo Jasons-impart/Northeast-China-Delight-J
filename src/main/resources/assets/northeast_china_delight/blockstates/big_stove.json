@@ -2,1065 +2,192 @@
   "multipart": [
     {
       "when": {
-        "facing": "north",
-        "part": "nw",
-        "lit": "false"
+        "facing": "north"
       },
       "apply": {
-        "model": "northeast_china_delight:block/big_stove_nw"
+        "model": "northeast_china_delight:block/big_stove_lit"
       }
     },
     {
       "when": {
         "facing": "north",
-        "part": "nw",
-        "lit": "true"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_nw_lit"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "part": "nw",
-        "lit": "true",
         "pot": "none"
       },
       "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_tall_nw"
+        "model": "northeast_china_delight:block/big_stove_fire_tall"
       }
     },
     {
       "when": {
         "facing": "north",
-        "part": "nw",
-        "lit": "true",
         "pot": "pot|lid"
       },
       "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_nw"
+        "model": "northeast_china_delight:block/big_stove_fire"
       }
     },
     {
       "when": {
         "facing": "north",
-        "part": "nw",
         "pot": "pot|lid"
       },
       "apply": {
-        "model": "northeast_china_delight:block/big_iron_pot_nw"
+        "model": "northeast_china_delight:block/big_iron_pot"
       }
     },
     {
       "when": {
         "facing": "north",
-        "part": "nw",
         "pot": "lid"
       },
       "apply": {
-        "model": "northeast_china_delight:block/big_pot_lid_nw"
+        "model": "northeast_china_delight:block/big_pot_lid"
       }
     },
     {
       "when": {
-        "facing": "north",
-        "part": "ne",
-        "lit": "false"
+        "facing": "east"
       },
       "apply": {
-        "model": "northeast_china_delight:block/big_stove_ne"
+        "model": "northeast_china_delight:block/big_stove_lit",
+        "y": 90
       }
     },
     {
       "when": {
-        "facing": "north",
-        "part": "ne",
-        "lit": "true"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_ne_lit"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "part": "ne",
-        "lit": "true",
+        "facing": "east",
         "pot": "none"
       },
       "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_tall_ne"
+        "model": "northeast_china_delight:block/big_stove_fire_tall",
+        "y": 90
       }
     },
     {
       "when": {
-        "facing": "north",
-        "part": "ne",
-        "lit": "true",
+        "facing": "east",
         "pot": "pot|lid"
       },
       "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_ne"
+        "model": "northeast_china_delight:block/big_stove_fire",
+        "y": 90
       }
     },
     {
       "when": {
-        "facing": "north",
-        "part": "ne",
+        "facing": "east",
         "pot": "pot|lid"
       },
       "apply": {
-        "model": "northeast_china_delight:block/big_iron_pot_ne"
+        "model": "northeast_china_delight:block/big_iron_pot",
+        "y": 90
       }
     },
     {
       "when": {
-        "facing": "north",
-        "part": "ne",
+        "facing": "east",
         "pot": "lid"
       },
       "apply": {
-        "model": "northeast_china_delight:block/big_pot_lid_ne"
+        "model": "northeast_china_delight:block/big_pot_lid",
+        "y": 90
       }
     },
     {
       "when": {
-        "facing": "north",
-        "part": "sw",
-        "lit": "false"
+        "facing": "south"
       },
       "apply": {
-        "model": "northeast_china_delight:block/big_stove_sw"
+        "model": "northeast_china_delight:block/big_stove_lit",
+        "y": 180
       }
     },
     {
       "when": {
-        "facing": "north",
-        "part": "sw",
-        "lit": "true"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_sw_lit"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "part": "sw",
-        "lit": "true",
+        "facing": "south",
         "pot": "none"
       },
       "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_tall_sw"
+        "model": "northeast_china_delight:block/big_stove_fire_tall",
+        "y": 180
       }
     },
     {
       "when": {
-        "facing": "north",
-        "part": "sw",
-        "lit": "true",
+        "facing": "south",
         "pot": "pot|lid"
       },
       "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_sw"
+        "model": "northeast_china_delight:block/big_stove_fire",
+        "y": 180
       }
     },
     {
       "when": {
-        "facing": "north",
-        "part": "sw",
+        "facing": "south",
         "pot": "pot|lid"
       },
       "apply": {
-        "model": "northeast_china_delight:block/big_iron_pot_sw"
+        "model": "northeast_china_delight:block/big_iron_pot",
+        "y": 180
       }
     },
     {
       "when": {
-        "facing": "north",
-        "part": "sw",
+        "facing": "south",
         "pot": "lid"
       },
       "apply": {
-        "model": "northeast_china_delight:block/big_pot_lid_sw"
+        "model": "northeast_china_delight:block/big_pot_lid",
+        "y": 180
       }
     },
     {
       "when": {
-        "facing": "north",
-        "part": "se",
-        "lit": "false"
+        "facing": "west"
       },
       "apply": {
-        "model": "northeast_china_delight:block/big_stove_se"
+        "model": "northeast_china_delight:block/big_stove_lit",
+        "y": 270
       }
     },
     {
       "when": {
-        "facing": "north",
-        "part": "se",
-        "lit": "true"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_se_lit"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "part": "se",
-        "lit": "true",
+        "facing": "west",
         "pot": "none"
       },
       "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_tall_se"
+        "model": "northeast_china_delight:block/big_stove_fire_tall",
+        "y": 270
       }
     },
     {
       "when": {
-        "facing": "north",
-        "part": "se",
-        "lit": "true",
+        "facing": "west",
         "pot": "pot|lid"
       },
       "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_se"
+        "model": "northeast_china_delight:block/big_stove_fire",
+        "y": 270
       }
     },
     {
       "when": {
-        "facing": "north",
-        "part": "se",
+        "facing": "west",
         "pot": "pot|lid"
       },
       "apply": {
-        "model": "northeast_china_delight:block/big_iron_pot_se"
+        "model": "northeast_china_delight:block/big_iron_pot",
+        "y": 270
       }
     },
     {
       "when": {
-        "facing": "north",
-        "part": "se",
+        "facing": "west",
         "pot": "lid"
       },
       "apply": {
-        "model": "northeast_china_delight:block/big_pot_lid_se"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "nw",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_nw",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "nw",
-        "lit": "true"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_nw_lit",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "nw",
-        "lit": "true",
-        "pot": "none"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_tall_nw",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "nw",
-        "lit": "true",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_nw",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "nw",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_iron_pot_nw",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "nw",
-        "pot": "lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_pot_lid_nw",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "ne",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_ne",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "ne",
-        "lit": "true"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_ne_lit",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "ne",
-        "lit": "true",
-        "pot": "none"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_tall_ne",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "ne",
-        "lit": "true",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_ne",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "ne",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_iron_pot_ne",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "ne",
-        "pot": "lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_pot_lid_ne",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "sw",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_sw",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "sw",
-        "lit": "true"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_sw_lit",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "sw",
-        "lit": "true",
-        "pot": "none"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_tall_sw",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "sw",
-        "lit": "true",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_sw",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "sw",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_iron_pot_sw",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "sw",
-        "pot": "lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_pot_lid_sw",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "se",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_se",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "se",
-        "lit": "true"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_se_lit",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "se",
-        "lit": "true",
-        "pot": "none"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_tall_se",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "se",
-        "lit": "true",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_se",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "se",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_iron_pot_se",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "se",
-        "pot": "lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_pot_lid_se",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "nw",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_nw",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "nw",
-        "lit": "true"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_nw_lit",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "nw",
-        "lit": "true",
-        "pot": "none"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_tall_nw",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "nw",
-        "lit": "true",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_nw",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "nw",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_iron_pot_nw",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "nw",
-        "pot": "lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_pot_lid_nw",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "ne",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_ne",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "ne",
-        "lit": "true"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_ne_lit",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "ne",
-        "lit": "true",
-        "pot": "none"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_tall_ne",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "ne",
-        "lit": "true",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_ne",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "ne",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_iron_pot_ne",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "ne",
-        "pot": "lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_pot_lid_ne",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "sw",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_sw",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "sw",
-        "lit": "true"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_sw_lit",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "sw",
-        "lit": "true",
-        "pot": "none"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_tall_sw",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "sw",
-        "lit": "true",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_sw",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "sw",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_iron_pot_sw",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "sw",
-        "pot": "lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_pot_lid_sw",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "se",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_se",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "se",
-        "lit": "true"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_se_lit",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "se",
-        "lit": "true",
-        "pot": "none"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_tall_se",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "se",
-        "lit": "true",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_se",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "se",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_iron_pot_se",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "se",
-        "pot": "lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_pot_lid_se",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "nw",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_nw",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "nw",
-        "lit": "true"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_nw_lit",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "nw",
-        "lit": "true",
-        "pot": "none"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_tall_nw",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "nw",
-        "lit": "true",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_nw",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "nw",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_iron_pot_nw",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "nw",
-        "pot": "lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_pot_lid_nw",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "ne",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_ne",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "ne",
-        "lit": "true"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_ne_lit",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "ne",
-        "lit": "true",
-        "pot": "none"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_tall_ne",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "ne",
-        "lit": "true",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_ne",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "ne",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_iron_pot_ne",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "ne",
-        "pot": "lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_pot_lid_ne",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "sw",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_sw",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "sw",
-        "lit": "true"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_sw_lit",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "sw",
-        "lit": "true",
-        "pot": "none"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_tall_sw",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "sw",
-        "lit": "true",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_sw",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "sw",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_iron_pot_sw",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "sw",
-        "pot": "lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_pot_lid_sw",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "se",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_se",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "se",
-        "lit": "true"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_se_lit",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "se",
-        "lit": "true",
-        "pot": "none"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_tall_se",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "se",
-        "lit": "true",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_stove_fire_se",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "se",
-        "pot": "pot|lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_iron_pot_se",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "se",
-        "pot": "lid"
-      },
-      "apply": {
-        "model": "northeast_china_delight:block/big_pot_lid_se",
+        "model": "northeast_china_delight:block/big_pot_lid",
         "y": 270
       }
     }

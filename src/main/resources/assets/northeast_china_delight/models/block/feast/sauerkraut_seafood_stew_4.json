@@ -1,0 +1,128 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "northeast_china_delight:block/feast/sauerkraut_seafood_stew",
+    "food": "northeast_china_delight:block/feast/sauerkraut_seafood_stew"
+  },
+  "elements": [
+    {
+      "name": "Broth",
+      "from": [3, 8.78, 3],
+      "to": [13, 8.78, 13],
+      "faces": {
+        "up": {"uv": [0, 0, 5, 5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Tofu",
+      "from": [9.532, 8.49, 3.468],
+      "to": [12.532, 10.49, 6.468],
+      "rotation": {"origin": [11.032, 9.49, 4.968], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [0, 6, 1.5, 7.5], "texture": "#food"},
+        "south": {"uv": [10.5, 8, 12, 9], "texture": "#food"},
+        "east": {"uv": [13, 8, 14.5, 9], "texture": "#food"},
+        "north": {"uv": [10.5, 8, 12, 9], "texture": "#food"},
+        "west": {"uv": [13, 8, 14.5, 9], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pickled cabbage ribbons",
+      "from": [4.75, 9.15, 7.94],
+      "to": [9.75, 9.15, 11.94],
+      "rotation": {"origin": [7.25, 9.15, 9.94], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [6, 0, 8.5, 2], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Oyster rim and meat",
+      "from": [3.045, 9.75, 3],
+      "to": [9.045, 9.75, 7],
+      "faces": {
+        "up": {"uv": [12.5, 0, 15.5, 2], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Oyster half shell",
+      "from": [4.045, 8.75, 4],
+      "to": [8.045, 9.75, 6],
+      "faces": {
+        "south": {"uv": [5.5, 2.5, 7.5, 3], "texture": "#food"},
+        "east": {"uv": [8, 2.5, 9, 3], "texture": "#food"},
+        "north": {"uv": [9.5, 2.5, 11.5, 3], "texture": "#food"},
+        "west": {"uv": [12, 2.5, 13, 3], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Pickled cabbage ribbons",
+      "from": [7.97, 9.64, 9.07],
+      "to": [12.97, 9.64, 13.07],
+      "rotation": {"origin": [10.47, 9.64, 11.07], "axis": "x", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [6, 0, 8.5, 2], "texture": "#food"},
+        "down": {"uv": [9.5, 0, 12, 2], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Prawn back A",
+      "from": [3.1, 8.48, 8],
+      "to": [5.1, 10.48, 11],
+      "faces": {
+        "up": {"uv": [13.5, 2.5, 14.5, 4], "texture": "#food"},
+        "south": {"uv": [5.5, 3.5, 6.5, 4.5], "texture": "#food"},
+        "east": {"uv": [7, 3.5, 8.5, 4.5], "texture": "#food"},
+        "north": {"uv": [9, 3.5, 10, 4.5], "texture": "#food"},
+        "west": {"uv": [10.5, 3.5, 12, 4.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Prawn head A",
+      "from": [4.1, 8.48, 11],
+      "to": [8.1, 10.48, 13],
+      "faces": {
+        "up": {"uv": [7, 5, 9, 6], "texture": "#food"},
+        "south": {"uv": [9.5, 5, 11.5, 6], "texture": "#food"},
+        "east": {"uv": [14.5, 5, 15.5, 6], "texture": "#food"},
+        "north": {"uv": [2, 5.5, 4, 6.5], "texture": "#food"},
+        "west": {"uv": [7, 6.5, 8, 7.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Prawn tail A",
+      "from": [4.1, 8.7, 7],
+      "to": [7.1, 9.7, 8],
+      "faces": {
+        "up": {"uv": [12.5, 4.5, 14, 5], "texture": "#food"},
+        "south": {"uv": [8.5, 6.5, 10, 7], "texture": "#food"},
+        "east": {"uv": [12.5, 3.5, 13, 4], "texture": "#food"},
+        "north": {"uv": [14.5, 6.5, 16, 7], "texture": "#food"},
+        "west": {"uv": [5.5, 5, 6, 5.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Lamb",
+      "from": [8.06, 7.98, 7.04],
+      "to": [11.06, 10.98, 9.04],
+      "rotation": {"origin": [9.56, 9.48, 8.04], "axis": "y", "angle": -22.5},
+      "faces": {
+        "up": {"uv": [7.5, 10, 9, 11], "texture": "#food"},
+        "south": {"uv": [5, 6, 6.5, 7.5], "texture": "#food"},
+        "east": {"uv": [15, 3, 16, 4.5], "texture": "#food"},
+        "north": {"uv": [5, 6, 6.5, 7.5], "texture": "#food"},
+        "west": {"uv": [15, 3, 16, 4.5], "texture": "#food"}
+      }
+    },
+    {
+      "name": "Spring onion",
+      "from": [8.03, 11.05, 6.2],
+      "to": [12.03, 11.05, 9.2],
+      "rotation": {"origin": [10.03, 11.05, 7.7], "axis": "y", "angle": 22.5},
+      "faces": {
+        "up": {"uv": [12, 5.5, 14, 7], "texture": "#food"}
+      }
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "northeast_china_delight:block/feast/pork_vermicelli_stew",
+    "food": "northeast_china_delight:block/feast/pork_vermicelli_stew"
+  },
+  "elements": [
+    {
+      "name": "Broth",
+      "from": [
+        3,
+        6.38,
+        3
+      ],
+      "to": [
+        13,
+        6.38,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Two tone pork belly",
+      "from": [
+        4.198,
+        5.0,
+        4.64
+      ],
+      "to": [
+        8.198,
+        8.0,
+        7.64
+      ],
+      "rotation": {
+        "origin": [
+          6.198,
+          6.5,
+          6.14
+        ],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            3,
+            6,
+            5,
+            7.5
+          ],
+          "texture": "#food"
+        },
+        "south": {
+          "uv": [
+            6,
+            7.5,
+            8,
+            9
+          ],
+          "texture": "#food"
+        },
+        "east": {
+          "uv": [
+            6,
+            10,
+            7.5,
+            11.5
+          ],
+          "texture": "#food"
+        },
+        "north": {
+          "uv": [
+            6,
+            7.5,
+            8,
+            9
+          ],
+          "texture": "#food"
+        },
+        "west": {
+          "uv": [
+            6,
+            10,
+            7.5,
+            11.5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Curled glass noodles",
+      "from": [
+        7.38,
+        6.7,
+        7.69
+      ],
+      "to": [
+        12.38,
+        6.7,
+        11.69
+      ],
+      "rotation": {
+        "origin": [
+          9.88,
+          6.7,
+          9.69
+        ],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            6,
+            4.5,
+            8.5,
+            6.5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Tofu",
+      "from": [
+        9.074,
+        5.9,
+        4.386
+      ],
+      "to": [
+        12.074,
+        7.9,
+        7.386
+      ],
+      "rotation": {
+        "origin": [
+          10.574,
+          6.9,
+          5.886
+        ],
+        "axis": "y",
+        "angle": -22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            8.5,
+            10,
+            10,
+            11.5
+          ],
+          "texture": "#food"
+        },
+        "south": {
+          "uv": [
+            3,
+            11,
+            4.5,
+            12
+          ],
+          "texture": "#food"
+        },
+        "east": {
+          "uv": [
+            0,
+            11.5,
+            1.5,
+            12.5
+          ],
+          "texture": "#food"
+        },
+        "north": {
+          "uv": [
+            3,
+            11,
+            4.5,
+            12
+          ],
+          "texture": "#food"
+        },
+        "west": {
+          "uv": [
+            0,
+            11.5,
+            1.5,
+            12.5
+          ],
+          "texture": "#food"
+        }
+      }
+    },
+    {
+      "name": "Napa cabbage",
+      "from": [
+        3.36,
+        6.87,
+        7.35
+      ],
+      "to": [
+        7.36,
+        6.87,
+        11.35
+      ],
+      "rotation": {
+        "origin": [
+          5.36,
+          6.87,
+          9.35
+        ],
+        "axis": "x",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            13,
+            4.5,
+            15,
+            6.5
+          ],
+          "texture": "#food"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            2,
+            8
+          ],
+          "texture": "#food"
+        }
+      }
+    }
+  ]
+}

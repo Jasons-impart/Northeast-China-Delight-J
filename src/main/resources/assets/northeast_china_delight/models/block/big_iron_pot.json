@@ -1,0 +1,113 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "northeast_china_delight:quad_split",
+  "textures": {
+    "pot": "northeast_china_delight:block/big_iron_pot",
+    "particle": "northeast_china_delight:block/big_iron_pot"
+  },
+  "elements": [
+    {
+      "from": [5, 8, 5], "to": [27, 10, 27],
+      "faces": {
+        "north": {"uv": [0, 15, 11, 16], "texture": "#pot"},
+        "south": {"uv": [0, 15, 11, 16], "texture": "#pot"},
+        "west": {"uv": [0, 15, 11, 16], "texture": "#pot"},
+        "east": {"uv": [0, 15, 11, 16], "texture": "#pot"},
+        "up": {"uv": [1, 1, 12, 12], "texture": "#pot"},
+        "down": {"uv": [1, 1, 12, 12], "texture": "#pot"}
+      }
+    },
+    {
+      "from": [5, 10, 5], "to": [27, 16, 6],
+      "faces": {
+        "north": {"uv": [0, 13, 11, 16], "texture": "#pot"},
+        "south": {"uv": [13, 2, 16, 13], "texture": "#pot", "rotation": 90},
+        "west": {"uv": [0, 13, 0.5, 16], "texture": "#pot"},
+        "east": {"uv": [0, 13, 0.5, 16], "texture": "#pot"}
+      }
+    },
+    {
+      "from": [5, 10, 26], "to": [27, 16, 27],
+      "faces": {
+        "north": {"uv": [13, 2, 16, 13], "texture": "#pot", "rotation": 90},
+        "south": {"uv": [0, 13, 11, 16], "texture": "#pot"},
+        "west": {"uv": [0, 13, 0.5, 16], "texture": "#pot"},
+        "east": {"uv": [0, 13, 0.5, 16], "texture": "#pot"}
+      }
+    },
+    {
+      "from": [5, 10, 6], "to": [6, 16, 26],
+      "faces": {
+        "west": {"uv": [0, 13, 10, 16], "texture": "#pot"},
+        "east": {"uv": [13, 3, 16, 13], "texture": "#pot", "rotation": 90}
+      }
+    },
+    {
+      "from": [26, 10, 6], "to": [27, 16, 26],
+      "faces": {
+        "west": {"uv": [13, 3, 16, 13], "texture": "#pot", "rotation": 90},
+        "east": {"uv": [0, 13, 10, 16], "texture": "#pot"}
+      }
+    },
+    {
+      "from": [3, 16, 3], "to": [29, 17, 6],
+      "faces": {
+        "north": {"uv": [0, 14, 13, 14.5], "texture": "#pot"},
+        "south": {"uv": [0, 14, 13, 14.5], "texture": "#pot"},
+        "west": {"uv": [0, 14, 1.5, 14.5], "texture": "#pot"},
+        "east": {"uv": [0, 14, 1.5, 14.5], "texture": "#pot"},
+        "up": {"uv": [0, 0, 13, 1.5], "texture": "#pot"},
+        "down": {"uv": [0, 11.5, 13, 13], "texture": "#pot"}
+      }
+    },
+    {
+      "from": [3, 16, 26], "to": [29, 17, 29],
+      "faces": {
+        "north": {"uv": [0, 14, 13, 14.5], "texture": "#pot"},
+        "south": {"uv": [0, 14, 13, 14.5], "texture": "#pot"},
+        "west": {"uv": [0, 14, 1.5, 14.5], "texture": "#pot"},
+        "east": {"uv": [0, 14, 1.5, 14.5], "texture": "#pot"},
+        "up": {"uv": [0, 11.5, 13, 13], "texture": "#pot"},
+        "down": {"uv": [0, 0, 13, 1.5], "texture": "#pot"}
+      }
+    },
+    {
+      "from": [3, 16, 6], "to": [6, 17, 26],
+      "faces": {
+        "west": {"uv": [0, 14, 10, 14.5], "texture": "#pot"},
+        "east": {"uv": [0, 14, 10, 14.5], "texture": "#pot"},
+        "up": {"uv": [0, 1.5, 1.5, 11.5], "texture": "#pot"},
+        "down": {"uv": [0, 1.5, 1.5, 11.5], "texture": "#pot"}
+      }
+    },
+    {
+      "from": [26, 16, 6], "to": [29, 17, 26],
+      "faces": {
+        "west": {"uv": [0, 14, 10, 14.5], "texture": "#pot"},
+        "east": {"uv": [0, 14, 10, 14.5], "texture": "#pot"},
+        "up": {"uv": [11.5, 1.5, 13, 11.5], "texture": "#pot"},
+        "down": {"uv": [11.5, 1.5, 13, 11.5], "texture": "#pot"}
+      }
+    },
+    {
+      "from": [0, 16, 13], "to": [3, 17, 19],
+      "faces": {
+        "north": {"uv": [0, 14.5, 1.5, 15], "texture": "#pot"},
+        "south": {"uv": [0, 14.5, 1.5, 15], "texture": "#pot"},
+        "west": {"uv": [0, 14.5, 3, 15], "texture": "#pot"},
+        "up": {"uv": [13, 0, 16, 1.5], "texture": "#pot", "rotation": 270},
+        "down": {"uv": [13, 0, 16, 1.5], "texture": "#pot", "rotation": 90}
+      }
+    },
+    {
+      "from": [29, 16, 13], "to": [32, 17, 19],
+      "faces": {
+        "north": {"uv": [0, 14.5, 1.5, 15], "texture": "#pot"},
+        "south": {"uv": [0, 14.5, 1.5, 15], "texture": "#pot"},
+        "east": {"uv": [0, 14.5, 3, 15], "texture": "#pot"},
+        "up": {"uv": [13, 0, 16, 1.5], "texture": "#pot", "rotation": 90},
+        "down": {"uv": [13, 0, 16, 1.5], "texture": "#pot", "rotation": 90}
+      }
+    }
+  ]
+}
