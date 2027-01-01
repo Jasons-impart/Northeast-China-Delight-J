@@ -2,7 +2,6 @@
 #   - 依赖写在 forge 上（不是 neoforge），版本范围是 47.x
 #   - 必需/可选用 mandatory = true/false 表示（type = "..." 是 NeoForge 20.5+ 的写法）
 #   - 机械动力（Create）是可选前置，与农夫乐事一起声明在依赖段
-#   - mixin 由 jar 清单的 MixinConfigs 登记，refmap 名字由 build.gradle 写进 mixins.json
 modLoader="javafml" #mandatory
 
 loaderVersion="${loader_version_range}" #mandatory
@@ -51,7 +50,7 @@ description='''${mod_description}'''
     ordering="AFTER"
     side="BOTH"
 
-# 玉（Jade）：可选，只在客户端显示大缸信息
+# 玉（Jade）：可选，客户端设备与作物提示
 [[dependencies.${mod_id}]]
     modId="jade"
     mandatory=false
@@ -59,7 +58,7 @@ description='''${mod_description}'''
     ordering="AFTER"
     side="CLIENT"
 
-# JEI：可选，只在客户端把大缸的配方做成 JEI 分类展示
+# JEI：可选，客户端设备配方与风干分类
 [[dependencies.${mod_id}]]
     modId="jei"
     mandatory=false
@@ -67,10 +66,9 @@ description='''${mod_description}'''
     ordering="AFTER"
     side="CLIENT"
 
-# 展示乐事（Display Delight）：可选，装了它才能把无器具菜肴潜行右键摆成餐盘 / 小餐盘上的方块
 [[dependencies.${mod_id}]]
-    modId="displaydelight"
+    modId="kubejs"
     mandatory=false
-    versionRange="[0,)"
+    versionRange="[2001.6,2002)"
     ordering="NONE"
     side="BOTH"
