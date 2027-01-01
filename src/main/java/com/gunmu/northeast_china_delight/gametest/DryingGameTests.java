@@ -3,36 +3,28 @@ package com.gunmu.northeast_china_delight.gametest;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.gunmu.northeast_china_delight.ModTags;
 import com.gunmu.northeast_china_delight.NortheastChinaDelight;
-import com.gunmu.northeast_china_delight.compat.create.ModFanProcessingTypes;
-import com.gunmu.northeast_china_delight.compat.jei.DryingJeiRecipes;
-import com.gunmu.northeast_china_delight.crafting.DryingDataRecipe;
-import com.gunmu.northeast_china_delight.crafting.DryingRecipes;
-import com.gunmu.northeast_china_delight.crafting.ModDryingRecipes;
-import com.gunmu.northeast_china_delight.item.ModItems;
-import com.gunmu.northeast_china_delight.util.DdIds;
-import com.simibubi.create.AllBlocks;
-import com.simibubi.create.content.kinetics.fan.EncasedFanBlock;
-import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
-import com.simibubi.create.content.kinetics.fan.processing.FanProcessing;
-import com.simibubi.create.content.kinetics.fan.processing.FanProcessingType;
+import com.gunmu.northeast_china_delight.common.crafting.DryingDataRecipe;
+import com.gunmu.northeast_china_delight.common.crafting.DryingRecipes;
+import com.gunmu.northeast_china_delight.common.crafting.ModDryingRecipes;
+import com.gunmu.northeast_china_delight.common.registry.ModItems;
+import com.gunmu.northeast_china_delight.common.registry.ModTags;
+import com.gunmu.northeast_china_delight.common.util.DdIds;
+import com.gunmu.northeast_china_delight.integration.OptionalMods;
+import com.gunmu.northeast_china_delight.integration.jei.DryingJeiRecipes;
 import io.netty.buffer.Unpooled;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.RecipeManager;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraftforge.event.RegisterGameTestsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -40,49 +32,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+@Mod.EventBusSubscriber(modid = NortheastChinaDelight.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 @GameTestHolder(NortheastChinaDelight.MODID)
 @PrefixGameTestTemplate(false)
 public final class DryingGameTests {
-
     private static final ResourceLocation SOURCE_ID = DdIds.of(NortheastChinaDelight.MODID, "drying/test_carrot");
 
     private DryingGameTests() {
-    }
-
-    private static JsonObject fixture() {
-        return JsonParser.parseString("""
-                {"type":"northeast_china_delight:drying","config":{
-                  "input":[{"item":"minecraft:carrot"},{"item":"minecraft:potato"}],
-                  "results":[{"item":"minecraft:golden_carrot","count":2},{"item":"minecraft:bowl"}]
-                }}
-                """).getAsJsonObject();
-    }
-
-    private static DryingDataRecipe decode(ResourceLocation id, JsonObject json) {
-        return ModDryingRecipes.SERIALIZER.get().fromJson(id, json);
-    }
-
-    private static RecipeManager manager(GameTestHelper helper) {
-        return new RecipeManager();
-    }
-
-    private static void replace(RecipeManager manager, Map<ResourceLocation, DryingDataRecipe> recipes) {
-        List<Recipe<?>> entries = new ArrayList<>(recipes.values());
-        manager.replaceRecipes(entries);
-    }
-
-    private static int count(List<ItemStack> stacks, Item item) {
-        return stacks.stream().filter(stack -> stack.is(item)).mapToInt(ItemStack::getCount).sum();
-    }
-
-    private static DryingDataRecipe networkCopy(GameTestHelper helper, DryingDataRecipe source) {
-        FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
-        try {
-            ModDryingRecipes.SERIALIZER.get().toNetwork(buffer, source);
-            return ModDryingRecipes.SERIALIZER.get().fromNetwork(SOURCE_ID, buffer);
-        } finally {
-            buffer.release();
-        }
     }
 
     @GameTest(template = "empty")
@@ -176,16 +132,6 @@ public final class DryingGameTests {
         helper.succeed();
     }
 
-    private static void assertRejected(GameTestHelper helper, JsonObject json) {
-        boolean rejected = false;
-        try {
-            decode(SOURCE_ID, json);
-        } catch (RuntimeException exception) {
-            rejected = true;
-        }
-        helper.assertTrue(rejected, "应拒绝无效的风干配方：" + json);
-    }
-
     @GameTest(template = "empty")
     public static void dryingRejectsInvalidIngredientsAndResults(GameTestHelper helper) {
         for (Number count : List.of(0, -1, 1.5, 65)) {
@@ -225,50 +171,57 @@ public final class DryingGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
-    public static void dryingFanProcessesEntityStackAndReturnsBowls(GameTestHelper helper) {
-        BlockPos pos = helper.absolutePos(new BlockPos(1, 2, 1));
-        ItemEntity entity = new ItemEntity(helper.getLevel(), pos.getX() + 0.5, pos.getY() + 0.5,
-                pos.getZ() + 0.5, new ItemStack(ModItems.SOY_MILK.get(), 8));
-        helper.getLevel().addFreshEntity(entity);
-        CompoundTag processing = new CompoundTag();
-        processing.putString("Type", "northeast_china_delight:drying");
-        processing.putInt("Time", 1);
-        CompoundTag createData = new CompoundTag();
-        createData.put("Processing", processing);
-        entity.getPersistentData().put("CreateData", createData);
-        helper.assertTrue(FanProcessing.applyProcessing(entity, ModFanProcessingTypes.DRYING.get()),
-                "Create 应通过真实风干处理入口完成加工");
-        List<ItemEntity> bowls = helper.getLevel().getEntitiesOfClass(ItemEntity.class,
-                new AABB(pos).inflate(1), dropped -> dropped.getItem().is(Items.BOWL));
-        helper.assertTrue(entity.getItem().is(ModItems.DRIED_TOFU.get()) && entity.getItem().getCount() == 16
-                && bowls.stream().mapToInt(dropped -> dropped.getItem().getCount()).sum() == 8,
-                "八份豆浆应产出十六份干豆腐及八个碗，不能丢失堆叠数量或抛出不可变列表异常");
-        helper.succeed();
+    @SubscribeEvent
+    public static void registerCreateTests(RegisterGameTestsEvent event) {
+        if (OptionalMods.create()) {
+            event.register(CreateDryingGameTests.class);
+            event.register(CreateContainerGameTests.class);
+        }
     }
 
-    @GameTest(template = "empty")
-    public static void dryingDoesNotReplaceOtherFanProcessingTypes(GameTestHelper helper) {
-        BlockPos fanPos = new BlockPos(1, 2, 1);
-        BlockPos front = fanPos.east();
-        helper.setBlock(fanPos, AllBlocks.ENCASED_FAN.getDefaultState()
-                .setValue(EncasedFanBlock.FACING, Direction.EAST));
-        helper.setBlock(front, Blocks.AIR);
-        FanProcessingType drying = ModFanProcessingTypes.DRYING.get();
-        helper.assertTrue(!drying.isValidAt(helper.getLevel(), helper.absolutePos(front)),
-                "未运转的鼓风机正前方不应覆盖其他气流的风干判定");
-        if (helper.getLevel().getBlockEntity(helper.absolutePos(fanPos)) instanceof EncasedFanBlockEntity fan) {
-            fan.setSpeed(64.0F);
+    private static JsonObject fixture() {
+        return JsonParser.parseString("""
+                {"type":"northeast_china_delight:drying","config":{
+                  "input":[{"item":"minecraft:carrot"},{"item":"minecraft:potato"}],
+                  "results":[{"item":"minecraft:golden_carrot","count":2},{"item":"minecraft:bowl"}]
+                }}
+                """).getAsJsonObject();
+    }
+
+    private static DryingDataRecipe decode(ResourceLocation id, JsonObject json) {
+        return ModDryingRecipes.SERIALIZER.get().fromJson(id, json);
+    }
+
+    private static RecipeManager manager(GameTestHelper helper) {
+        return new RecipeManager();
+    }
+
+    private static void replace(RecipeManager manager, Map<ResourceLocation, DryingDataRecipe> recipes) {
+        List<Recipe<?>> entries = new ArrayList<>(recipes.values());
+        manager.replaceRecipes(entries);
+    }
+
+    private static int count(List<ItemStack> stacks, Item item) {
+        return stacks.stream().filter(stack -> stack.is(item)).mapToInt(ItemStack::getCount).sum();
+    }
+
+    private static DryingDataRecipe networkCopy(GameTestHelper helper, DryingDataRecipe source) {
+        FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
+        try {
+            ModDryingRecipes.SERIALIZER.get().toNetwork(buffer, source);
+            return ModDryingRecipes.SERIALIZER.get().fromNetwork(SOURCE_ID, buffer);
+        } finally {
+            buffer.release();
         }
-        helper.assertTrue(drying.isValidAt(helper.getLevel(), helper.absolutePos(front))
-                && !drying.isValidAt(helper.getLevel(), helper.absolutePos(front.east())),
-                "裸风处理只能从运转中的鼓风机正前方的空气格开始");
-        helper.setBlock(front, Blocks.WATER);
-        helper.assertTrue(FanProcessingType.getAt(helper.getLevel(), helper.absolutePos(front))
-                == FanProcessingType.parse("create:splashing"), "水催化的喷溅配方不能被风干顶掉");
-        helper.setBlock(front, Blocks.LAVA);
-        helper.assertTrue(FanProcessingType.getAt(helper.getLevel(), helper.absolutePos(front))
-                == FanProcessingType.parse("create:blasting"), "熔岩催化的鼓风配方不能被风干顶掉");
-        helper.succeed();
+    }
+
+    private static void assertRejected(GameTestHelper helper, JsonObject json) {
+        boolean rejected = false;
+        try {
+            decode(SOURCE_ID, json);
+        } catch (RuntimeException exception) {
+            rejected = true;
+        }
+        helper.assertTrue(rejected, "应拒绝无效的风干配方：" + json);
     }
 }

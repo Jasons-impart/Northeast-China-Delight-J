@@ -1,13 +1,13 @@
 package com.gunmu.northeast_china_delight.gametest;
 
 import com.gunmu.northeast_china_delight.NortheastChinaDelight;
-import com.gunmu.northeast_china_delight.NortheastChinaConfig;
-import com.gunmu.northeast_china_delight.block.ModBlocks;
-import com.gunmu.northeast_china_delight.block.WildWoodEarBlock;
-import com.gunmu.northeast_china_delight.block.WoodEarCropBlock;
-import com.gunmu.northeast_china_delight.block.WoodEarRules;
-import com.gunmu.northeast_china_delight.item.ModItems;
-import com.gunmu.northeast_china_delight.worldgen.WildWoodEarFeature;
+import com.gunmu.northeast_china_delight.common.block.crop.WildWoodEarBlock;
+import com.gunmu.northeast_china_delight.common.block.crop.WoodEarCropBlock;
+import com.gunmu.northeast_china_delight.common.block.crop.WoodEarRules;
+import com.gunmu.northeast_china_delight.common.config.NortheastChinaConfig;
+import com.gunmu.northeast_china_delight.common.registry.ModBlocks;
+import com.gunmu.northeast_china_delight.common.registry.ModItems;
+import com.gunmu.northeast_china_delight.common.worldgen.WildWoodEarFeature;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -18,7 +18,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -27,13 +27,9 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
-/**
- * 木耳：段木木耳的种、长、收，野生木耳只长在树上，生成概率由配置控制。
- */
 @GameTestHolder(NortheastChinaDelight.MODID)
 @PrefixGameTestTemplate(false)
 public final class WoodEarGameTests {
-
     private static final BlockPos LOG = new BlockPos(1, 2, 1);
     /** 原木南边那一格：木耳挂在原木的南面，facing 指回原木（北） */
     private static final BlockPos EAR = LOG.south();
@@ -41,24 +37,14 @@ public final class WoodEarGameTests {
     private WoodEarGameTests() {
     }
 
-    private static Player survivalPlayer(GameTestHelper helper) {
-        return helper.makeMockSurvivalPlayer();
-    }
-
-    private static BlockState crop(int age) {
-        return ModBlocks.WOOD_EAR_CROP.get().defaultBlockState()
-                .setValue(WoodEarCropBlock.FACING, Direction.NORTH)
-                .setValue(WoodEarCropBlock.AGE, age);
-    }
-
     @GameTest(template = "empty")
     public static void woodEarGrowsOnlyOnLogsWithBark(GameTestHelper helper) {
         BlockPos ear = helper.absolutePos(EAR);
-        for (var log : new net.minecraft.world.level.block.Block[] {Blocks.OAK_LOG, Blocks.BIRCH_LOG, Blocks.DARK_OAK_WOOD}) {
+        for (var log : new Block[] {Blocks.OAK_LOG, Blocks.BIRCH_LOG, Blocks.DARK_OAK_WOOD}) {
             helper.setBlock(LOG, log);
             helper.assertTrue(crop(0).canSurvive(helper.getLevel(), ear), "木耳应能挂在带皮的原木上：" + log);
         }
-        for (var log : new net.minecraft.world.level.block.Block[] {Blocks.STRIPPED_OAK_LOG, Blocks.SPRUCE_LOG, Blocks.STONE}) {
+        for (var log : new Block[] {Blocks.STRIPPED_OAK_LOG, Blocks.SPRUCE_LOG, Blocks.STONE}) {
             helper.setBlock(LOG, log);
             helper.assertTrue(!crop(0).canSurvive(helper.getLevel(), ear), "木耳不能挂在这上面：" + log);
         }
@@ -87,16 +73,14 @@ public final class WoodEarGameTests {
     public static void matureWoodEarHarvestsAndRegrows(GameTestHelper helper) {
         helper.setBlock(LOG, Blocks.OAK_LOG);
         helper.setBlock(EAR, crop(WoodEarCropBlock.MAX_AGE));
+        int before = droppedWoodEars(helper);
         helper.useBlock(EAR, survivalPlayer(helper));
         BlockState after = helper.getLevel().getBlockState(helper.absolutePos(EAR));
-        int dropped = helper.getLevel().getEntitiesOfClass(ItemEntity.class,
-                        new AABB(helper.absolutePos(EAR)).inflate(2.0),
-                        entity -> entity.getItem().is(ModItems.WOOD_EAR.get()))
-                .stream().mapToInt(entity -> entity.getItem().getCount()).sum();
+        int dropped = droppedWoodEars(helper) - before;
         helper.assertTrue(after.is(ModBlocks.WOOD_EAR_CROP.get())
                         && after.getValue(WoodEarCropBlock.AGE) == WoodEarCropBlock.REGROW_AGE
                         && dropped >= 2 && dropped <= 3,
-                "成熟木耳右键应收 2~3 个，并退回小耳接着长");
+                "成熟木耳右键应收 2~3 个，并退回小耳接着长，实际掉落 " + dropped + "，方块 " + after);
         helper.setBlock(LOG, Blocks.AIR);
         helper.assertTrue(helper.getLevel().getBlockState(helper.absolutePos(EAR)).isAir(),
                 "原木没了，木耳应跟着掉下来");
@@ -114,14 +98,16 @@ public final class WoodEarGameTests {
         boolean found = false;
         for (Direction side : Direction.Plane.HORIZONTAL) {
             BlockState state = helper.getLevel().getBlockState(helper.absolutePos(tree.relative(side)));
-            if (state.is(ModBlocks.WILD_WOOD_EAR.get()) && state.getValue(WildWoodEarBlock.FACING) == side.getOpposite()) {
+            if (state.is(ModBlocks.WILD_WOOD_EAR.get())
+                    && state.getValue(WildWoodEarBlock.FACING) == side.getOpposite()) {
                 found = true;
             }
         }
         helper.assertTrue(grew && found, "树上的橡木应能长出一朵朝向原木的野生木耳");
         // 把树叶拿掉，同一根原木就当成木屋框架：不再长野生木耳
         helper.setBlock(tree.above(3), Blocks.AIR);
-        helper.assertTrue(!WildWoodEarFeature.grow(helper.getLevel(), helper.absolutePos(tree.above()), RandomSource.create(7)),
+        helper.assertTrue(!WildWoodEarFeature.grow(helper.getLevel(),
+                helper.absolutePos(tree.above()), RandomSource.create(7)),
                 "头顶没有树叶的原木（比如木屋框架）不长野生木耳");
         helper.succeed();
     }
@@ -129,11 +115,10 @@ public final class WoodEarGameTests {
     @GameTest(template = "empty")
     public static void wildWoodEarUsesConfiguredChance(GameTestHelper helper) {
         BlockPos pos = helper.absolutePos(LOG);
-        double oldOak = NortheastChinaConfig.WILD_WOOD_EAR_OAK_CHANCE.get();
-        double oldForest = NortheastChinaConfig.WILD_WOOD_EAR_FOREST_CHANCE.get();
-        try {
+        GenerationConfigGameTests.withTestConfig(() -> {
             NortheastChinaConfig.WILD_WOOD_EAR_OAK_CHANCE.set(0.23D);
             NortheastChinaConfig.WILD_WOOD_EAR_FOREST_CHANCE.set(0.41D);
+            NortheastChinaConfig.refresh();
             helper.assertTrue(Math.abs(NortheastChinaConfig.wildWoodEarOakChance() - 0.23F) < 0.0001F
                             && Math.abs(NortheastChinaConfig.wildWoodEarForestChance() - 0.41F) < 0.0001F,
                     "野生木耳应读取两项配置概率");
@@ -145,12 +130,27 @@ public final class WoodEarGameTests {
                                     Blocks.STRIPPED_OAK_LOG.defaultBlockState()) == 0.0F,
                     "橡木使用配置概率，针叶树和去了皮的原木不出");
             NortheastChinaConfig.WILD_WOOD_EAR_OAK_CHANCE.set(0.0D);
+            NortheastChinaConfig.refresh();
             helper.assertTrue(WoodEarRules.wildChance(helper.getLevel(), pos,
                     Blocks.OAK_LOG.defaultBlockState()) == 0.0F, "概率为 0 时不生成野生木耳");
-        } finally {
-            NortheastChinaConfig.WILD_WOOD_EAR_OAK_CHANCE.set(oldOak);
-            NortheastChinaConfig.WILD_WOOD_EAR_FOREST_CHANCE.set(oldForest);
-        }
+        });
         helper.succeed();
+    }
+
+    private static Player survivalPlayer(GameTestHelper helper) {
+        return helper.makeMockSurvivalPlayer();
+    }
+
+    private static BlockState crop(int age) {
+        return ModBlocks.WOOD_EAR_CROP.get().defaultBlockState()
+                .setValue(WoodEarCropBlock.FACING, Direction.NORTH)
+                .setValue(WoodEarCropBlock.AGE, age);
+    }
+
+    private static int droppedWoodEars(GameTestHelper helper) {
+        return helper.getLevel().getEntitiesOfClass(ItemEntity.class,
+                        new AABB(helper.absolutePos(EAR)).inflate(2.0),
+                        entity -> entity.getItem().is(ModItems.WOOD_EAR.get()))
+                .stream().mapToInt(entity -> entity.getItem().getCount()).sum();
     }
 }
