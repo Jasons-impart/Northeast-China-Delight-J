@@ -214,17 +214,7 @@ public final class PhaseThreeGameTests {
 
     @GameTest(template = "empty")
     public static void curtainDyes(GameTestHelper h) {
-        var menu = new AbstractContainerMenu(null, 0) {
-            @Override
-            public ItemStack quickMoveStack(Player player, int slot) {
-                return ItemStack.EMPTY;
-            }
-
-            @Override
-            public boolean stillValid(Player player) {
-                return true;
-            }
-        };
+        var menu = new DummyMenu();
         var grid = new TransientCraftingContainer(menu, 3, 3);
         var level = h.getLevel();
         Map.of(Items.RED_DYE, ModBlocks.FLORAL_DOOR_CURTAIN.get(), Items.BLUE_DYE, ModBlocks.COTTON_DOOR_CURTAIN.get(),
@@ -321,5 +311,21 @@ public final class PhaseThreeGameTests {
     private static void use(Player player, BlockPos pos) {
         var level = player.level();
         level.getBlockState(pos).use(level, player, MAIN_HAND, hit(pos));
+    }
+
+    private static final class DummyMenu extends AbstractContainerMenu {
+        private DummyMenu() {
+            super(null, 0);
+        }
+
+        @Override
+        public ItemStack quickMoveStack(Player player, int slot) {
+            return ItemStack.EMPTY;
+        }
+
+        @Override
+        public boolean stillValid(Player player) {
+            return true;
+        }
     }
 }
