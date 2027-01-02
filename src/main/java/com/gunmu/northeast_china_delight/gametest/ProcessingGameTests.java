@@ -11,11 +11,14 @@ import com.gunmu.northeast_china_delight.common.block.base.AbstractQuadBlock.Par
 import com.gunmu.northeast_china_delight.common.block.station.BigStoveBlock;
 import com.gunmu.northeast_china_delight.common.block.station.GrillStoveBlock;
 import com.gunmu.northeast_china_delight.common.blockentity.BigPotBlockEntity;
+import com.gunmu.northeast_china_delight.common.blockentity.GrillSlot.SlotRole;
 import com.gunmu.northeast_china_delight.common.blockentity.GrillStoveBlockEntity;
 import com.gunmu.northeast_china_delight.common.blockentity.VatBlockEntity;
 import com.gunmu.northeast_china_delight.common.blockentity.WoodenMortarBlockEntity;
 import com.gunmu.northeast_china_delight.common.blockentity.base.QuadProxyBlockEntity;
 import com.gunmu.northeast_china_delight.common.crafting.BigPotCookingCompat;
+import com.gunmu.northeast_china_delight.common.crafting.GrillSeasoningNbt;
+import com.gunmu.northeast_china_delight.common.item.GrillMasterBandanaItem;
 import com.gunmu.northeast_china_delight.common.menu.BigPotMenu;
 import com.gunmu.northeast_china_delight.common.registry.FluidRegistryHelper;
 import com.gunmu.northeast_china_delight.common.registry.ModBlocks;
@@ -69,12 +72,16 @@ public final class ProcessingGameTests {
         var grill = (GrillStoveBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(HERE));
         var items = grill.getCapability(ForgeCapabilities.ITEM_HANDLER).orElseThrow(AssertionError::new);
         var before = grill.saveWithoutMetadata();
-        var base = new ItemStack(ModItems.OIL_EDGE.get(), 3);
-        h.assertTrue(items.isItemValid(0, base), "Grill prefix rejected");
-        h.assertTrue(items.isItemValid(0, new ItemStack(Items.PORKCHOP)), "Campfire recipe rejected");
+        var skewer = new ItemStack(ModItems.RAW_OIL_EDGE_SKEWER.get(), 3);
+        h.assertTrue(items.isItemValid(0, skewer), "Skewer rejected on empty slot");
+        h.assertTrue(!items.isItemValid(0, new ItemStack(Items.PORKCHOP)), "Clamp-only porkchop accepted without clamp");
         h.assertTrue(!items.isItemValid(0, new ItemStack(Items.STONE)), "Invalid grill base");
-        h.assertTrue(items.insertItem(0, base, true).getCount() == 2, "Expected one simulated portion");
-        h.assertTrue(base.getCount() == 3 && before.equals(grill.saveWithoutMetadata()), "Probe mutated state");
+        h.assertTrue(items.insertItem(0, skewer, true).getCount() == 2, "Expected one simulated portion");
+        h.assertTrue(skewer.getCount() == 3 && before.equals(grill.saveWithoutMetadata()), "Probe mutated state");
+
+        h.assertTrue(grill.placeClamp(2), "Clamp placement failed");
+        h.assertTrue(items.isItemValid(2, new ItemStack(Items.PORKCHOP)), "Campfire recipe rejected on clamp");
+        h.assertTrue(!items.isItemValid(3, new ItemStack(Items.PORKCHOP)), "Clamp secondary must reject inserts");
         h.succeed();
     }
 
@@ -530,48 +537,127 @@ public final class ProcessingGameTests {
         var root = h.absolutePos(HERE);
         var player = player(h);
         var hooks = new Hooks(root);
-        h.setBlock(HERE, ModBlocks.GRILL_STOVE.get());
+        // 放置两格相邻烧烤炉验证无缝拼接 SHAPE
+        var eastPos = HERE.east();
+        h.setBlock(HERE, ModBlocks.GRILL_STOVE.get().defaultBlockState()
+                .setValue(GrillStoveBlock.FACING, Direction.NORTH));
+        h.setBlock(eastPos, ModBlocks.GRILL_STOVE.get().defaultBlockState()
+                .setValue(GrillStoveBlock.FACING, Direction.NORTH));
+        var leftState = level.getBlockState(root).updateShape(Direction.EAST,
+                level.getBlockState(h.absolutePos(eastPos)), level, root, h.absolutePos(eastPos));
+        h.assertTrue(leftState.getValue(GrillStoveBlock.SHAPE) == GrillStoveBlock.GrillShape.LEFT,
+                "Expected LEFT connected grill shape");
+        h.setBlock(eastPos, Blocks.AIR.defaultBlockState());
+
         var grill = (GrillStoveBlockEntity) level.getBlockEntity(root);
         MinecraftForge.EVENT_BUS.register(hooks);
         try {
-            put(h, player, root, ModItems.OIL_EDGE.get());
-            var oil = ModFluids.CHILI_OIL;
-            h.assertTrue(!use(player, root, oil.jar().get(), 0) && player.getMainHandItem().is(oil.jar().get()),
-                    "Accepted wrong order or consumed jar");
-            put(h, player, root, ModItems.SALT.get());
-            put(h, player, root, oil.jar().get());
-            h.assertTrue(player.getInventory().countItem(FluidRegistryHelper.EMPTY_JAR.get()) == 1, "No empty jar");
-            h.assertTrue(use(player, root, ModItems.CHICKEN_FRAME.get(), 1)
-                    && use(player, root, Items.SUGAR, 1)
-                    && use(player, root, oil.bottle().get(), 1), "Unordered steps rejected");
-            h.assertTrue(player.getInventory().countItem(Items.GLASS_BOTTLE) == 1, "No empty bottle");
-            h.assertTrue(use(player, root, Items.PORKCHOP, 2), "Vanilla fallback rejected");
-            h.assertTrue(use(player, root, ModItems.CORN.get(), 3), "Corn rejected");
+            // 需烤网夹的食材直接右键空烤位应被拒绝
+            h.assertTrue(!useGrill(player, root, ModItems.CHICKEN_FRAME.get(), 0)
+                    && grill.getDisplayItem(0).isEmpty(), "Clamp-only food must require clamp");
+            // 先放置烤网夹与冷面片测试 ordered: true（鸡蛋 -> 辣椒酱瓶 -> 糖 -> 醋罐）
+            h.assertTrue(useGrill(player, root, ModItems.GRILL_CLAMP.get(), 2), "Clamp placement failed");
+            h.assertTrue(grill.getSlotRole(2) == SlotRole.CLAMP_PRIMARY
+                    && grill.getSlotRole(3) == SlotRole.CLAMP_SECONDARY, "Clamp roles mismatch");
+            h.assertTrue(useGrill(player, root, ModItems.COLD_NOODLE_SHEET.get(), 2),
+                    "Cold noodle sheet rejected on clamp");
+            // 错序添加必选步骤（鸡蛋未加之前先加醋）：校验不会进入必选 steps
+            useGrill(player, root, Items.EGG, 2);
+            var sauce = ModFluids.CHILI_SAUCE;
+            var vinegar = ModFluids.VINEGAR;
+            // 跳过步骤 2（酱）先加糖时，糖不应被误计入步骤 2
+            h.assertTrue(grill.getAppliedSeasonings(2).size() == 1, "Egg step 1 not recorded");
+            h.assertTrue(useGrill(player, root, sauce.bottle().get(), 2), "Cold noodle sauce step 2 rejected");
+            h.assertTrue(player.getInventory().countItem(Items.GLASS_BOTTLE) == 1, "No empty bottle returned");
+            h.assertTrue(useGrill(player, root, Items.SUGAR, 2), "Cold noodle sugar step 3 rejected");
+            h.assertTrue(useGrill(player, root, vinegar.jar().get(), 2), "Cold noodle vinegar step 4 rejected");
+            h.assertTrue(player.getInventory().countItem(FluidRegistryHelper.EMPTY_JAR.get()) == 1,
+                    "No empty jar returned");
+
+            // 槽 0 放生油边串，槽 1 放玉米，再整格撒孜然
+            h.assertTrue(useGrill(player, root, ModItems.RAW_OIL_EDGE_SKEWER.get(), 0), "Oil edge skewer rejected");
+            h.assertTrue(useGrill(player, root, ModItems.CORN.get(), 1), "Corn rejected on skewer slot");
+            h.assertTrue(useGrill(player, root, ModItems.CUMIN.get(), 0), "Cumin bonus seasoning rejected");
             var snapshot = grill.getUpdateTag();
             var mirror = new GrillStoveBlockEntity(root, level.getBlockState(root));
             mirror.handleUpdateTag(snapshot);
-            h.assertTrue(mirror.getAppliedSeasonings(0).size() == 2
-                    && mirror.getAppliedSeasonings(0).get(0).is(ModItems.SALT.get())
-                    && mirror.getAppliedSeasonings(1).get(0).is(Items.SUGAR)
-                    && mirror.getAppliedSeasonings(2).isEmpty(),
-                    "Client cannot reconstruct seasoning prefixes");
-            for (int i = 0; i < 200; i++) {
+            h.assertTrue(mirror.getAppliedSeasonings(2).size() == 4
+                    && mirror.getBonusSeasonings(0).contains(new ResourceLocation(NortheastChinaDelight.MODID, "cumin"))
+                    && mirror.getBonusSeasonings(1).contains(new ResourceLocation(NortheastChinaDelight.MODID, "cumin")),
+                    "Client cannot reconstruct seasonings");
+
+            // 提前翻面不丢进度：A 面先烤 50 tick -> 翻面 -> B 面烤 50 tick -> 翻回
+            for (int i = 0; i < 50; i++) {
                 grill.tick();
             }
-            h.assertTrue(snapshot.equals(grill.getUpdateTag()), "Grill synced private counters");
+            h.assertTrue(grill.getSideATicks(0) == 50, "Side A should advance 50 ticks");
+            h.assertTrue(grill.flipAll(), "Flip all failed");
+            h.assertTrue(!grill.flipAll(), "Flip must be blocked during flip animation cooldown");
+            for (int i = 0; i < 50; i++) {
+                grill.tick();
+            }
+            h.assertTrue(grill.getSideATicks(0) == 50 && grill.getSideBTicks(0) == 50,
+                    "Early flip lost progress");
+            grill.flipAll();
+
+            // 烤满 A 面（含冷面 600 tick -> 半程 300 tick，油边/玉米 400 tick -> 半程 200 tick）应进入待翻面暂停态
+            for (int i = 0; i < 260; i++) {
+                grill.tick();
+            }
+            h.assertTrue(grill.isWaitingFlip(0) && grill.isWaitingFlip(2) && !grill.isFinished(0),
+                    "Slots should wait for flip without finishing");
+            // 整格翻面后烤满 B 面
+            grill.flipAll();
             grill.load(grill.saveWithoutMetadata());
-            for (int i = 0; i < 400; i++) {
+            for (int i = 0; i < 310; i++) {
                 grill.tick();
             }
             mirror.handleUpdateTag(grill.getUpdateTag());
-            h.assertTrue(mirror.isFinished(0)
-                    && mirror.getAppliedSeasonings(0).isEmpty(), "Completed grill retained steps");
-            h.assertTrue(hooks.grills == 3 && grill.getDisplayItem(0).is(ModItems.GRILLED_OIL_EDGE.get())
-                    && grill.getDisplayItem(1).is(ModItems.GRILLED_CHICKEN_FRAME.get())
-                    && grill.getDisplayItem(2).is(Items.COOKED_PORKCHOP), "Wrong grilled results");
+            h.assertTrue(mirror.isFinished(0) && mirror.isFinished(1) && mirror.isFinished(2),
+                    "Expected all slots finished");
+            h.assertTrue(hooks.grills == 3
+                    && grill.getDisplayItem(0).is(ModItems.GRILLED_OIL_EDGE.get())
+                    && grill.getDisplayItem(1).is(ModItems.GRILLED_CORN.get())
+                    && grill.getDisplayItem(2).is(ModItems.GRILLED_COLD_NOODLES.get()),
+                    "Wrong grilled results");
+            h.assertTrue(GrillSeasoningNbt.hasSeasonings(grill.getDisplayItem(0)),
+                    "Finished skewer missing seasoning NBT");
+
+            // 空手普通右键任意槽位：优先一次性取出整格所有熟食（烤网夹留炉复用，不误触发翻面）
+            h.assertTrue(useGrill(player, root, Items.AIR, 0)
+                    && grill.getDisplayItem(0).isEmpty()
+                    && grill.getDisplayItem(1).isEmpty()
+                    && grill.getDisplayItem(2).isEmpty()
+                    && grill.getSlotRole(2) == SlotRole.CLAMP_PRIMARY,
+                    "Empty-hand right-click must collect all finished items and keep clamp");
+            h.assertTrue(player.getInventory().countItem(ModItems.GRILLED_OIL_EDGE.get()) == 1
+                    && player.getInventory().countItem(ModItems.GRILLED_CORN.get()) == 1
+                    && player.getInventory().countItem(ModItems.GRILLED_COLD_NOODLES.get()) == 1,
+                    "Expected all 3 finished items in player inventory");
+            // 空烤夹潜行右键收回
             player.setShiftKeyDown(true);
-            h.assertTrue(use(player, root, Items.AIR, 3)
-                    && grill.getDisplayItem(3).isEmpty(), "Could not reclaim input");
+            h.assertTrue(useGrill(player, root, Items.AIR, 2)
+                    && grill.getSlotRole(2) == SlotRole.EMPTY
+                    && grill.getSlotRole(3) == SlotRole.EMPTY,
+                    "Sneak empty-hand should reclaim empty clamp");
+            player.setShiftKeyDown(false);
+
+            // 验证烧烤师头巾头盔槽佩戴检测
+            h.assertTrue(!GrillMasterBandanaItem.isWearing(player), "Should not detect bandana before wearing");
+            player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,
+                    new ItemStack(ModItems.GRILL_MASTER_BANDANA.get()));
+            h.assertTrue(GrillMasterBandanaItem.isWearing(player), "Should detect bandana in head slot");
+
+            // 验证上方灼烧伤害（与 FD 炉灶一致：普通踩踏受 1.0F 伤害，潜行免疫）
+            var victim = h.makeMockSurvivalPlayer();
+            float hpBefore = victim.getHealth();
+            var grillState = level.getBlockState(root);
+            victim.setShiftKeyDown(true);
+            grillState.getBlock().stepOn(level, root, grillState, victim);
+            h.assertTrue(victim.getHealth() == hpBefore, "Sneaking player should be immune to grill burn");
+            victim.setShiftKeyDown(false);
+            grillState.getBlock().stepOn(level, root, grillState, victim);
+            h.assertTrue(victim.getHealth() == hpBefore - 1.0F, "Expected 1.0F STOVE_BURN damage on grill");
         } finally {
             MinecraftForge.EVENT_BUS.unregister(hooks);
         }
@@ -679,6 +765,14 @@ public final class ProcessingGameTests {
         var player = h.makeMockPlayer();
         player.getAbilities().instabuild = false;
         return player;
+    }
+
+    private static boolean useGrill(Player player, BlockPos pos, Item item, int index) {
+        player.setItemInHand(HAND, item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item));
+        var level = player.level();
+        var point = Vec3.atLowerCornerOf(pos).add((index + 0.5) / 4.0, 0.875, 0.5);
+        return level.getBlockState(pos).use(level, player, HAND,
+                new BlockHitResult(point, Direction.UP, pos, false)).consumesAction();
     }
 
     private static boolean use(Player player, BlockPos pos, Item item, int index) {

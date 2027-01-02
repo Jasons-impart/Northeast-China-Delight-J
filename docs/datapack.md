@@ -78,33 +78,71 @@
 
 ## 烧烤炉
 
-下层加固体燃料，上表面四个烤位独立计时。先放 `base`，再逐次右键添加 `seasonings` 中的调料。调料列表可以为空。`ordered` 默认为 `false`，允许任意顺序；设为 `true` 后必须按列表顺序。下一步没有匹配时不消耗物品。未调味时可用原版营火配方。空手潜行右键取回未完成食材，已用的调料不会返还。
+无燃料常热长条烧烤炉，并排摆放自动无缝拼接（`SINGLE / LEFT / MIDDLE / RIGHT`）。沿长轴分为 4 个烤位：直架烤串占 1 位，**烤网夹（`northeast_china_delight:grill_clamp`）**占相邻 2 位并可在取食后留炉复用（空夹潜行右键收回）。
+
+每份食材正反两面独立计时（各占总时长一半），允许随时提前翻面且不丢进度；一面烤满后宽容暂停不烤糊。空手右键或红石上升沿可**整格一键翻面**（已熟烤位优先取食）。空手潜行右键取回未完成食材（已用必选原料不返还）。
+
+配方通过 `mount` 指定摆放方式：`skewer`（仅直架）、`clamp`（仅烤网夹，默认）、`any`（两者皆可）。`cook_visual` 为可选熟度视觉过渡模式：`crossfade`（半透明交叉溶解浮现成品）或 `tint`（单次绘制暖焦顶点着色）；省略时 `skewer` 默认 `crossfade`，`clamp` / `any` 及原版营火兜底默认 `tint`。`allow_seasoning` 默认为 `true`，允许自由撒调料拿 NBT 增益。`ordered` 默认为 `false`，设为 `true` 后必须按 `seasonings` 顺序添加必选原料。可选 `experience` 为非负浮点数（默认 `0`），在玩家取出成品或破坏烤炉时掉落经验球。未匹配自定义配方且放在烤网夹上时，回退使用原版营火配方（耗时缩短为原时长的 2/3，如 600t → 400t）。
 
 ```json
 {
   "type": "northeast_china_delight:grill",
   "base": {
-    "item": "northeast_china_delight:oil_edge"
+    "item": "northeast_china_delight:cold_noodle_sheet"
   },
+  "mount": "clamp",
+  "cook_visual": "tint",
   "seasonings": [
     {
-      "tag": "forge:foods/seasonings/salt"
+      "tag": "forge:eggs"
     },
     [
       {
-        "tag": "forge:foods/seasonings/chili_oil"
+        "tag": "forge:foods/seasonings/chili_sauce"
       },
       {
-        "item": "northeast_china_delight:chili_oil_jar"
+        "item": "farmersdelight:tomato_sauce"
       }
-    ]
+    ],
+    {
+      "tag": "forge:sugar"
+    },
+    {
+      "tag": "forge:foods/seasonings/vinegar"
+    }
   ],
   "ordered": true,
-  "cook_time": 500,
+  "allow_seasoning": true,
+  "cook_time": 600,
+  "experience": 1.0,
   "result": {
-    "item": "northeast_china_delight:grilled_oil_edge",
+    "item": "northeast_china_delight:grilled_cold_noodles",
     "count": 1
   }
+}
+```
+
+### 烧烤自由调料（`grill_seasonings`）
+
+自由调料定义位于 `data/<命名空间>/grill_seasonings/*.json`，可在烤制时整格右键撒料（每次消耗 1 份，最多叠加 3 种并按字典序规范化存入 `ItemStack` 的 `ncd_seasonings` NBT，通过 `IForgeItemStack#getFoodProperties` 增量合并饱食度、饱和度与药水效果）：
+
+```json
+{
+  "ingredient": {
+    "item": "northeast_china_delight:chili_powder"
+  },
+  "color": "#C83C28",
+  "nutrition": 1,
+  "saturation": 0.2,
+  "effects": [
+    {
+      "id": "northeast_china_delight:warmth",
+      "duration": 200,
+      "amplifier": 0,
+      "chance": 1.0
+    }
+  ],
+  "translation_key": "seasoning.northeast_china_delight.chili_powder"
 }
 ```
 

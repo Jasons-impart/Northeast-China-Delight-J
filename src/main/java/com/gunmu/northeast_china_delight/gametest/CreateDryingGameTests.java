@@ -89,15 +89,22 @@ public final class CreateDryingGameTests {
         level.setBlockAndUpdate(root, ModBlocks.GRILL_STOVE.get().defaultBlockState());
         var grill = (GrillStoveBlockEntity) level.getBlockEntity(root);
         var arm = ArmInteractionPoint.create(level, root, level.getBlockState(root));
+        helper.assertTrue(grill.placeClamp(0), "Clamp placement failed");
         var pork = new ItemStack(Items.PORKCHOP);
         helper.assertTrue(arm != null && arm.insert(pork.copy(), true).isEmpty() && grill.getDisplayItem(0).isEmpty()
                 && arm.insert(pork, false).isEmpty() && grill.getDisplayItem(0).is(Items.PORKCHOP), "Grill input");
         helper.assertTrue(arm.extract(0, 1, false).isEmpty(), "Arm extracted raw input");
-        for (int tick = 0; tick < 600; tick++) {
+        for (int tick = 0; tick < 350; tick++) {
+            grill.tick();
+        }
+        helper.assertTrue(grill.isWaitingFlip(0) && grill.flipAll(), "Expected grill flip");
+        for (int tick = 0; tick < 350; tick++) {
             grill.tick();
         }
         helper.assertTrue(arm.extract(0, 1, true).is(Items.COOKED_PORKCHOP) && grill.isFinished(0)
-                && arm.extract(0, 1, false).is(Items.COOKED_PORKCHOP) && !grill.isFinished(0), "Grill output");
+                && arm.extract(0, 1, false).is(Items.COOKED_PORKCHOP) && !grill.isFinished(0)
+                && grill.getSlotRole(0) == com.gunmu.northeast_china_delight.common.blockentity.GrillSlot.SlotRole.CLAMP_PRIMARY,
+                "Grill output should leave clamp");
         helper.succeed();
     }
 
