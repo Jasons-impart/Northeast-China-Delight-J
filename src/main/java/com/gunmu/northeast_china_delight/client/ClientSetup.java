@@ -1,5 +1,7 @@
 package com.gunmu.northeast_china_delight.client;
 
+import com.gunmu.northeast_china_delight.api.client.hud.StationHudRegistry;
+import com.gunmu.northeast_china_delight.common.blockentity.GrillStoveBlockEntity;
 import com.gunmu.northeast_china_delight.common.crafting.StationRecipes;
 import com.gunmu.northeast_china_delight.common.item.BottleColors;
 import com.gunmu.northeast_china_delight.common.item.WoodenMalletItem;
@@ -26,8 +28,11 @@ import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
+import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.client.event.RegisterRecipeBookCategoriesEvent;
+import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
+import net.minecraftforge.client.event.RecipesUpdatedEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.event.level.LevelEvent;
@@ -105,6 +110,12 @@ public final class ClientSetup {
         }
 
         @SubscribeEvent
+        public static void onRegisterGuiOverlays(RegisterGuiOverlaysEvent event) {
+            StationHudRegistry.register(GrillHudProvider.INSTANCE);
+            event.registerAbove(VanillaGuiOverlay.CROSSHAIR.id(), "station_hud", StationHudOverlay.INSTANCE);
+        }
+
+        @SubscribeEvent
         public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
             event.registerBlockEntityRenderer(ModBlockEntities.BASIN_STAND.get(), context ->
                     (stand, partialTick, pose, buffers, light, overlay) -> MirrorReflections.visible(
@@ -143,6 +154,8 @@ public final class ClientSetup {
             for (ResourceLocation modelId : BigPotRenderer.feastModels()) {
                 event.register(modelId);
             }
+            event.register(GrillStoveRenderer.CLAMP_BASE_MODEL);
+            event.register(GrillStoveRenderer.CLAMP_LID_MODEL);
         }
 
         @SubscribeEvent
@@ -164,6 +177,11 @@ public final class ClientSetup {
 
     @Mod.EventBusSubscriber(modid = MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
     public static class ClientForgeEvents {
+        @SubscribeEvent
+        public static void onRecipesUpdated(RecipesUpdatedEvent event) {
+            GrillStoveBlockEntity.invalidateClientRecipeCache();
+        }
+
         @SubscribeEvent
         public static void onRenderLevelStage(RenderLevelStageEvent event) {
             if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
