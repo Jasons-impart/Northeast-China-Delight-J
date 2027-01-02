@@ -1,0 +1,18 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "#rack",
+    "rack": "northeast_china_delight:block/grill_clamp_rack"
+  },
+  "elements": [
+    {
+      "from": [4, 15.0, 4],
+      "to": [12, 15.0, 12],
+      "faces": {
+        "up": { "uv": [0, 0, 8, 8], "texture": "#rack" },
+        "down": { "uv": [0, 8, 8, 0], "texture": "#rack" }
+      }
+    }
+  ]
+}

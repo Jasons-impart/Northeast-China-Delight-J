@@ -9,6 +9,7 @@ import com.gunmu.northeast_china_delight.common.block.feast.DdFeastBlock;
 import com.gunmu.northeast_china_delight.common.block.feast.SkewerBlock;
 import com.gunmu.northeast_china_delight.common.block.station.BasinStandBlock;
 import com.gunmu.northeast_china_delight.common.block.station.BasinStandBlock.Basin;
+import com.gunmu.northeast_china_delight.common.block.station.GrillStoveBlock;
 import com.gunmu.northeast_china_delight.common.registry.FluidRegistryHelper;
 import com.gunmu.northeast_china_delight.common.registry.ModBlocks;
 import net.minecraft.core.Direction;
@@ -96,6 +97,7 @@ final class ModBlockStateProvider extends BlockStateProvider {
     private void registerOther(Block block, String name) {
         switch (name) {
             case "floral_double_bed" -> bed();
+            case "grill_stove" -> grillStove(block);
             case "blue_brick_wall" -> wall(block, name);
             case "creative_vat" -> simpleBlock(block, model("vat"));
             case "green_onion_crop", "hazel_mushroom_colony", "hazelnut_bush", "wood_ear_crop" ->
@@ -219,6 +221,17 @@ final class ModBlockStateProvider extends BlockStateProvider {
             }
             part.end();
         }
+    }
+
+    private void grillStove(Block block) {
+        getVariantBuilder(block).forAllStatesExcept(state -> {
+            Direction facing = state.getValue(GrillStoveBlock.FACING);
+            var shape = state.getValue(GrillStoveBlock.SHAPE);
+            return ConfiguredModel.builder()
+                    .modelFile(model("grill_stove_" + shape.getSerializedName()))
+                    .rotationY(rotation(facing))
+                    .build();
+        }, GrillStoveBlock.POWERED);
     }
 
     private void bed() {

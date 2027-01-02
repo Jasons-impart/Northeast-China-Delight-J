@@ -1,7 +1,64 @@
 {
   "variants": {
-    "": {
-      "model": "northeast_china_delight:block/grill_stove"
+    "facing=east,shape=left": {
+      "model": "northeast_china_delight:block/grill_stove_left",
+      "y": 90
+    },
+    "facing=east,shape=middle": {
+      "model": "northeast_china_delight:block/grill_stove_middle",
+      "y": 90
+    },
+    "facing=east,shape=right": {
+      "model": "northeast_china_delight:block/grill_stove_right",
+      "y": 90
+    },
+    "facing=east,shape=single": {
+      "model": "northeast_china_delight:block/grill_stove_single",
+      "y": 90
+    },
+    "facing=north,shape=left": {
+      "model": "northeast_china_delight:block/grill_stove_left"
+    },
+    "facing=north,shape=middle": {
+      "model": "northeast_china_delight:block/grill_stove_middle"
+    },
+    "facing=north,shape=right": {
+      "model": "northeast_china_delight:block/grill_stove_right"
+    },
+    "facing=north,shape=single": {
+      "model": "northeast_china_delight:block/grill_stove_single"
+    },
+    "facing=south,shape=left": {
+      "model": "northeast_china_delight:block/grill_stove_left",
+      "y": 180
+    },
+    "facing=south,shape=middle": {
+      "model": "northeast_china_delight:block/grill_stove_middle",
+      "y": 180
+    },
+    "facing=south,shape=right": {
+      "model": "northeast_china_delight:block/grill_stove_right",
+      "y": 180
+    },
+    "facing=south,shape=single": {
+      "model": "northeast_china_delight:block/grill_stove_single",
+      "y": 180
+    },
+    "facing=west,shape=left": {
+      "model": "northeast_china_delight:block/grill_stove_left",
+      "y": 270
+    },
+    "facing=west,shape=middle": {
+      "model": "northeast_china_delight:block/grill_stove_middle",
+      "y": 270
+    },
+    "facing=west,shape=right": {
+      "model": "northeast_china_delight:block/grill_stove_right",
+      "y": 270
+    },
+    "facing=west,shape=single": {
+      "model": "northeast_china_delight:block/grill_stove_single",
+      "y": 270
     }
   }
 }
