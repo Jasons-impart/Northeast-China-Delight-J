@@ -1,0 +1,9 @@
+{
+  "color": "#F0F0EC",
+  "ingredient": {
+    "tag": "forge:foods/seasonings/salt"
+  },
+  "nutrition": 1,
+  "saturation": 0.2,
+  "translation_key": "seasoning.northeast_china_delight.salt"
+}

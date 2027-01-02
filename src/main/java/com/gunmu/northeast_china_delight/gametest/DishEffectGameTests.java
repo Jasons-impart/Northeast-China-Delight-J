@@ -3,12 +3,15 @@ package com.gunmu.northeast_china_delight.gametest;
 import com.gunmu.northeast_china_delight.NortheastChinaDelight;
 import com.gunmu.northeast_china_delight.api.NcdTags;
 import com.gunmu.northeast_china_delight.api.event.DishEffectApplyEvent;
+import com.gunmu.northeast_china_delight.common.crafting.GrillSeasoningNbt;
 import com.gunmu.northeast_china_delight.common.effect.DishEffectEvents;
 import com.gunmu.northeast_china_delight.common.effect.DishEffects;
 import com.gunmu.northeast_china_delight.common.registry.ModEffects;
 import com.gunmu.northeast_china_delight.common.registry.ModItems;
 import com.gunmu.northeast_china_delight.common.util.DdEffects;
 import com.gunmu.northeast_china_delight.common.util.DdIds;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Items;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -231,6 +234,42 @@ public final class DishEffectGameTests {
         } finally {
             bus.unregister(listener);
         }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void grillSeasoningFoodPropertiesMixinAndCache(GameTestHelper helper) {
+        var player = helper.makeMockSurvivalPlayer();
+        var plain = new ItemStack(Items.COOKED_BEEF);
+        var baseProps = plain.getFoodProperties(player);
+        helper.assertTrue(baseProps != null && baseProps == Items.COOKED_BEEF.getFoodProperties(plain, player),
+                "Unseasoned fast path must return exact base FoodProperties");
+
+        var a = new ItemStack(Items.COOKED_BEEF);
+        var b = new ItemStack(Items.COOKED_BEEF);
+        var cumin = DdIds.of(NortheastChinaDelight.MODID, "cumin");
+        var chili = DdIds.of(NortheastChinaDelight.MODID, "chili_powder");
+        GrillSeasoningNbt.apply(a, List.of(cumin, chili));
+        GrillSeasoningNbt.apply(b, List.of(chili, cumin));
+        helper.assertTrue(ItemStack.isSameItemSameTags(a, b),
+                "Normalized seasoning NBT must allow stacking regardless of application order");
+
+        var merged = a.getFoodProperties(player);
+        helper.assertTrue(merged != null && merged.getNutrition() == baseProps.getNutrition() + 2,
+                "Seasoned food nutrition mismatch");
+        helper.assertTrue(merged.isMeat() == baseProps.isMeat()
+                && merged.canAlwaysEat() == baseProps.canAlwaysEat()
+                && merged.isFastFood() == baseProps.isFastFood(),
+                "Merged FoodProperties must preserve base flags");
+        helper.assertTrue(merged.getEffects().stream()
+                .anyMatch(p -> p.getFirst() != null && p.getFirst().getEffect() == ModEffects.WARMTH.get()),
+                "Merged FoodProperties missing chili_powder warmth effect");
+
+        var cached = b.getFoodProperties(player);
+        helper.assertTrue(merged == cached, "Expected WeakHashMap cache hit");
+        GrillSeasoningNbt.clearCache();
+        var refreshed = b.getFoodProperties(player);
+        helper.assertTrue(refreshed != null && refreshed != merged, "Cache clear did not invalidate entry");
         helper.succeed();
     }
 

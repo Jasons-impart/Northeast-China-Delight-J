@@ -2,6 +2,7 @@ package com.gunmu.northeast_china_delight;
 
 import com.gunmu.northeast_china_delight.common.config.NortheastChinaConfig;
 import com.gunmu.northeast_china_delight.common.crafting.BuiltinFluidItemResolvers;
+import com.gunmu.northeast_china_delight.common.crafting.GrillSeasoningManager;
 import com.gunmu.northeast_china_delight.common.crafting.ModDryingRecipes;
 import com.gunmu.northeast_china_delight.common.crafting.StationRecipes;
 import com.gunmu.northeast_china_delight.common.effect.DishEffectEvents;
@@ -9,6 +10,7 @@ import com.gunmu.northeast_china_delight.common.event.ModGameplayEvents;
 import com.gunmu.northeast_china_delight.common.item.BasinCauldronInteractions;
 import com.gunmu.northeast_china_delight.common.item.NortheastOutfit;
 import com.gunmu.northeast_china_delight.common.item.PotLidItem;
+import com.gunmu.northeast_china_delight.common.network.ModNetwork;
 import com.gunmu.northeast_china_delight.common.registry.ModBlockEntities;
 import com.gunmu.northeast_china_delight.common.registry.ModBlocks;
 import com.gunmu.northeast_china_delight.common.registry.ModCreativeTabs;
@@ -28,6 +30,8 @@ import com.gunmu.northeast_china_delight.integration.create.CreateIntegration;
 import com.mojang.logging.LogUtils;
 import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.AddReloadListenerEvent;
+import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -88,12 +92,23 @@ public class NortheastChinaDelight {
     }
 
     @SubscribeEvent
+    public void onAddReloadListeners(AddReloadListenerEvent event) {
+        event.addListener(GrillSeasoningManager.INSTANCE);
+    }
+
+    @SubscribeEvent
+    public void onDatapackSync(OnDatapackSyncEvent event) {
+        ModNetwork.syncGrillSeasonings(event.getPlayer());
+    }
+
+    @SubscribeEvent
     public void onServerStopping(ServerStoppingEvent event) {
         NortheastOutfit.clearPending();
     }
 
     private void onCommonSetup(@NotNull FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+            ModNetwork.register();
             var compostables = ComposterBlock.COMPOSTABLES;
             ModItems.COMPOSTABLE_SEEDS.forEach(item -> compostables.put(item.get(), 0.3F));
             ModItems.COMPOSTABLE_CROPS.forEach(item -> compostables.put(item.get(), 0.65F));

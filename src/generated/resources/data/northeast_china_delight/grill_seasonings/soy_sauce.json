@@ -1,0 +1,14 @@
+{
+  "color": "#4A291C",
+  "ingredient": [
+    {
+      "tag": "forge:foods/seasonings/soy_sauce"
+    },
+    {
+      "item": "northeast_china_delight:soy_sauce"
+    }
+  ],
+  "nutrition": 1,
+  "saturation": 0.3,
+  "translation_key": "seasoning.northeast_china_delight.soy_sauce"
+}

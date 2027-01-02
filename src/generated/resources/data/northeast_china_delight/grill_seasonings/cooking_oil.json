@@ -1,0 +1,14 @@
+{
+  "color": "#E8B93C",
+  "ingredient": [
+    {
+      "tag": "forge:foods/seasonings/vegetable_oil"
+    },
+    {
+      "item": "northeast_china_delight:cooking_oil"
+    }
+  ],
+  "nutrition": 1,
+  "saturation": 0.4,
+  "translation_key": "seasoning.northeast_china_delight.cooking_oil"
+}

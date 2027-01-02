@@ -1,0 +1,20 @@
+{
+  "color": "#D1421E",
+  "effects": [
+    {
+      "duration": 300,
+      "id": "northeast_china_delight:warmth"
+    }
+  ],
+  "ingredient": [
+    {
+      "tag": "forge:foods/seasonings/chili_oil"
+    },
+    {
+      "item": "northeast_china_delight:chili_oil"
+    }
+  ],
+  "nutrition": 2,
+  "saturation": 0.4,
+  "translation_key": "seasoning.northeast_china_delight.chili_oil"
+}

@@ -1,0 +1,9 @@
+{
+  "color": "#FFF8F0",
+  "ingredient": {
+    "item": "minecraft:sugar"
+  },
+  "nutrition": 1,
+  "saturation": 0.2,
+  "translation_key": "seasoning.northeast_china_delight.sugar"
+}

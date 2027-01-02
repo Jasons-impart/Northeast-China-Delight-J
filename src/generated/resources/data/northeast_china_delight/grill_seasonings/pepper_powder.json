@@ -1,0 +1,9 @@
+{
+  "color": "#7A4B3A",
+  "ingredient": {
+    "item": "northeast_china_delight:pepper_powder"
+  },
+  "nutrition": 1,
+  "saturation": 0.2,
+  "translation_key": "seasoning.northeast_china_delight.pepper_powder"
+}

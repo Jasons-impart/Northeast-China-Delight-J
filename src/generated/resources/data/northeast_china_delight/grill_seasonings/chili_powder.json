@@ -1,0 +1,15 @@
+{
+  "color": "#C83C28",
+  "effects": [
+    {
+      "duration": 200,
+      "id": "northeast_china_delight:warmth"
+    }
+  ],
+  "ingredient": {
+    "item": "northeast_china_delight:chili_powder"
+  },
+  "nutrition": 1,
+  "saturation": 0.2,
+  "translation_key": "seasoning.northeast_china_delight.chili_powder"
+}

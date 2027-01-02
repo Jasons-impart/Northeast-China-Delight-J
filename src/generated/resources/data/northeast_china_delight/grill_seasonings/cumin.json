@@ -1,0 +1,9 @@
+{
+  "color": "#C89648",
+  "ingredient": {
+    "item": "northeast_china_delight:cumin"
+  },
+  "nutrition": 1,
+  "saturation": 0.3,
+  "translation_key": "seasoning.northeast_china_delight.cumin"
+}

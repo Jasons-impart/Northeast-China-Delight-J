@@ -30,6 +30,7 @@ public final class ModDataGenerators {
         gen.addProvider(event.includeClient(), new ModLanguageProvider(out, "zh_cn"));
         gen.addProvider(event.includeClient(), new ModLanguageProvider(out, "en_us"));
         gen.addProvider(event.includeServer(), new ModRecipeProvider(out));
+        gen.addProvider(event.includeServer(), new GrillSeasoningsProvider(out));
         gen.addProvider(event.includeServer(), new ModLootTableProvider(out));
         var blocks = gen.addProvider(event.includeServer(), new ModBlockTagsProvider(out, lookup, files));
         gen.addProvider(event.includeServer(), new ModItemTagsProvider(out, lookup, blocks.contentsGetter(), files));

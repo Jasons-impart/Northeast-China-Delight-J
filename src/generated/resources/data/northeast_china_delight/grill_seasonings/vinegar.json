@@ -1,0 +1,20 @@
+{
+  "color": "#5B3525",
+  "effects": [
+    {
+      "duration": 200,
+      "id": "northeast_china_delight:refreshing"
+    }
+  ],
+  "ingredient": [
+    {
+      "tag": "forge:foods/seasonings/vinegar"
+    },
+    {
+      "item": "northeast_china_delight:vinegar"
+    }
+  ],
+  "nutrition": 1,
+  "saturation": 0.2,
+  "translation_key": "seasoning.northeast_china_delight.vinegar"
+}
