@@ -3,6 +3,7 @@ package com.gunmu.northeast_china_delight.common.registry;
 import com.gunmu.northeast_china_delight.NortheastChinaDelight;
 import com.gunmu.northeast_china_delight.common.item.BellflowerSeedItem;
 import com.gunmu.northeast_china_delight.common.item.DisplayOnlyBlockItem;
+import com.gunmu.northeast_china_delight.common.item.GrillMasterBandanaItem;
 import com.gunmu.northeast_china_delight.common.item.LargeBasinItem;
 import com.gunmu.northeast_china_delight.common.item.ModArmorMaterials;
 import com.gunmu.northeast_china_delight.common.item.PaperCutItem;
@@ -140,6 +141,10 @@ public class ModItems {
     public static final Supplier<Item> PEPPER_POWDER = simple("pepper_powder");
     public static final Supplier<Item> PEPPER_SALT = simple("pepper_salt");
     public static final Supplier<Item> GRILL_RACK = simple("grill_rack");
+    public static final Supplier<Item> GRILL_CLAMP = regItem("grill_clamp", Item::new,
+            new Item.Properties().stacksTo(16));
+    public static final Supplier<Item> GRILL_MASTER_BANDANA = regItem("grill_master_bandana",
+            GrillMasterBandanaItem::new, new Item.Properties().stacksTo(1));
     public static final Supplier<Item> BRASS_BOWL = simple("brass_bowl");
 
     public static final Supplier<Item> WOODEN_MALLET = regItem(
@@ -284,7 +289,21 @@ public class ModItems {
     public static final Supplier<Item> CANDIED_PEANUTS = bowlFood("candied_peanuts", 5, 0.5F);
     public static final Supplier<Item> TIGER_SALAD = bowlFood("tiger_salad", 6, 0.5F);
     public static final Supplier<Item> GRILLED_CORN = food("grilled_corn", 5, 0.5F);
+    public static final Supplier<Item> RAW_OIL_EDGE_SKEWER = food("raw_oil_edge_skewer", 2, 0.3F);
     public static final Supplier<Item> GRILLED_OIL_EDGE = food("grilled_oil_edge", 6, 0.6F);
+    public static final Supplier<Item> RAW_LAMB_SKEWER = food("raw_lamb_skewer", 2, 0.3F);
+    public static final Supplier<Item> GRILLED_LAMB_SKEWER = food("grilled_lamb_skewer", 6, 0.6F);
+    public static final Supplier<Item> RAW_BEEF_SKEWER = food("raw_beef_skewer", 3, 0.3F);
+    public static final Supplier<Item> GRILLED_BEEF_SKEWER = food("grilled_beef_skewer", 7, 0.7F);
+    public static final Supplier<Item> RAW_PORK_SKEWER = food("raw_pork_skewer", 3, 0.3F);
+    public static final Supplier<Item> GRILLED_PORK_SKEWER = food("grilled_pork_skewer", 7, 0.7F);
+    public static final Supplier<Item> RAW_CHICKEN_SKEWER = food("raw_chicken_skewer", 2, 0.3F);
+    public static final Supplier<Item> GRILLED_CHICKEN_SKEWER = food("grilled_chicken_skewer", 6, 0.6F);
+    public static final Supplier<Item> GRILLED_HAIRTAIL = food("grilled_hairtail", 6, 0.6F);
+    public static final Supplier<Item> GRILLED_SHRIMP = food("grilled_shrimp", 5, 0.5F);
+    public static final Supplier<Item> GRILLED_EGGPLANT = food("grilled_eggplant", 5, 0.5F);
+    public static final Supplier<Item> GRILLED_GREEN_PEPPER = food("grilled_green_pepper", 4, 0.4F);
+    public static final Supplier<Item> GRILLED_GREEN_ONION = food("grilled_green_onion", 4, 0.4F);
     public static final Supplier<Item> GRILLED_COLD_NOODLES = food("grilled_cold_noodles", 7, 0.6F);
 
     public static final Supplier<Item> UNFIRED_VAT_BLANK = regItem(
@@ -451,7 +470,14 @@ public class ModItems {
             DRY_FRIED_HAIRTAIL, BRAISED_HAIRTAIL,
             BAKED_SWEET_POTATO, DA_FAN_BAO, NIAN_DOU_BAO, HONG_DOU_SONG_BING,
             HUA_SHENG_SONG_BING, HAZELNUT_SUGAR_FIRE_BUN, DA_GAO, PEANUT_CAKE,
-            GRILLED_CHICKEN_FRAME, GRILLED_CORN, GRILLED_OIL_EDGE, GRILLED_COLD_NOODLES,
+            GRILLED_CHICKEN_FRAME, GRILLED_CORN,
+            RAW_OIL_EDGE_SKEWER, GRILLED_OIL_EDGE,
+            RAW_LAMB_SKEWER, GRILLED_LAMB_SKEWER,
+            RAW_BEEF_SKEWER, GRILLED_BEEF_SKEWER,
+            RAW_PORK_SKEWER, GRILLED_PORK_SKEWER,
+            RAW_CHICKEN_SKEWER, GRILLED_CHICKEN_SKEWER,
+            GRILLED_HAIRTAIL, GRILLED_SHRIMP, GRILLED_EGGPLANT, GRILLED_GREEN_PEPPER, GRILLED_GREEN_ONION,
+            GRILLED_COLD_NOODLES,
             SUAN_CAI_JIAO_ZI, XIA_REN_ZHU_ROU_XIAN_SHUI_JIAO, SAN_XIAN_XIAN_SHUI_JIAO,
             JIANG_DA_GU, JIANG_NIU_ROU,
             SOY_MILK, SOUR_TANGZI, CHA_ZI_ZHOU, SWEET_POTATO_PORRIDGE,
@@ -514,6 +540,8 @@ public class ModItems {
         list.add(VAT);
         list.add(WOODEN_MORTAR);
         list.add(GRILL_RACK);
+        list.add(GRILL_CLAMP);
+        list.add(GRILL_MASTER_BANDANA);
         list.add(BIG_STOVE);
         list.add(GRILL_STOVE);
         list.add(CORN_SKEWER);

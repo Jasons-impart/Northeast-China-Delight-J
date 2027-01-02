@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "S": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "BB",
+    "S "
+  ],
+  "result": {
+    "item": "northeast_china_delight:grill_clamp"
+  },
+  "show_notification": true
+}

@@ -1,15 +1,22 @@
 {
   "type": "northeast_china_delight:grill",
+  "allow_seasoning": true,
   "base": {
     "item": "northeast_china_delight:cold_noodle_sheet"
   },
   "cook_time": 600,
-  "ordered": false,
+  "cook_visual": "tint",
+  "experience": 1.0,
+  "mount": "clamp",
+  "ordered": true,
   "result": {
     "count": 1,
     "item": "northeast_china_delight:grilled_cold_noodles"
   },
   "seasonings": [
+    {
+      "tag": "forge:eggs"
+    },
     [
       {
         "tag": "forge:foods/seasonings/chili_sauce"
@@ -24,9 +31,6 @@
         "item": "northeast_china_delight:chili_sauce_bottle"
       }
     ],
-    {
-      "tag": "forge:eggs"
-    },
     {
       "tag": "forge:sugar"
     },

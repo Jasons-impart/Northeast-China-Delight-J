@@ -53,6 +53,19 @@ final class ModRecipeProvider extends RecipeProvider {
                 .pattern(" R ").pattern("I I").pattern("BBB")
                 .define('R', ModItems.GRILL_RACK.get()).define('I', Items.IRON_INGOT).define('B', Items.BRICK)
                 .unlockedBy("has_rack", has(ModItems.GRILL_RACK.get())).save(out);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.GRILL_CLAMP.get())
+                .pattern("BB").pattern("S ")
+                .define('B', Items.IRON_BARS).define('S', Items.IRON_INGOT)
+                .unlockedBy("has_iron_bars", has(Items.IRON_BARS)).save(out);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.GRILL_MASTER_BANDANA.get())
+                .pattern("WWW").pattern("S S")
+                .define('W', Items.WHITE_WOOL).define('S', Items.STRING)
+                .unlockedBy("has_wool", has(Items.WHITE_WOOL)).save(out);
+        skewer(out, ModItems.RAW_OIL_EDGE_SKEWER.get(), ModItems.OIL_EDGE.get());
+        skewer(out, ModItems.RAW_LAMB_SKEWER.get(), Items.MUTTON);
+        skewer(out, ModItems.RAW_BEEF_SKEWER.get(), Items.BEEF);
+        skewer(out, ModItems.RAW_PORK_SKEWER.get(), Items.PORKCHOP);
+        skewer(out, ModItems.RAW_CHICKEN_SKEWER.get(), Items.CHICKEN);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.PEPPER_SALT.get(), 2)
                 .requires(ModItems.PEPPER_POWDER.get()).requires(ModItems.SALT.get())
                 .unlockedBy("has_pepper", has(ModItems.PEPPER_POWDER.get())).save(out);
@@ -82,6 +95,12 @@ final class ModRecipeProvider extends RecipeProvider {
                     .requires(contents).requires(Items.GLASS_BOTTLE).unlockedBy("has_bowl", has(contents))
                     .save(out, family.source().getId().withPrefix("from_bowl/"));
         }
+    }
+
+    private void skewer(Consumer<FinishedRecipe> out, Item result, Item meat) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, result)
+                .requires(meat).requires(Items.STICK)
+                .unlockedBy("has_meat", has(meat)).save(out);
     }
 
     private void curtain(Consumer<FinishedRecipe> out, Block result, Item dye) {

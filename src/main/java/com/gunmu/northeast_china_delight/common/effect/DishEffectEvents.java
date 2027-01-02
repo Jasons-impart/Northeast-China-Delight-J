@@ -2,12 +2,17 @@ package com.gunmu.northeast_china_delight.common.effect;
 
 import com.gunmu.northeast_china_delight.api.event.DishEffectApplyEvent;
 import com.gunmu.northeast_china_delight.api.mechanic.SeasoningFluidRegistry;
+import com.gunmu.northeast_china_delight.common.crafting.GrillSeasoning;
+import com.gunmu.northeast_china_delight.common.crafting.GrillSeasoningManager;
+import com.gunmu.northeast_china_delight.common.crafting.GrillSeasoningNbt;
 import com.gunmu.northeast_china_delight.common.registry.ModEffects;
 import com.gunmu.northeast_china_delight.common.registry.ModItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -72,6 +77,25 @@ public class DishEffectEvents {
         if (stack.is(ModItems.GRILL_RACK.get())) {
             event.getToolTip().add(Component.translatable("tooltip.northeast_china_delight.grill_rack")
                     .withStyle(ChatFormatting.GRAY));
+        }
+        if (stack.is(ModItems.GRILL_CLAMP.get())) {
+            event.getToolTip().add(Component.translatable("tooltip.northeast_china_delight.grill_clamp")
+                    .withStyle(ChatFormatting.GRAY));
+        }
+        List<ResourceLocation> seasoningIds = GrillSeasoningNbt.read(stack);
+        if (!seasoningIds.isEmpty()) {
+            List<Component> names = new ArrayList<>(seasoningIds.size());
+            for (ResourceLocation id : seasoningIds) {
+                GrillSeasoning s = GrillSeasoningManager.get(id);
+                if (s != null) {
+                    names.add(Component.translatable(s.translationKey())
+                            .withStyle(style -> style.withColor(s.color())));
+                } else {
+                    names.add(Component.literal(id.getPath()).withStyle(ChatFormatting.GRAY));
+                }
+            }
+            event.getToolTip().add(Component.translatable("tooltip.northeast_china_delight.seasoned_with",
+                    ComponentUtils.formatList(names, Component.literal("、"))).withStyle(ChatFormatting.GOLD));
         }
         if (Configuration.ENABLE_FOOD_EFFECT_TOOLTIP.get()) {
             addDishEffectTooltip(stack.getItem(), event.getToolTip());

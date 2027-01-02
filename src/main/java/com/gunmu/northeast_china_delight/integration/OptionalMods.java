@@ -10,6 +10,10 @@ public final class OptionalMods {
         return isLoaded("create");
     }
 
+    public static boolean curios() {
+        return isLoaded("curios");
+    }
+
     public static boolean isLoaded(String modId) {
         return ModList.get().isLoaded(modId);
     }

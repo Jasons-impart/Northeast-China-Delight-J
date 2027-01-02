@@ -1,0 +1,17 @@
+{
+  "type": "northeast_china_delight:grill",
+  "allow_seasoning": true,
+  "base": {
+    "item": "northeast_china_delight:shrimp"
+  },
+  "cook_time": 360,
+  "cook_visual": "crossfade",
+  "experience": 0.35,
+  "mount": "clamp",
+  "ordered": false,
+  "result": {
+    "count": 1,
+    "item": "northeast_china_delight:grilled_shrimp"
+  },
+  "seasonings": []
+}

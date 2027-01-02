@@ -19,6 +19,7 @@ import java.util.List;
 import static com.gunmu.northeast_china_delight.common.crafting.RecipeFields.ingredient;
 import static com.gunmu.northeast_china_delight.common.crafting.RecipeFields.item;
 import static com.gunmu.northeast_china_delight.common.crafting.RecipeFields.list;
+import static com.gunmu.northeast_china_delight.common.crafting.RecipeFields.nonNegativeFloat;
 import static com.gunmu.northeast_china_delight.common.crafting.RecipeFields.positive;
 import static com.gunmu.northeast_china_delight.common.crafting.RecipeFields.readStack;
 import static com.gunmu.northeast_china_delight.common.crafting.RecipeFields.writeList;
@@ -27,12 +28,21 @@ import static com.gunmu.northeast_china_delight.common.crafting.RecipeFields.wri
 public final class GrillRecipe extends StationRecipe implements IGrillRecipe {
     private final boolean ordered;
     private final List<Ingredient> steps;
+    private final float experience;
+    private final MountType mount;
+    private final boolean allowSeasoning;
+    private final CookVisual cookVisual;
 
     private GrillRecipe(ResourceLocation id, Ingredient base, List<Ingredient> steps, boolean ordered,
-            int duration, ItemStack result) {
+            int duration, float experience, ItemStack result, MountType mount, boolean allowSeasoning,
+            CookVisual cookVisual) {
         super(id, List.of(base), null, duration, result, FluidStack.EMPTY);
         this.ordered = ordered;
         this.steps = List.copyOf(steps);
+        this.experience = experience;
+        this.mount = mount;
+        this.allowSeasoning = allowSeasoning;
+        this.cookVisual = cookVisual;
         getIngredients().addAll(steps);
     }
 
@@ -42,8 +52,28 @@ public final class GrillRecipe extends StationRecipe implements IGrillRecipe {
     }
 
     @Override
+    public float getExperience() {
+        return experience;
+    }
+
+    @Override
     public boolean isOrdered() {
         return ordered;
+    }
+
+    @Override
+    public MountType getMount() {
+        return mount;
+    }
+
+    @Override
+    public boolean allowsSeasoning() {
+        return allowSeasoning;
+    }
+
+    @Override
+    public CookVisual getCookVisual() {
+        return cookVisual;
     }
 
     @Override
@@ -97,15 +127,33 @@ public final class GrillRecipe extends StationRecipe implements IGrillRecipe {
     static final class Serializer implements RecipeSerializer<GrillRecipe> {
         @Override
         public GrillRecipe fromJson(ResourceLocation id, JsonObject json) {
+            MountType mount = json.has("mount")
+                    ? MountType.byName(GsonHelper.getAsString(json, "mount"))
+                    : MountType.CLAMP;
+            boolean allowSeasoning = GsonHelper.getAsBoolean(json, "allow_seasoning", true);
+            CookVisual defaultVisual = mount == MountType.SKEWER ? CookVisual.CROSSFADE : CookVisual.TINT;
+            CookVisual cookVisual = json.has("cook_visual")
+                    ? CookVisual.byName(GsonHelper.getAsString(json, "cook_visual"), defaultVisual)
+                    : defaultVisual;
             return new GrillRecipe(id, ingredient(json, "base"), list(json, "seasonings", 0, 64),
                     GsonHelper.getAsBoolean(json, "ordered", false),
-                    positive(json, "cook_time"), item(json, "result"));
+                    positive(json, "cook_time"), nonNegativeFloat(json, "experience", 0.0F),
+                    item(json, "result"), mount, allowSeasoning, cookVisual);
         }
 
         @Override
         public GrillRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buf) {
-            return new GrillRecipe(id, Ingredient.fromNetwork(buf), list(buf, 0, 64), buf.readBoolean(),
-                    buf.readVarInt(), readStack(buf));
+            Ingredient base = Ingredient.fromNetwork(buf);
+            var steps = list(buf, 0, 64);
+            boolean ordered = buf.readBoolean();
+            int duration = buf.readVarInt();
+            float experience = buf.readFloat();
+            ItemStack result = readStack(buf);
+            MountType mount = buf.readEnum(MountType.class);
+            boolean allowSeasoning = buf.readBoolean();
+            CookVisual cookVisual = buf.readEnum(CookVisual.class);
+            return new GrillRecipe(id, base, steps, ordered, duration, experience, result, mount,
+                    allowSeasoning, cookVisual);
         }
 
         @Override
@@ -114,7 +162,11 @@ public final class GrillRecipe extends StationRecipe implements IGrillRecipe {
             writeList(buf, recipe.steps);
             buf.writeBoolean(recipe.ordered);
             buf.writeVarInt(recipe.duration);
+            buf.writeFloat(recipe.experience);
             writeStack(buf, recipe.result);
+            buf.writeEnum(recipe.mount);
+            buf.writeBoolean(recipe.allowSeasoning);
+            buf.writeEnum(recipe.cookVisual);
         }
     }
 }

@@ -90,7 +90,7 @@ public final class StationRecipeGameTests {
     public static void stationNetworkRoundTrip(GameTestHelper h) {
         check(h, StationRecipes.VAT.get(), StationRecipes.VAT_SERIALIZER.get(), 24);
         check(h, StationRecipes.BIG_POT.get(), StationRecipes.BIG_POT_SERIALIZER.get(), 10);
-        check(h, StationRecipes.GRILL.get(), StationRecipes.GRILL_SERIALIZER.get(), 5);
+        check(h, StationRecipes.GRILL.get(), StationRecipes.GRILL_SERIALIZER.get(), 13);
         check(h, StationRecipes.POUND.get(), StationRecipes.POUND_SERIALIZER.get(), 11);
         h.succeed();
     }
