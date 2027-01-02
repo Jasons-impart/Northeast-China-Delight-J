@@ -46,7 +46,10 @@ public final class NortheastKubeJSPlugin extends KubeJSPlugin {
         event.register(StationRecipes.GRILL_SERIALIZER.getId(), new RecipeSchema(
                 ItemComponents.OUTPUT.key("result"), ItemComponents.INPUT.key("base"), positive.key("cook_time"),
                 ItemComponents.INPUT_ARRAY.key("seasonings").defaultOptional().allowEmpty(),
-                BooleanComponent.BOOLEAN.key("ordered").optional(false)));
+                BooleanComponent.BOOLEAN.key("ordered").optional(false),
+                StringComponent.NON_EMPTY.key("mount").optional("clamp"),
+                BooleanComponent.BOOLEAN.key("allow_seasoning").optional(true),
+                StringComponent.NON_EMPTY.key("cook_visual").defaultOptional()));
 
         event.register(StationRecipes.POUND_SERIALIZER.getId(), new RecipeSchema(
                 ItemComponents.INPUT.key("ingredient"), positive.key("hits"),

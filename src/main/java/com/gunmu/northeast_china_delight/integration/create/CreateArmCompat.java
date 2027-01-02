@@ -27,8 +27,8 @@ public final class CreateArmCompat {
 
     static {
         POINTS.register("big_pot", BigPotPointType::new);
-        POINTS.register("vat", () -> new StationPointType(VatBlock.class));
-        POINTS.register("grill_stove", () -> new StationPointType(GrillStoveBlock.class));
+        POINTS.register("vat", () -> new StationPointType(VatBlock.class, 1.05D));
+        POINTS.register("grill_stove", () -> new StationPointType(GrillStoveBlock.class, 0.90D));
     }
 
     private CreateArmCompat() {
@@ -81,9 +81,11 @@ public final class CreateArmCompat {
 
     private static final class StationPointType extends ArmInteractionPointType {
         private final Class<? extends Block> station;
+        private final double height;
 
-        private StationPointType(Class<? extends Block> station) {
+        private StationPointType(Class<? extends Block> station, double height) {
             this.station = station;
+            this.height = height;
         }
 
         @Override
@@ -99,18 +101,21 @@ public final class CreateArmCompat {
         @Nullable
         @Override
         public ArmInteractionPoint createPoint(Level level, BlockPos pos, BlockState state) {
-            return new StationPoint(this, level, pos, state);
+            return new StationPoint(this, level, pos, state, height);
         }
     }
 
     private static final class StationPoint extends AllArmInteractionPointTypes.TopFaceArmInteractionPoint {
-        private StationPoint(ArmInteractionPointType type, Level level, BlockPos pos, BlockState state) {
+        private final double height;
+
+        private StationPoint(ArmInteractionPointType type, Level level, BlockPos pos, BlockState state, double height) {
             super(type, level, pos, state);
+            this.height = height;
         }
 
         @Override
         protected Vec3 getInteractionPositionVector() {
-            return Vec3.atLowerCornerOf(pos).add(0.5D, 1.05D, 0.5D);
+            return Vec3.atLowerCornerOf(pos).add(0.5D, height, 0.5D);
         }
     }
 }

@@ -6,6 +6,7 @@ import com.gunmu.northeast_china_delight.api.recipe.IGrillRecipe;
 import com.gunmu.northeast_china_delight.api.recipe.IPoundRecipe;
 import com.gunmu.northeast_china_delight.api.recipe.IVatRecipe;
 import com.gunmu.northeast_china_delight.client.BigPotScreen;
+import com.gunmu.northeast_china_delight.common.blockentity.GrillSlot;
 import com.gunmu.northeast_china_delight.common.crafting.StationRecipes;
 import com.gunmu.northeast_china_delight.common.effect.DishEffects;
 import com.gunmu.northeast_china_delight.common.registry.ModBlocks;
@@ -22,11 +23,19 @@ import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CampfireCookingRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.items.wrapper.RecipeWrapper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -76,7 +85,7 @@ public class NortheastJeiPlugin implements IModPlugin {
             // JEI 在配方与标签同步完成后重新注册，避免在旧运行时重复添加页面。
             registration.addRecipes(VAT_TYPE, List.copyOf(manager.getAllRecipesFor(StationRecipes.VAT.get())));
             registration.addRecipes(POUND_TYPE, List.copyOf(manager.getAllRecipesFor(StationRecipes.POUND.get())));
-            registration.addRecipes(GRILL_TYPE, List.copyOf(manager.getAllRecipesFor(StationRecipes.GRILL.get())));
+            registration.addRecipes(GRILL_TYPE, collectGrillRecipes(manager));
             registration.addRecipes(BIG_POT_TYPE, BigPotJeiRecipe.all(manager, Minecraft.getInstance().level));
             if (OptionalMods.create()) {
                 registration.addRecipes(DRYING_TYPE, DryingJeiRecipes.all(manager));
@@ -167,6 +176,7 @@ public class NortheastJeiPlugin implements IModPlugin {
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(new ItemStack(ModItems.VAT.get()), VAT_TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModItems.GRILL_STOVE.get()), GRILL_TYPE);
+        registration.addRecipeCatalyst(new ItemStack(ModItems.GRILL_CLAMP.get()), GRILL_TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModItems.WOODEN_MORTAR.get()), POUND_TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModItems.BIG_IRON_POT.get()), BIG_POT_TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModItems.BIG_STOVE.get()), BIG_POT_TYPE);
@@ -188,6 +198,145 @@ public class NortheastJeiPlugin implements IModPlugin {
         }
         if (!stacks.isEmpty()) {
             registration.addItemStackInfo(stacks, Component.translatable(langKey));
+        }
+    }
+
+    private static List<IGrillRecipe> collectGrillRecipes(RecipeManager manager) {
+        List<IGrillRecipe> custom = List.copyOf(manager.getAllRecipesFor(StationRecipes.GRILL.get()));
+        List<IGrillRecipe> all = new ArrayList<>(custom);
+        for (CampfireCookingRecipe campfire : manager.getAllRecipesFor(
+                net.minecraft.world.item.crafting.RecipeType.CAMPFIRE_COOKING)) {
+            if (campfire.getIngredients().isEmpty()) {
+                continue;
+            }
+            Ingredient input = campfire.getIngredients().get(0);
+            if (isShadowedByCustomClamp(input, custom)) {
+                continue;
+            }
+            all.add(new CampfireGrillAdapter(campfire));
+        }
+        return all;
+    }
+
+    private static boolean isShadowedByCustomClamp(Ingredient input, List<IGrillRecipe> custom) {
+        ItemStack[] candidates = input.getItems();
+        if (candidates.length == 0) {
+            return false;
+        }
+        for (ItemStack candidate : candidates) {
+            boolean covered = false;
+            for (IGrillRecipe recipe : custom) {
+                if (recipe.getMount().supportsClamp() && recipe.getSteps().isEmpty()
+                        && recipe.getInput().test(candidate)) {
+                    covered = true;
+                    break;
+                }
+            }
+            if (!covered) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static final class CampfireGrillAdapter implements IGrillRecipe {
+        private final CampfireCookingRecipe delegate;
+        private final ResourceLocation id;
+        private final Ingredient input;
+        private final NonNullList<Ingredient> ingredients;
+
+        private CampfireGrillAdapter(CampfireCookingRecipe delegate) {
+            this.delegate = delegate;
+            ResourceLocation original = delegate.getId();
+            this.id = DdIds.of(NortheastChinaDelight.MODID,
+                    "grill_campfire/" + original.getNamespace() + "/" + original.getPath());
+            this.input = delegate.getIngredients().get(0);
+            this.ingredients = NonNullList.of(Ingredient.EMPTY, this.input);
+        }
+
+        @Override
+        public Ingredient getInput() {
+            return input;
+        }
+
+        @Override
+        public List<Ingredient> getSteps() {
+            return List.of();
+        }
+
+        @Override
+        public boolean isOrdered() {
+            return false;
+        }
+
+        @Override
+        public boolean acceptsPrefix(ItemStack base, List<ItemStack> applied) {
+            return applied.isEmpty() && input.test(base);
+        }
+
+        @Override
+        public int getCookingTicks() {
+            return GrillSlot.campfireCookTicks(delegate.getCookingTime());
+        }
+
+        @Override
+        public float getExperience() {
+            return delegate.getExperience();
+        }
+
+        @Override
+        public MountType getMount() {
+            return MountType.CLAMP;
+        }
+
+        @Override
+        public boolean allowsSeasoning() {
+            return true;
+        }
+
+        @Override
+        public CookVisual getCookVisual() {
+            return CookVisual.TINT;
+        }
+
+        @Override
+        public boolean matches(RecipeWrapper container, Level level) {
+            return false;
+        }
+
+        @Override
+        public ItemStack assemble(RecipeWrapper container, RegistryAccess registryAccess) {
+            return delegate.getResultItem(registryAccess).copy();
+        }
+
+        @Override
+        public boolean canCraftInDimensions(int width, int height) {
+            return true;
+        }
+
+        @Override
+        public ItemStack getResultItem(RegistryAccess registryAccess) {
+            return delegate.getResultItem(registryAccess);
+        }
+
+        @Override
+        public NonNullList<Ingredient> getIngredients() {
+            return ingredients;
+        }
+
+        @Override
+        public ResourceLocation getId() {
+            return id;
+        }
+
+        @Override
+        public RecipeSerializer<?> getSerializer() {
+            return StationRecipes.GRILL_SERIALIZER.get();
+        }
+
+        @Override
+        public net.minecraft.world.item.crafting.RecipeType<?> getType() {
+            return StationRecipes.GRILL.get();
         }
     }
 }
